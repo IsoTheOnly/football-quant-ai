@@ -445,6 +445,8 @@
     CL: "soccer_uefa_champs_league", J1: "soccer_japan_j_league", DED: "soccer_netherlands_eredivisie", BSA: "soccer_brazil_campeonato", ELC: "soccer_efl_champ",
     SSL: "soccer_switzerland_superleague", SPL: "soccer_saudi_arabia_pro_league", WC: "soccer_fifa_world_cup" };
   E.FR_BOOKS = { winamax_fr: "Winamax", betclic_fr: "Betclic", unibet_fr: "Unibet", pmu_fr: "PMU", netbet_fr: "NetBet" };
+  /** Les plus gros bookmakers français (choix d'Iso, 19/12/2026) : le « meilleur prix », les tickets et les alertes de prix se limitent à eux */
+  E.BIG_BOOKS = ["winamax_fr", "betclic_fr", "unibet_fr"];
   /**
    * Références « sharp » (marges faibles, prix les plus justes) : servent à estimer la cote juste, jamais à parier.
    * Demandées dans le même appel que les bookmakers français (paramètre bookmakers : jusqu'à 10 bookmakers = 1 crédit).

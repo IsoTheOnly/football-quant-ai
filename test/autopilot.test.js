@@ -459,3 +459,34 @@ test("bilan en conditions réelles : compact, choix et tickets comptés une fois
   assert.equal(L.tickets.sur.roi, 1.5); assert.equal(L.picksByComp.SA.done, 0);
   assert.ok(JSON.stringify(L).length < 6000);
 });
+
+test("meilleur prix limité aux gros bookmakers (Winamax, Betclic, Unibet) ; PMU et NetBet seulement s'ils sont seuls", () => {
+  const books = { winamax_fr: [2.05, 3.3, 3.45, null], betclic_fr: [2.0, 3.25, 3.5, null], pmu_fr: [2.3, 3.6, 3.9, null] };
+  const o = P.refOdds(match({ oddsFr: fr(books) }), {});
+  assert.deepEqual([o.h, o.d, o.a], [2.05, 3.3, 3.5]);
+  assert.equal(P.refOdds(match({ oddsFr: fr({ pmu_fr: [2.3, 3.6, 3.9, null] }) }), {}).h, 2.3);
+});
+
+test("alertes de prix : cote Winamax/Betclic/Unibet ≥ cote juste Pinnacle + 1 %, figée, réglée, CLV face à la dernière cote Pinnacle", () => {
+  const at = new Date(Date.now() - 3600e3).toISOString();
+  const sharp = (t, a) => ({ books: { pinnacle: [t[0], t[1], t[2], null] }, at: a || at, first: { pinnacle: [t[0], t[1], t[2], null] }, firstAt: a || at, ko: "2026-10-18T15:00:00Z" });
+  // Pinnacle 2,00 / 3,50 / 4,00 → marge 3,6 % ; juste ≈ 2,07 / 3,62 / 4,14
+  const m = match({ id: "PX", oddsFr: fr({ winamax_fr: [2.12, 3.4, 3.9, null], betclic_fr: [2.05, 3.45, 3.8, null], pmu_fr: [2.4, 3.9, 4.6, null] }, at), oddsSharp: sharp([2.0, 3.5, 4.0]) });
+  const c = P.priceCandidates(m, Date.now());
+  assert.deepEqual(c.map((x) => [x.sel, x.book]), [["1", "winamax_fr"]]); // PMU ignoré, seul le 1 de Winamax dépasse la cote juste de 1 %
+  const state = FQ.emptyState(); state.settings = Object.assign({}, FQ.DEFAULT_SETTINGS);
+  const ctx = ctxFor([m], state);
+  assert.equal(P.updatePriceAlerts(ctx), 1);
+  assert.equal(P.updatePriceAlerts(ctx), 0, "une seule alerte par issue, figée");
+  const a = state.priceAlerts[0]; assert.equal(a.odds, 2.12); assert.equal(a.status, "EN ATTENTE");
+  // relevés trop éloignés dans le temps : pas d'alerte
+  assert.equal(P.priceCandidates(match({ oddsFr: fr(m.oddsFr.books, at), oddsSharp: sharp([2.0, 3.5, 4.0], new Date(Date.now() - 8 * 3600e3).toISOString()) }), Date.now()).length, 0);
+  // résultat : réglée, avec CLV
+  Object.assign(m, { status: "TERMINÉ", hg: 2, ag: 1, date: "2026-10-15", closeRef: { h: 1.9, d: 3.6, a: 4.4, src: "Pinnacle clôture" } });
+  P.updatePriceAlerts(ctx);
+  assert.equal(a.status, "GAGNÉ"); assert.equal(a.profit, 1.12); assert.ok(a.clv.final && a.clv.ev > 0);
+  const L = P.liveStats(state); assert.equal(L.prix.done, 1); assert.equal(L.prix.won, 1);
+  // fusion page / tâche : la version la plus récente l'emporte
+  const old = JSON.parse(JSON.stringify(state)); old.priceAlerts[0].status = "EN ATTENTE"; old.priceAlerts[0].updatedAt = "2000-01-01";
+  assert.equal(FQ.mergeStates(old, state).state.priceAlerts[0].status, "GAGNÉ");
+});

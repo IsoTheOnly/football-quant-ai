@@ -187,6 +187,9 @@
    * Un relevé français de plus de 72 h est écarté si une cote Bet 365 plus récente existe.
    */
   const FR_NAMES = () => (FQ.ETL && FQ.ETL.FR_BOOKS) || { winamax_fr: "Winamax", betclic_fr: "Betclic", unibet_fr: "Unibet", pmu_fr: "PMU", netbet_fr: "NetBet" };
+  const BIG = () => (FQ.ETL && FQ.ETL.BIG_BOOKS) || ["winamax_fr", "betclic_fr", "unibet_fr"];
+  /** Bookmakers retenus d'un relevé : les plus gros s'ils y figurent, sinon tous */
+  const bigKeys = (books) => { const all = Object.keys(books || {}), big = all.filter((k) => BIG().includes(k)); return big.length ? big : all; };
   const median = (xs) => { const v = xs.slice().sort((a, b) => a - b); const n = v.length; return n % 2 ? v[(n - 1) / 2] : (v[n / 2 - 1] + v[n / 2]) / 2; };
   function refOdds(match, set, book) {
     const fr = match && match.oddsFr, o = match && match.odds;
@@ -202,10 +205,10 @@
     if (frUsable) {
       const b = pref !== "best" && fr.books[pref];
       if (b) return { h: b[0], d: b[1], a: b[2], src: `${names[pref] || pref} (The Odds API)${stamp}`, at: fr.at, book: pref, fr: true };
-      // meilleur prix par issue parmi les bookmakers français relevés
-      const keys = Object.keys(fr.books);
+      // meilleur prix par issue parmi les plus gros bookmakers français relevés (Winamax, Betclic, Unibet)
+      const keys = bigKeys(fr.books);
       const best = [0, 1, 2].map((i) => { let k = keys[0]; for (const x of keys) if (fr.books[x][i] > fr.books[k][i]) k = x; return { v: fr.books[k][i], k }; });
-      const srcs = best.map((x) => `meilleure cote FR : ${names[x.k] || x.k} (The Odds API)${stamp}`);
+      const srcs = best.map((x) => `meilleure cote ${keys.length < Object.keys(fr.books).length || keys.every((k) => BIG().includes(k)) ? "Winamax / Betclic / Unibet" : "FR"} : ${names[x.k] || x.k} (The Odds API)${stamp}`);
       return { h: best[0].v, d: best[1].v, a: best[2].v, srcs, books: best.map((x) => x.k), src: srcs[0], at: fr.at, book: "best", fr: true };
     }
     if (o && o.h) return Object.assign({}, o, { src: o.src + (o.at ? ` · relevée le ${String(o.at).slice(0, 16).replace("T", " ")} UTC` : "") + " · aucune cote française disponible", fr: false });
@@ -464,6 +467,64 @@
       p.status = won ? "GAGNÉ" : "PERDU"; p.settledAt = now; p.score = `${result.hg}-${result.ag}`;
       p.profit = p.odds ? (won ? p.odds - 1 : -1) : null;
     }
+  }
+
+  /* ----------------------------------------------- alertes de prix : cote française au-dessus de la cote juste Pinnacle */
+  /**
+   * Backtest (tools/backtest_sharp.js, 7 championnats, 2022-23 → 2025-26) : parier quand la meilleure cote des gros bookmakers dépasse
+   * la cote juste Pinnacle d'au moins 1 %, cote ≤ 5. Seuil choisi sur 2022-23 → 2024-25 : 380 paris, +44 u, cote de clôture battue de
+   * +1,2 % (IC 95 % +0,6 à +1,9 %) ; mesuré une fois sur 2025-26 : 65 paris, −4,4 u, CLV +1,2 % (−0,3 à +2,8 %).
+   * Suivi ici en paper betting avec les cotes Winamax / Betclic / Unibet et Pinnacle relevées dans le même appel.
+   * Chaque alerte est figée à la première détection (le prix qu'on aurait pris) et réglée au résultat ; CLV face à la clôture Pinnacle.
+   */
+  const PRICE_EDGE = 0.01, PRICE_MAX_ODDS = 5, PRICE_MAX_GAP_MS = 2 * 3600e3;
+  const devigProp = (t) => { const s = 1 / t[0] + 1 / t[1] + 1 / t[2]; return t.map((x) => 1 / x / s); };
+  function priceCandidates(m, nowMs) {
+    const fr = m.oddsFr, sr = sharpRef(m);
+    if (!fr || !fr.books || !sr || kickoffPassed(m, nowMs)) return [];
+    if (Math.abs(Date.parse(fr.at) - Date.parse(sr.at)) > PRICE_MAX_GAP_MS) return []; // relevés du même moment seulement
+    const keys = Object.keys(fr.books).filter((k) => BIG().includes(k)); if (!keys.length) return [];
+    const p = devigProp(sr.t), out = [];
+    for (let i = 0; i < 3; i++) {
+      let k = keys[0]; for (const x of keys) if (fr.books[x][i] > fr.books[k][i]) k = x;
+      const odds = fr.books[k][i], ev = odds * p[i] - 1;
+      if (ev >= PRICE_EDGE && odds <= PRICE_MAX_ODDS) out.push({ sel: ["1", "N", "2"][i], i, book: k, odds, pFair: p[i], fairOdds: 1 / p[i], ev, ref: sr.book, refOdds: sr.t[i], at: fr.at });
+    }
+    return out;
+  }
+  function updatePriceAlerts(ctx) {
+    const s = ctx.state, nowMs = Date.now(), now = new Date(nowMs).toISOString(), names = FR_NAMES();
+    s.priceAlerts = s.priceAlerts || [];
+    const have = new Set(s.priceAlerts.map((a) => a.id));
+    let added = 0, compared = 0, withFr = 0;
+    for (const m of ctx.matches) {
+      if (m.status !== "PROGRAMMÉ" || m.date < ctx.today || kickoffPassed(m, nowMs)) continue;
+      if (m.oddsFr && m.oddsFr.books) { withFr++; if (sharpRef(m)) compared++; }
+      for (const c of priceCandidates(m, nowMs)) {
+        const id = `px_${m.id}_${c.sel}`; if (have.has(id)) continue; // figée à la première détection
+        const label = c.sel === "1" ? `${m.home} gagne` : c.sel === "2" ? `${m.away} gagne` : "Match nul";
+        s.priceAlerts.push({ id, matchId: m.id, comp: m.comp, date: m.date, time: m.time || "", home: m.home, away: m.away, market: "1N2", sel: c.sel, label, book: c.book, bookName: names[c.book] || c.book,
+          odds: r2(c.odds), p: Math.round(c.pFair * 1e4) / 1e4, fairOdds: r2(c.fairOdds), ev: Math.round(c.ev * 1e4) / 1e4, ref: c.ref, refOdds: c.refOdds, oddsAt: c.at,
+          status: "EN ATTENTE", profit: 0, createdAt: now, updatedAt: now });
+        have.add(id); added++;
+      }
+    }
+    // règlement et cote de clôture (définitive quand football-data publie la clôture Pinnacle)
+    const byId = ctx.matchById || new Map(ctx.matches.map((m) => [m.id, m]));
+    for (const a of s.priceAlerts) {
+      const m = byId.get(a.matchId); if (!m) continue;
+      const res = s.results[m.id] || (m.hg !== null && m.hg !== undefined ? { hg: m.hg, ag: m.ag, status: "TERMINÉ" } : null);
+      if (a.status === "EN ATTENTE" && res && Number.isFinite(res.hg)) {
+        const won = (res.hg > res.ag ? "1" : res.hg === res.ag ? "N" : "2") === a.sel;
+        a.status = won ? "GAGNÉ" : "PERDU"; a.profit = r2(won ? a.odds - 1 : -1); a.score = `${res.hg}-${res.ag}`; a.settledAt = now; a.updatedAt = now;
+      } else if (a.status === "EN ATTENTE" && (m.status === "REPORTÉ" || m.status === "ANNULÉ") && m.date < U.addDays(ctx.today, -2)) { a.status = "ANNULÉ"; a.updatedAt = now; }
+      if (!a.clv || !a.clv.final) {
+        const cl = closingFor(m, "1N2", a.sel, s.settings, nowMs);
+        if (cl && U.isNum(cl.pFair)) { a.clv = { ev: Math.round((a.odds * cl.pFair - 1) * 1e4) / 1e4, closeOdds: cl.odds, src: cl.src, final: !!cl.final }; a.updatedAt = now; }
+      }
+    }
+    s.priceCheck = { at: now, withFr, compared, open: s.priceAlerts.filter((a) => a.status === "EN ATTENTE").length };
+    return added;
   }
 
   /* ----------------------------------------------- audit d'un match */
@@ -1036,7 +1097,7 @@
    * garde la meilleure chance prudente (à 10 % près, la meilleure espérance), ou la meilleure espérance pour « Valeur ». Repli Bet 365 sans cote française.
    */
   function bestTicketFinder(ctx, win, bf) {
-    const books = Object.keys(FR_NAMES());
+    const books = BIG();
     let by = books.map((b) => ({ b, c: ticketCandidates(ctx, win, b) })).filter((x) => x.c.length);
     if (!by.length) by = [{ b: null, c: ticketCandidates(ctx, win, null) }];
     const all = [].concat(...by.map((x) => x.c));
@@ -1140,7 +1201,7 @@
     const win = { start: ctx.today, to: U.addDays(ctx.today, CLAUDE_SIM.horizonDays) }, sc = CLAUDE_SIM.sc;
     let est = []; try { est = claudeSimEstCands(ctx, win, nowMs); } catch (e) { est = []; }
     let best = null;
-    for (const b of Object.keys(FR_NAMES())) {
+    for (const b of BIG()) {
       let c; try { c = ticketCandidates(ctx, win, b); } catch (e) { continue; }
       c = c.concat(est).filter((x) => CLAUDE_SIM.markets.includes(x.market) && (!x.estOdds || x.simEst) && !x.userOdds && legOk(sc, x) && (!x.kickoff || Date.parse(x.kickoff) > nowMs + 30 * 60e3));
       const tk = buildTicket(c, sc, { pool: 120, beam: 300 });
@@ -1501,6 +1562,8 @@
       shadow: Object.fromEntries(Object.entries(byArm).map(([k, l]) => [k, (({ done, won, expectedWon, roi }) => ({ done, won, expectedWon, roi }))(book(l, tOdd, one))])),
       forecasts: fe ? { rows: fe.rows, since: fe.since, buckets: fe.buckets.map((b) => ({ b: b.b, n: b.n, llF: r3(b.llF), llM: r3(b.llM), acc: r3(b.acc), diff: b.diff ? { mean: r3(b.diff.mean), ci: b.diff.ci, n: b.diff.n } : null })) } : null,
       weeks: (s.learnLog || []).slice(-8).map((e) => ({ week: e.week, picks: e.picks, ll: e.ll ? { n: e.ll.n, ours: r3(e.ll.ours), market: r3(e.ll.market) } : null, clv: e.clv ? { n: e.clv.n, ev: r3(e.clv.ev) } : null })),
+      prix: book((s.priceAlerts || []).filter((a) => a.status !== "ANNULÉ"), odd1, one),
+      prixParLivre: Object.fromEntries(Object.entries((s.priceAlerts || []).reduce((acc, a) => { (acc[a.bookName || a.book] = acc[a.bookName || a.book] || []).push(a); return acc; }, {})).map(([k, l]) => [k, (({ n, done, won, roi, clv }) => ({ n, done, won, roi, clv }))(book(l, odd1, one))])),
       bets: { reel: betSummary((s.realBets || []).filter(isRealBet)), test: betSummary((s.realBets || []).filter((b) => !isRealBet(b))) },
       sim: cs ? { run: cs.run, capital: cs.capital, safe: cs.safe, injected: cs.injected, peak: cs.peak, runs: (cs.runs || []).map((r) => ({ n: r.n, tickets: r.tickets, won: r.won, result: r.result })),
         tickets: book((cs.tickets || []).filter((t) => !t.reconstructed), tOdd, one) } : null };
@@ -1590,6 +1653,7 @@
     updateTickets(ctx, rep);
     const cs = updateClaudeSim(ctx, rep);
     if (cs) rep.claudeSim = { run: cs.run, capital: cs.capital, safe: cs.safe, injected: cs.injected, startedAt: cs.startedAt, fixes: cs.fixes, runStarts: (cs.runs || []).map((r) => (r.start || "").slice(0, 10)), open: !!(cs.tickets || []).find((t) => t.status === "EN ATTENTE"), wait: cs.wait ? cs.wait.reason : null };
+    try { rep.priceAlerts = updatePriceAlerts(ctx); rep.priceCheck = s.priceCheck; } catch (e) { rep.notes.push("alertes de prix : " + e.message); }
     rep.clv = updateClv(ctx);
     rep.journal = updateJournal(ctx);
     rep.forecasts = logForecasts(ctx);
@@ -1620,6 +1684,6 @@
   function chunkText(txt) { const out = []; for (let i = 0; i < txt.length; i += CHUNK) out.push(txt.slice(i, i + CHUNK)); return out.length ? out : [""]; }
   function dataSignature(ds) { return Object.values(ds.source.repos).map((r) => r.commit).join("-"); }
 
-  FQ.P = { liveStats, claudeSimEstCands, claudeSimFixMonaco, claudeSimWaitReason, nextScheduled, injuryImpact, INJ_COEF, NEAR_KO_MS, CLOSE_MODEL_W, CLAUDE_SIM, updateClaudeSim, claudeSimPick, valueSummary, sharpRef, logForecasts, forecastEval, flBucket, FL_BUCKETS, coverageReport, isRealBet, migrateBets, betSummary, legProbs, robustP, ticketWhy, selPhrase, buildPrediction, makeSnapshot, standingsSnapshot, demoOddsMap, matchOddsMap, effSettings, upsertPick, settlePicks, kickoffPassed, defaultPlayersFor, computePlayer, analyzeList, auditMatch, resultFromSource, learnCalibration, runCycle, chunkText, dataSignature, CHUNK, HORIZON_DAYS,
+  FQ.P = { liveStats, priceCandidates, updatePriceAlerts, claudeSimEstCands, claudeSimFixMonaco, claudeSimWaitReason, nextScheduled, injuryImpact, INJ_COEF, NEAR_KO_MS, CLOSE_MODEL_W, CLAUDE_SIM, updateClaudeSim, claudeSimPick, valueSummary, sharpRef, logForecasts, forecastEval, flBucket, FL_BUCKETS, coverageReport, isRealBet, migrateBets, betSummary, legProbs, robustP, ticketWhy, selPhrase, buildPrediction, makeSnapshot, standingsSnapshot, demoOddsMap, matchOddsMap, effSettings, upsertPick, settlePicks, kickoffPassed, defaultPlayersFor, computePlayer, analyzeList, auditMatch, resultFromSource, learnCalibration, runCycle, chunkText, dataSignature, CHUNK, HORIZON_DAYS,
     SCENARIOS, scenarios, buildTicket, ticketCandidates, ticketWindow, updateTickets, previewTickets, settleTicket, legWon, compactState, refOdds, closingFor, clvOf, updateClv, updateJournal, TICKET_ARMS, bestTicketFinder, armStats, chooseArm, armFactors, pickArm, armCands, armAllows, legOk, DRAW_PMIN, allowedArms, probOdds, extraOdds, dcOdds, selectionsOf, boostTable, boostFor, boostFn, learnDcFactor };
 })(typeof window !== "undefined" ? window : globalThis);

@@ -1,0 +1,561 @@
+{
+ "matchs": {
+  "passe": 7904,
+  "test": 2444,
+  "testRefBetfair": 1140
+ },
+ "grille": [
+  {
+   "seuil": 0,
+   "coteMax": 3,
+   "paris": 75,
+   "unites": 15.17,
+   "roi": 0.202,
+   "roiIC": [
+    -0.08,
+    0.482
+   ],
+   "clv": 0.028
+  },
+  {
+   "seuil": 0,
+   "coteMax": 5,
+   "paris": 801,
+   "unites": 86.49,
+   "roi": 0.108,
+   "roiIC": [
+    -0.024,
+    0.221
+   ],
+   "clv": 0.005
+  },
+  {
+   "seuil": 0,
+   "coteMax": "toutes",
+   "paris": 1606,
+   "unites": -13.66,
+   "roi": -0.009,
+   "roiIC": [
+    -0.188,
+    0.098
+   ],
+   "clv": 0.008
+  },
+  {
+   "seuil": 0.01,
+   "coteMax": 3,
+   "paris": 17,
+   "unites": 1.91,
+   "roi": 0.112,
+   "roiIC": [
+    -0.459,
+    0.687
+   ],
+   "clv": 0.037
+  },
+  {
+   "seuil": 0.01,
+   "coteMax": 5,
+   "paris": 380,
+   "unites": 44.05,
+   "roi": 0.116,
+   "roiIC": [
+    -0.059,
+    0.223
+   ],
+   "clv": 0.012
+  },
+  {
+   "seuil": 0.01,
+   "coteMax": "toutes",
+   "paris": 1038,
+   "unites": -39.65,
+   "roi": -0.038,
+   "roiIC": [
+    -0.171,
+    0.133
+   ],
+   "clv": 0.015
+  },
+  {
+   "seuil": 0.02,
+   "coteMax": 3,
+   "paris": 4,
+   "unites": -1,
+   "roi": -0.25,
+   "roiIC": null,
+   "clv": 0.047
+  },
+  {
+   "seuil": 0.02,
+   "coteMax": 5,
+   "paris": 172,
+   "unites": 19.74,
+   "roi": 0.115,
+   "roiIC": [
+    -0.167,
+    0.417
+   ],
+   "clv": 0.013
+  },
+  {
+   "seuil": 0.02,
+   "coteMax": "toutes",
+   "paris": 722,
+   "unites": -55.46,
+   "roi": -0.077,
+   "roiIC": [
+    -0.224,
+    0.044
+   ],
+   "clv": 0.021
+  },
+  {
+   "seuil": 0.03,
+   "coteMax": 3,
+   "paris": 3,
+   "unites": 0,
+   "roi": 0,
+   "roiIC": null,
+   "clv": 0.039
+  },
+  {
+   "seuil": 0.03,
+   "coteMax": 5,
+   "paris": 88,
+   "unites": 15.39,
+   "roi": 0.175,
+   "roiIC": [
+    -0.201,
+    0.551
+   ],
+   "clv": 0.016
+  },
+  {
+   "seuil": 0.03,
+   "coteMax": "toutes",
+   "paris": 522,
+   "unites": -46.36,
+   "roi": -0.089,
+   "roiIC": [
+    -0.355,
+    0.199
+   ],
+   "clv": 0.03
+  },
+  {
+   "seuil": 0.05,
+   "coteMax": 3,
+   "paris": 0,
+   "unites": 0,
+   "roi": null,
+   "roiIC": null,
+   "clv": null
+  },
+  {
+   "seuil": 0.05,
+   "coteMax": 5,
+   "paris": 24,
+   "unites": 9.16,
+   "roi": 0.382,
+   "roiIC": [
+    -0.34,
+    1.145
+   ],
+   "clv": 0.014
+  },
+  {
+   "seuil": 0.05,
+   "coteMax": "toutes",
+   "paris": 315,
+   "unites": -25.34,
+   "roi": -0.08,
+   "roiIC": [
+    -0.364,
+    0.239
+   ],
+   "clv": 0.04
+  }
+ ],
+ "retenu": {
+  "seuil": 0.01,
+  "coteMax": 5,
+  "passe": {
+   "paris": 380,
+   "parMatch": 0.048,
+   "gagnes": 112,
+   "attendus": 104.371,
+   "coteMoy": 3.839,
+   "unites": 44.05,
+   "roi": 0.116,
+   "roiIC": [
+    -0.059,
+    0.223
+   ],
+   "clv": 0.012,
+   "clvIC": [
+    0.006,
+    0.019
+   ],
+   "clvPositifs": 234,
+   "parChampionnat": {
+    "PL": {
+     "paris": 37,
+     "u": 9.35,
+     "roi": 0.253
+    },
+    "ELC": {
+     "paris": 108,
+     "u": 10.27,
+     "roi": 0.095
+    },
+    "PD": {
+     "paris": 35,
+     "u": -7.35,
+     "roi": -0.21
+    },
+    "SA": {
+     "paris": 47,
+     "u": 4.75,
+     "roi": 0.101
+    },
+    "BL1": {
+     "paris": 32,
+     "u": -0.45,
+     "roi": -0.014
+    },
+    "FL1": {
+     "paris": 46,
+     "u": -0.12,
+     "roi": -0.003
+    },
+    "DED": {
+     "paris": 75,
+     "u": 27.6,
+     "roi": 0.368
+    }
+   }
+  },
+  "test": {
+   "paris": 65,
+   "parMatch": 0.027,
+   "gagnes": 18,
+   "attendus": 19.504,
+   "coteMoy": 3.644,
+   "unites": -4.37,
+   "roi": -0.067,
+   "roiIC": [
+    -0.475,
+    0.378
+   ],
+   "clv": 0.012,
+   "clvIC": [
+    -0.003,
+    0.028
+   ],
+   "clvPositifs": 38,
+   "parChampionnat": {
+    "PL": {
+     "paris": 5,
+     "u": 5.03,
+     "roi": 1.006
+    },
+    "ELC": {
+     "paris": 16,
+     "u": 1.68,
+     "roi": 0.105
+    },
+    "PD": {
+     "paris": 6,
+     "u": 0.45,
+     "roi": 0.075
+    },
+    "SA": {
+     "paris": 16,
+     "u": -6.4,
+     "roi": -0.4
+    },
+    "BL1": {
+     "paris": 1,
+     "u": -1,
+     "roi": -1
+    },
+    "FL1": {
+     "paris": 6,
+     "u": -6,
+     "roi": -1
+    },
+    "DED": {
+     "paris": 15,
+     "u": 1.87,
+     "roi": 0.125
+    }
+   }
+  }
+ },
+ "testToutesVariantes": [
+  {
+   "seuil": 0,
+   "coteMax": 3,
+   "paris": 30,
+   "unites": 0.85,
+   "roi": 0.028,
+   "roiIC": [
+    -0.331,
+    0.392
+   ],
+   "clv": 0.008
+  },
+  {
+   "seuil": 0,
+   "coteMax": 5,
+   "paris": 152,
+   "unites": 15.02,
+   "roi": 0.099,
+   "roiIC": [
+    -0.163,
+    0.369
+   ],
+   "clv": 0.007
+  },
+  {
+   "seuil": 0,
+   "coteMax": "toutes",
+   "paris": 258,
+   "unites": -12.23,
+   "roi": -0.047,
+   "roiIC": [
+    -0.247,
+    0.341
+   ],
+   "clv": 0.006
+  },
+  {
+   "seuil": 0.01,
+   "coteMax": 3,
+   "paris": 8,
+   "unites": -4.63,
+   "roi": -0.579,
+   "roiIC": [
+    -1,
+    0.05
+   ],
+   "clv": 0.002
+  },
+  {
+   "seuil": 0.01,
+   "coteMax": 5,
+   "paris": 65,
+   "unites": -4.37,
+   "roi": -0.067,
+   "roiIC": [
+    -0.475,
+    0.378
+   ],
+   "clv": 0.012
+  },
+  {
+   "seuil": 0.01,
+   "coteMax": "toutes",
+   "paris": 152,
+   "unites": -29.62,
+   "roi": -0.195,
+   "roiIC": [
+    -0.564,
+    0.226
+   ],
+   "clv": 0.008
+  },
+  {
+   "seuil": 0.02,
+   "coteMax": 3,
+   "paris": 4,
+   "unites": -4,
+   "roi": -1,
+   "roiIC": null,
+   "clv": 0.02
+  },
+  {
+   "seuil": 0.02,
+   "coteMax": 5,
+   "paris": 32,
+   "unites": 2.98,
+   "roi": 0.093,
+   "roiIC": [
+    -0.446,
+    0.683
+   ],
+   "clv": 0.026
+  },
+  {
+   "seuil": 0.02,
+   "coteMax": "toutes",
+   "paris": 101,
+   "unites": -31.52,
+   "roi": -0.312,
+   "roiIC": [
+    -0.72,
+    0.091
+   ],
+   "clv": 0.022
+  },
+  {
+   "seuil": 0.03,
+   "coteMax": 3,
+   "paris": 3,
+   "unites": -3,
+   "roi": -1,
+   "roiIC": null,
+   "clv": 0.017
+  },
+  {
+   "seuil": 0.03,
+   "coteMax": 5,
+   "paris": 14,
+   "unites": -0.25,
+   "roi": -0.018,
+   "roiIC": [
+    -0.771,
+    0.8
+   ],
+   "clv": 0.031
+  },
+  {
+   "seuil": 0.03,
+   "coteMax": "toutes",
+   "paris": 71,
+   "unites": -22.75,
+   "roi": -0.32,
+   "roiIC": [
+    -0.82,
+    0.506
+   ],
+   "clv": 0.016
+  },
+  {
+   "seuil": 0.05,
+   "coteMax": 3,
+   "paris": 1,
+   "unites": -1,
+   "roi": -1,
+   "roiIC": null,
+   "clv": -0.031
+  },
+  {
+   "seuil": 0.05,
+   "coteMax": 5,
+   "paris": 3,
+   "unites": 0.25,
+   "roi": 0.083,
+   "roiIC": null,
+   "clv": 0.044
+  },
+  {
+   "seuil": 0.05,
+   "coteMax": "toutes",
+   "paris": 47,
+   "unites": -9.25,
+   "roi": -0.197,
+   "roiIC": [
+    -0.931,
+    0.894
+   ],
+   "clv": 0.016
+  }
+ ],
+ "moment": {
+  "domicile · 1,60–2,50": {
+   "cotes": 11483,
+   "espTot": -0.05,
+   "espTard": -0.051,
+   "mieuxTard": 0,
+   "coteMonte": 0.433
+  },
+  "domicile · 2,50–4": {
+   "cotes": 7010,
+   "espTot": -0.072,
+   "espTard": -0.065,
+   "mieuxTard": 0.006,
+   "coteMonte": 0.489
+  },
+  "domicile · cote < 1,60": {
+   "cotes": 5043,
+   "espTot": -0.044,
+   "espTard": -0.043,
+   "mieuxTard": 0.001,
+   "coteMonte": 0.421
+  },
+  "domicile · ≥ 4": {
+   "cotes": 3419,
+   "espTot": -0.081,
+   "espTard": -0.083,
+   "mieuxTard": -0.002,
+   "coteMonte": 0.453
+  },
+  "extérieur · 1,60–2,50": {
+   "cotes": 6247,
+   "espTot": -0.054,
+   "espTard": -0.052,
+   "mieuxTard": 0.002,
+   "coteMonte": 0.441
+  },
+  "extérieur · 2,50–4": {
+   "cotes": 9558,
+   "espTot": -0.08,
+   "espTard": -0.07,
+   "mieuxTard": 0.01,
+   "coteMonte": 0.483
+  },
+  "extérieur · cote < 1,60": {
+   "cotes": 1547,
+   "espTot": -0.047,
+   "espTard": -0.045,
+   "mieuxTard": 0.003,
+   "coteMonte": 0.416
+  },
+  "extérieur · ≥ 4": {
+   "cotes": 9603,
+   "espTot": -0.09,
+   "espTard": -0.094,
+   "mieuxTard": -0.004,
+   "coteMonte": 0.423
+  },
+  "nul · 2,50–4": {
+   "cotes": 18575,
+   "espTot": -0.043,
+   "espTard": -0.053,
+   "mieuxTard": -0.01,
+   "coteMonte": 0.241
+  },
+  "nul · ≥ 4": {
+   "cotes": 8380,
+   "espTot": -0.069,
+   "espTard": -0.072,
+   "mieuxTard": -0.003,
+   "coteMonte": 0.367
+  }
+ },
+ "momentFavori": {
+  "cotes": 10347,
+  "espTot": -0.05,
+  "espTard": -0.05,
+  "parSaison": {
+   "2223": {
+    "tot": -0.049,
+    "tard": -0.05
+   },
+   "2324": {
+    "tot": -0.047,
+    "tard": -0.047
+   },
+   "2425": {
+    "tot": -0.05,
+    "tard": -0.051
+   },
+   "2526": {
+    "tot": -0.054,
+    "tard": -0.052
+   }
+  }
+ }
+}

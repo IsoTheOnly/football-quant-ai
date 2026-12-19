@@ -96,7 +96,7 @@
       for (const x of inc[k] || []) { if (ids.has(x.id)) dup++; else { out[k].push(x); ids.add(x.id); added++; } }
     }
     // tickets et paris réels : la version modifiée le plus récemment l'emporte (saisies faites pendant un cycle de la tâche)
-    for (const k of ["paperTickets", "realBets"]) {
+    for (const k of ["paperTickets", "realBets", "priceAlerts"]) {
       out[k] = out[k] || [];
       for (const x of inc[k] || []) {
         const i = out[k].findIndex((y) => y.id === x.id);

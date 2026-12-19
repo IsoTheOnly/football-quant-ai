@@ -1187,6 +1187,7 @@ window.__fqStartApp = function () {
     return html`<div className="stack">
       <${WeeklyTickets} ctx=${ctx} />
       <${ClaudeSimCard} ctx=${ctx} />
+      <${PriceAlertsCard} ctx=${ctx} />
       <${MatchPicks} ctx=${ctx} />
       <details className="adv"><summary><${Ic} n="SlidersHorizontal" /> Analyse détaillée : toutes les sélections, value bets, cotes à saisir</summary><div className="stack mt-2">
       <div className="stats">
@@ -1351,6 +1352,31 @@ window.__fqStartApp = function () {
    * Simulation Claude : de 100 € à 1 M€. Tout le capital du parcours sur un ticket de cote ≥ 2 ; à chaque gain, 50 % au coffre
    * jusqu'à 400 € par parcours, puis tout reste en jeu ; capital perdu → nouveau parcours à 100 €, le coffre reste acquis.
    */
+  /** Alertes de prix : la meilleure cote Winamax / Betclic / Unibet dépasse la cote juste Pinnacle (paper betting) */
+  function PriceAlertsCard({ ctx }) {
+    const list = (ctx.state.priceAlerts || []).filter((a) => a.status !== "ANNULÉ");
+    const L = FQ.P.liveStats ? FQ.P.liveStats({ priceAlerts: list }).prix : null;
+    const open = list.filter((a) => a.status === "EN ATTENTE").sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+    const done = list.filter((a) => a.status === "GAGNÉ" || a.status === "PERDU").sort((a, b) => (b.settledAt || "").localeCompare(a.settledAt || "")).slice(0, 15);
+    const u = (x) => (x === null || x === undefined ? "—" : (x > 0 ? "+" : "") + fr(x, 2) + " u");
+    const units = L && L.done ? L.roi * L.done : null;
+    return html`<${Card} eyebrow="Bons prix · paper" title="Cote française au-dessus de la cote juste">
+      <p className="muted small lead">On ne prédit pas mieux que le marché : on repère le bookmaker en retard sur lui. Pinnacle, qui prend les plus grosses mises avec la plus petite marge, donne la cote juste. Quand Winamax, Betclic ou Unibet paient au moins 1 % de plus que cette cote juste (cote ≤ 5), le pari a une espérance positive. Chaque alerte est figée au prix relevé et suivie à 1 u.</p>
+      <div className="stats">
+        <${Stat} label="Alertes" value=${list.length} sub=${`${open.length} en cours`} />
+        <${Stat} label="Gain" value=${u(units)} tone=${units > 0 ? "pos" : units < 0 ? "neg" : null} sub=${L && L.done ? `${L.won} gagnées sur ${L.done} (${fr(L.expectedWon || 0, 1)} attendues)` : "aucune réglée"} />
+        <${Stat} label="Cote de clôture battue" value=${L && L.clvN ? pct(L.clv, 1) : "—"} tone=${L && L.clv > 0 ? "pos" : L && L.clv < 0 ? "neg" : null} sub=${L && L.clvN ? `sur ${L.clvN} alerte${L.clvN > 1 ? "s" : ""}, c'est le juge qui compte` : "mesurée après le coup d'envoi"} />
+      </div>
+      ${open.length ? html`<${TableWrap}><table className="tbl tiny mt-2"><thead><tr><th>Match</th><th>Pari</th><th>Bookmaker</th><th>Cote</th><th>Cote juste</th><th>Avantage</th></tr></thead><tbody>
+        ${open.map((a) => html`<tr key=${a.id}><td>${dFR(a.date)} ${a.time ? a.time.slice(0, 5) : ""} · ${a.home} – ${a.away}</td><td>${a.label}</td><td>${a.bookName}</td><td className="mono">${fr(a.odds, 2)}</td><td className="mono">${fr(a.fairOdds, 2)}</td><td className="mono t-pos">+${fr(100 * a.ev, 1)} %</td></tr>`)}
+      </tbody></table><//>` : html`<p className="muted small mt-2">Aucune alerte ouverte : aucune cote Winamax, Betclic ou Unibet ne dépasse la cote juste Pinnacle en ce moment. C'est rare (environ 1 match sur 20 dans le backtest).</p>`}
+      ${done.length ? html`<${TableWrap}><table className="tbl tiny mt-2"><thead><tr><th>Match</th><th>Pari</th><th>Cote</th><th>Résultat</th><th>Clôture</th></tr></thead><tbody>
+        ${done.map((a) => html`<tr key=${a.id}><td>${dFR(a.date)} · ${a.home} – ${a.away}</td><td>${a.label} (${a.bookName})</td><td className="mono">${fr(a.odds, 2)}</td><td><${Pill} tone=${STATUS_TONE[a.status] || "muted"}>${a.status} ${a.score || ""}<//></td><td className="mono">${a.clv ? (a.clv.ev > 0 ? "+" : "") + fr(100 * a.clv.ev, 1) + " %" : "—"}</td></tr>`)}
+      </tbody></table><//>` : null}
+      <p className="tiny muted mt-2">Backtest 2022-23 → 2025-26 (7 championnats, gros bookmakers face à Pinnacle) : cote de clôture battue de 1,2 % en moyenne, gain réel non démontré (+44 u sur 380 paris de 2022 à 2025, −4 u sur 65 en 2025-26). Les bookmakers limitent vite les comptes qui jouent ainsi.</p>
+    <//>`;
+  }
+
   function ClaudeSimCard({ ctx }) {
     const sim = ctx.state.claudeSim, C = FQ.P.CLAUDE_SIM, euro = (x) => eur(x, "€");
     if (!sim) return html`<${Card} eyebrow="Simulation Claude" title="Road to 1 M€"><p className="muted small">La simulation démarre au prochain cycle (100 €, tickets de cote 2 minimum).</p><//>`;

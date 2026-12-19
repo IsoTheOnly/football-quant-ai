@@ -136,3 +136,10 @@ Capital perdu : nouveau parcours à 100 €, le coffre n'est jamais remis en jeu
 Ticket choisi : la plus grande chance de passer à cote ≥ 2 (à chance quasi égale, l'espérance départage), chez un seul bookmaker,
 matchs des 3 prochains jours, sélections à 40 % ou plus (nul seulement à 35 % ou plus), nombre de sélections libre (jusqu'à 15) tant que la cote totale atteint 2 ; placé (figé) dès qu'il est choisi, comme un vrai pari ; match reporté = sélection annulée (cote 1).
 Code : `updateClaudeSim` (src/autopilot.js), carte « Road to 1 M€ » (onglet Pronostics), ligne dans le résumé du jeudi.
+
+## Backtests du 19/12/2026 (tools/backtest_saison.js, tools/backtest_sharp.js)
+
+- **Saison complète** (apprentissage 2023-24, validation 2024-25, test 2025-26, 7 championnats européens) : le modèle est au niveau du marché (log loss 0,993 contre 0,992), le favori joué à 1 u perd 108 u sur 2 575 matchs (−4,2 %, cote de clôture −5,9 %). Résultats : `data/backtest_saison.json`.
+- **Bons prix** (meilleure cote Bet 365 / Bwin / William Hill au-dessus de la cote juste Pinnacle d'au moins 1 %, cote ≤ 5) : sur 2022-23 → 2024-25, 380 paris, +44 u, cote de clôture battue de +1,2 % (IC 95 % +0,6 à +1,9) ; sur 2025-26 (mesuré une fois, Betfair en référence après janvier 2026), 65 paris, −4,4 u, CLV +1,2 % (−0,3 à +2,8). Petit avantage réel mais gain non démontré. Suivi en paper betting dans la page (carte « Bons prix ») avec Winamax / Betclic / Unibet face à Pinnacle. Résultats : `data/backtest_sharp.json`.
+- **Jouer tôt ou tard** : sur le favori, la cote du vendredi et la cote de clôture se valent (−5,0 % d'espérance dans les deux cas) ; le nul est un peu meilleur tôt (−4,3 % contre −5,3 %), l'extérieur à cote 2,50–4 un peu meilleur tard (+1 point). Aucun changement d'horaire.
+- **Meilleur prix** : limité aux plus gros bookmakers (Winamax, Betclic, Unibet) pour les choix, les tickets et la simulation.

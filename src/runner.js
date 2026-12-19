@@ -83,6 +83,12 @@ if (CMD === "summary") {
     if (!ot && cs.wait) lines.push(`    pas de ticket en cours : ${cs.wait.reason}.`);
     if (ot) lines.push(`    ticket en cours : ${ot.legs.map((l) => `${l.home} – ${l.away} : ${l.label} @ ${fr(l.odds)}`).join(" + ")} (cote ${fr(ot.totalOdds)} chez ${ot.bookName || "—"}, chance ${fr(100 * ot.pJoint, 1)} %)`);
   }
+  { const pa = (state.priceAlerts || []).filter((a) => a.status !== "ANNULÉ"), op = pa.filter((a) => a.status === "EN ATTENTE"), dn = pa.filter((a) => a.status === "GAGNÉ" || a.status === "PERDU");
+    if (pa.length) {
+      const u = dn.reduce((x, a) => x + (a.profit || 0), 0), c = clvAvg(pa);
+      lines.push(`Bons prix (cote Winamax / Betclic / Unibet au-dessus de la cote juste Pinnacle) : ${dn.filter((a) => a.status === "GAGNÉ").length}/${dn.length} gagnés, ${sg(u, "u")}${c ? `, cote de clôture ${sg(100 * c.ev, "%")} sur ${c.n}` : ""}.`);
+      for (const a of op) lines.push(`    ${a.date} ${a.home} – ${a.away} : ${a.label} @ ${fr(a.odds)} chez ${a.bookName} (cote juste ${fr(a.fairOdds)}, +${fr(100 * a.ev, 1)} %)`);
+    } }
   if (state.coverage && state.coverage.nIssues) lines.push(`Couverture 14 jours : ${state.coverage.nIssues} point(s) à vérifier (${[...new Set(state.coverage.issues.map((x) => x.kind))].join(", ")}).`);
   const picks = (state.picks || []).filter((p) => p.status === "GAGNÉ" || p.status === "PERDU");
   if (picks.length) lines.push(`Choix du modèle : ${picks.filter((p) => p.status === "GAGNÉ").length}/${picks.length} justes.`);

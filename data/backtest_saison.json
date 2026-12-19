@@ -1,0 +1,861 @@
+{
+ "protocole": {
+  "historique": "2022-23 (non noté)",
+  "apprentissage": "07/2023 → 06/2024",
+  "validation": "07/2024 → 06/2025",
+  "test": "07/2025 → 06/2026"
+ },
+ "poidsModele": {
+  "global": 0,
+  "accepte": true,
+  "parChampionnat": {
+   "ELC": 0.45,
+   "J1": 0.2,
+   "SSL": 0.5
+  }
+ },
+ "apprentissage": {
+  "n": 5117,
+  "ll": {
+   "final": 0.969,
+   "marche": 0.97,
+   "modeleSeul": 0.98,
+   "ecartVsMarche": {
+    "moy": 0,
+    "ic": [
+     -0.0002,
+     0.0006
+    ]
+   }
+  },
+  "reussiteFavori": 0.533,
+  "strategies": {
+   "favori (issue la plus probable)": {
+    "paris": 5117,
+    "gagnes": 2725,
+    "attendus": 2727.062,
+    "coteMoy": 1.909,
+    "unites": -197.81,
+    "roi": -0.039,
+    "roiIC": [
+     -0.051,
+     -0.026
+    ],
+    "clv": -0.049,
+    "clvIC": [
+     -0.049,
+     -0.047
+    ],
+    "clvPositifs": 1021,
+    "parChampionnat": {
+     "PL": {
+      "paris": 748,
+      "u": -18.38,
+      "roi": -0.025
+     },
+     "PD": {
+      "paris": 748,
+      "u": 1.42,
+      "roi": 0.002
+     },
+     "FL1": {
+      "paris": 603,
+      "u": -22.99,
+      "roi": -0.038
+     },
+     "SA": {
+      "paris": 742,
+      "u": -15.55,
+      "roi": -0.021
+     },
+     "BL1": {
+      "paris": 600,
+      "u": -49.65,
+      "roi": -0.083
+     },
+     "DED": {
+      "paris": 597,
+      "u": -40.49,
+      "roi": -0.068
+     },
+     "ELC": {
+      "paris": 1079,
+      "u": -52.17,
+      "roi": -0.048
+     }
+    }
+   },
+   "favori ≥ 55 %": {
+    "paris": 2074,
+    "gagnes": 1386,
+    "attendus": 1377.974,
+    "coteMoy": 1.489,
+    "unites": -46.68,
+    "roi": -0.023,
+    "roiIC": [
+     -0.041,
+     0.005
+    ],
+    "clv": -0.043,
+    "clvIC": [
+     -0.045,
+     -0.04
+    ],
+    "clvPositifs": 355,
+    "parChampionnat": {
+     "PL": {
+      "paris": 371,
+      "u": -14.52,
+      "roi": -0.039
+     },
+     "PD": {
+      "paris": 301,
+      "u": 7.57,
+      "roi": 0.025
+     },
+     "FL1": {
+      "paris": 245,
+      "u": -3.91,
+      "roi": -0.016
+     },
+     "SA": {
+      "paris": 302,
+      "u": 1.66,
+      "roi": 0.005
+     },
+     "BL1": {
+      "paris": 267,
+      "u": -14.4,
+      "roi": -0.054
+     },
+     "DED": {
+      "paris": 314,
+      "u": -17.03,
+      "roi": -0.054
+     },
+     "ELC": {
+      "paris": 274,
+      "u": -6.05,
+      "roi": -0.022
+     }
+    }
+   },
+   "favori ≥ 65 %": {
+    "paris": 990,
+    "gagnes": 750,
+    "attendus": 735.61,
+    "coteMoy": 1.325,
+    "unites": -4.89,
+    "roi": -0.005,
+    "roiIC": [
+     -0.049,
+     0.012
+    ],
+    "clv": -0.038,
+    "clvIC": [
+     -0.041,
+     -0.036
+    ],
+    "clvPositifs": 156,
+    "parChampionnat": {
+     "PL": {
+      "paris": 200,
+      "u": -3.76,
+      "roi": -0.019
+     },
+     "PD": {
+      "paris": 132,
+      "u": 7.3,
+      "roi": 0.055
+     },
+     "FL1": {
+      "paris": 104,
+      "u": -2.17,
+      "roi": -0.021
+     },
+     "SA": {
+      "paris": 137,
+      "u": -0.78,
+      "roi": -0.006
+     },
+     "BL1": {
+      "paris": 146,
+      "u": -0.84,
+      "roi": -0.006
+     },
+     "DED": {
+      "paris": 191,
+      "u": -10.14,
+      "roi": -0.053
+     },
+     "ELC": {
+      "paris": 80,
+      "u": 5.5,
+      "roi": 0.069
+     }
+    }
+   },
+   "value ≥ 2 % (cote ≤ 4)": {
+    "paris": 134,
+    "gagnes": 59,
+    "attendus": 53.886,
+    "coteMoy": 2.746,
+    "unites": 25.74,
+    "roi": 0.192,
+    "roiIC": [
+     -0.035,
+     0.42
+    ],
+    "clv": -0.052,
+    "clvIC": [
+     -0.065,
+     -0.042
+    ],
+    "clvPositifs": 28,
+    "parChampionnat": {
+     "ELC": {
+      "paris": 134,
+      "u": 25.74,
+      "roi": 0.192
+     }
+    }
+   },
+   "value ≥ 5 % (cote ≤ 4)": {
+    "paris": 38,
+    "gagnes": 13,
+    "attendus": 15.341,
+    "coteMoy": 2.772,
+    "unites": -2.24,
+    "roi": -0.059,
+    "roiIC": [
+     -0.447,
+     0.384
+    ],
+    "clv": -0.058,
+    "clvIC": [
+     -0.083,
+     -0.033
+    ],
+    "clvPositifs": 6,
+    "parChampionnat": {
+     "ELC": {
+      "paris": 38,
+      "u": -2.24,
+      "roi": -0.059
+     }
+    }
+   },
+   "value ≥ 5 % (toutes cotes)": {
+    "paris": 75,
+    "gagnes": 19,
+    "attendus": 22.65,
+    "coteMoy": 4.439,
+    "unites": -7.96,
+    "roi": -0.106,
+    "roiIC": [
+     -0.517,
+     0.329
+    ],
+    "clv": -0.059,
+    "clvIC": [
+     -0.078,
+     -0.037
+    ],
+    "clvPositifs": 14,
+    "parChampionnat": {
+     "ELC": {
+      "paris": 75,
+      "u": -7.96,
+      "roi": -0.106
+     }
+    }
+   },
+   "value ≥ 10 % (toutes cotes)": {
+    "paris": 24,
+    "gagnes": 7,
+    "attendus": 6.039,
+    "coteMoy": 5.383,
+    "unites": 6.48,
+    "roi": 0.27,
+    "roiIC": [
+     -0.573,
+     1.282
+    ],
+    "clv": -0.057,
+    "clvIC": [
+     -0.103,
+     -0.009
+    ],
+    "clvPositifs": 7,
+    "parChampionnat": {
+     "ELC": {
+      "paris": 24,
+      "u": 6.48,
+      "roi": 0.27
+     }
+    }
+   }
+  }
+ },
+ "validation": {
+  "n": 2571,
+  "ll": {
+   "final": 0.976,
+   "marche": 0.976,
+   "modeleSeul": 0.986,
+   "ecartVsMarche": {
+    "moy": -0.001,
+    "ic": [
+     -0.0013,
+     -0.0004
+    ]
+   }
+  },
+  "reussiteFavori": 0.524,
+  "strategies": {
+   "favori (issue la plus probable)": {
+    "paris": 2571,
+    "gagnes": 1348,
+    "attendus": 1367.912,
+    "coteMoy": 1.912,
+    "unites": -137.02,
+    "roi": -0.053,
+    "roiIC": [
+     -0.089,
+     -0.029
+    ],
+    "clv": -0.051,
+    "clvIC": [
+     -0.053,
+     -0.05
+    ],
+    "clvPositifs": 489,
+    "parChampionnat": {
+     "PL": {
+      "paris": 377,
+      "u": -19.98,
+      "roi": -0.053
+     },
+     "PD": {
+      "paris": 377,
+      "u": -6.04,
+      "roi": -0.016
+     },
+     "FL1": {
+      "paris": 303,
+      "u": -16.66,
+      "roi": -0.055
+     },
+     "SA": {
+      "paris": 371,
+      "u": -22.59,
+      "roi": -0.061
+     },
+     "BL1": {
+      "paris": 300,
+      "u": -27.68,
+      "roi": -0.092
+     },
+     "DED": {
+      "paris": 300,
+      "u": -23.37,
+      "roi": -0.078
+     },
+     "ELC": {
+      "paris": 543,
+      "u": -20.7,
+      "roi": -0.038
+     }
+    }
+   },
+   "favori ≥ 55 %": {
+    "paris": 1047,
+    "gagnes": 684,
+    "attendus": 693.784,
+    "coteMoy": 1.493,
+    "unites": -45.62,
+    "roi": -0.044,
+    "roiIC": [
+     -0.084,
+     -0.015
+    ],
+    "clv": -0.046,
+    "clvIC": [
+     -0.048,
+     -0.041
+    ],
+    "clvPositifs": 171,
+    "parChampionnat": {
+     "PL": {
+      "paris": 184,
+      "u": -17.12,
+      "roi": -0.093
+     },
+     "PD": {
+      "paris": 155,
+      "u": -1.25,
+      "roi": -0.008
+     },
+     "FL1": {
+      "paris": 134,
+      "u": 2.76,
+      "roi": 0.021
+     },
+     "SA": {
+      "paris": 156,
+      "u": 1.76,
+      "roi": 0.011
+     },
+     "BL1": {
+      "paris": 135,
+      "u": -13.99,
+      "roi": -0.104
+     },
+     "DED": {
+      "paris": 152,
+      "u": -8.27,
+      "roi": -0.054
+     },
+     "ELC": {
+      "paris": 131,
+      "u": -9.51,
+      "roi": -0.073
+     }
+    }
+   },
+   "favori ≥ 65 %": {
+    "paris": 490,
+    "gagnes": 371,
+    "attendus": 363.941,
+    "coteMoy": 1.325,
+    "unites": -2.65,
+    "roi": -0.005,
+    "roiIC": [
+     -0.084,
+     0.038
+    ],
+    "clv": -0.041,
+    "clvIC": [
+     -0.045,
+     -0.037
+    ],
+    "clvPositifs": 74,
+    "parChampionnat": {
+     "PL": {
+      "paris": 97,
+      "u": -8.47,
+      "roi": -0.087
+     },
+     "PD": {
+      "paris": 74,
+      "u": 4.01,
+      "roi": 0.054
+     },
+     "FL1": {
+      "paris": 62,
+      "u": 5.36,
+      "roi": 0.086
+     },
+     "SA": {
+      "paris": 68,
+      "u": -1.84,
+      "roi": -0.027
+     },
+     "BL1": {
+      "paris": 66,
+      "u": -3.23,
+      "roi": -0.049
+     },
+     "DED": {
+      "paris": 90,
+      "u": -3.34,
+      "roi": -0.037
+     },
+     "ELC": {
+      "paris": 33,
+      "u": 4.86,
+      "roi": 0.147
+     }
+    }
+   },
+   "value ≥ 2 % (cote ≤ 4)": {
+    "paris": 56,
+    "gagnes": 28,
+    "attendus": 22.633,
+    "coteMoy": 2.739,
+    "unites": 18.97,
+    "roi": 0.339,
+    "roiIC": [
+     -0.047,
+     0.736
+    ],
+    "clv": -0.05,
+    "clvIC": [
+     -0.072,
+     -0.03
+    ],
+    "clvPositifs": 13,
+    "parChampionnat": {
+     "ELC": {
+      "paris": 56,
+      "u": 18.97,
+      "roi": 0.339
+     }
+    }
+   },
+   "value ≥ 5 % (cote ≤ 4)": {
+    "paris": 15,
+    "gagnes": 7,
+    "attendus": 6.102,
+    "coteMoy": 2.741,
+    "unites": 3.3,
+    "roi": 0.22,
+    "roiIC": [
+     -0.5,
+     0.887
+    ],
+    "clv": -0.06,
+    "clvIC": [
+     -0.089,
+     -0.033
+    ],
+    "clvPositifs": 2,
+    "parChampionnat": {
+     "ELC": {
+      "paris": 15,
+      "u": 3.3,
+      "roi": 0.22
+     }
+    }
+   },
+   "value ≥ 5 % (toutes cotes)": {
+    "paris": 24,
+    "gagnes": 9,
+    "attendus": 8.125,
+    "coteMoy": 3.662,
+    "unites": 3.13,
+    "roi": 0.13,
+    "roiIC": [
+     -0.461,
+     0.757
+    ],
+    "clv": -0.068,
+    "clvIC": [
+     -0.094,
+     -0.044
+    ],
+    "clvPositifs": 4,
+    "parChampionnat": {
+     "ELC": {
+      "paris": 24,
+      "u": 3.13,
+      "roi": 0.13
+     }
+    }
+   },
+   "value ≥ 10 % (toutes cotes)": {
+    "paris": 6,
+    "gagnes": 3,
+    "attendus": 1.757,
+    "coteMoy": 4.7,
+    "unites": 4.5,
+    "roi": 0.75,
+    "roiIC": null,
+    "clv": -0.079,
+    "clvIC": null,
+    "clvPositifs": 1,
+    "parChampionnat": {
+     "ELC": {
+      "paris": 6,
+      "u": 4.5,
+      "roi": 0.75
+     }
+    }
+   }
+  }
+ },
+ "test": {
+  "n": 2575,
+  "ll": {
+   "final": 0.993,
+   "marche": 0.992,
+   "modeleSeul": 1.001,
+   "ecartVsMarche": {
+    "moy": 0.001,
+    "ic": [
+     0.0001,
+     0.0019
+    ]
+   }
+  },
+  "reussiteFavori": 0.518,
+  "strategies": {
+   "favori (issue la plus probable)": {
+    "paris": 2575,
+    "gagnes": 1335,
+    "attendus": 1339.792,
+    "coteMoy": 1.938,
+    "unites": -108.28,
+    "roi": -0.042,
+    "roiIC": [
+     -0.075,
+     -0.005
+    ],
+    "clv": -0.059,
+    "clvIC": [
+     -0.062,
+     -0.058
+    ],
+    "clvPositifs": 306,
+    "parChampionnat": {
+     "PL": {
+      "paris": 374,
+      "u": -41.53,
+      "roi": -0.111
+     },
+     "PD": {
+      "paris": 372,
+      "u": 12.73,
+      "roi": 0.034
+     },
+     "FL1": {
+      "paris": 303,
+      "u": -6.81,
+      "roi": -0.022
+     },
+     "SA": {
+      "paris": 374,
+      "u": -2.81,
+      "roi": -0.008
+     },
+     "BL1": {
+      "paris": 303,
+      "u": -2.34,
+      "roi": -0.008
+     },
+     "DED": {
+      "paris": 303,
+      "u": -19.33,
+      "roi": -0.064
+     },
+     "ELC": {
+      "paris": 546,
+      "u": -48.19,
+      "roi": -0.088
+     }
+    }
+   },
+   "favori ≥ 55 %": {
+    "paris": 940,
+    "gagnes": 617,
+    "attendus": 616.996,
+    "coteMoy": 1.5,
+    "unites": -32.27,
+    "roi": -0.034,
+    "roiIC": [
+     -0.081,
+     0.006
+    ],
+    "clv": -0.056,
+    "clvIC": [
+     -0.059,
+     -0.053
+    ],
+    "clvPositifs": 77,
+    "parChampionnat": {
+     "PL": {
+      "paris": 154,
+      "u": -13.53,
+      "roi": -0.088
+     },
+     "PD": {
+      "paris": 128,
+      "u": 7.93,
+      "roi": 0.062
+     },
+     "FL1": {
+      "paris": 124,
+      "u": -10.37,
+      "roi": -0.084
+     },
+     "SA": {
+      "paris": 159,
+      "u": -5.31,
+      "roi": -0.033
+     },
+     "BL1": {
+      "paris": 116,
+      "u": 7.71,
+      "roi": 0.066
+     },
+     "DED": {
+      "paris": 145,
+      "u": -3.69,
+      "roi": -0.025
+     },
+     "ELC": {
+      "paris": 114,
+      "u": -15.01,
+      "roi": -0.132
+     }
+    }
+   },
+   "favori ≥ 65 %": {
+    "paris": 425,
+    "gagnes": 322,
+    "attendus": 312.082,
+    "coteMoy": 1.336,
+    "unites": 2.69,
+    "roi": 0.006,
+    "roiIC": [
+     -0.042,
+     0.065
+    ],
+    "clv": -0.054,
+    "clvIC": [
+     -0.057,
+     -0.051
+    ],
+    "clvPositifs": 27,
+    "parChampionnat": {
+     "PL": {
+      "paris": 66,
+      "u": -2.63,
+      "roi": -0.04
+     },
+     "PD": {
+      "paris": 58,
+      "u": 2.37,
+      "roi": 0.041
+     },
+     "FL1": {
+      "paris": 63,
+      "u": 0.9,
+      "roi": 0.014
+     },
+     "SA": {
+      "paris": 81,
+      "u": -1.6,
+      "roi": -0.02
+     },
+     "BL1": {
+      "paris": 55,
+      "u": 4.66,
+      "roi": 0.085
+     },
+     "DED": {
+      "paris": 75,
+      "u": -2.25,
+      "roi": -0.03
+     },
+     "ELC": {
+      "paris": 27,
+      "u": 1.24,
+      "roi": 0.046
+     }
+    }
+   },
+   "value ≥ 2 % (cote ≤ 4)": {
+    "paris": 64,
+    "gagnes": 18,
+    "attendus": 23.444,
+    "coteMoy": 3.017,
+    "unites": -14.09,
+    "roi": -0.22,
+    "roiIC": [
+     -0.483,
+     0.128
+    ],
+    "clv": -0.054,
+    "clvIC": [
+     -0.073,
+     -0.032
+    ],
+    "clvPositifs": 13,
+    "parChampionnat": {
+     "ELC": {
+      "paris": 64,
+      "u": -14.09,
+      "roi": -0.22
+     }
+    }
+   },
+   "value ≥ 5 % (cote ≤ 4)": {
+    "paris": 26,
+    "gagnes": 6,
+    "attendus": 9.61,
+    "coteMoy": 3.092,
+    "unites": -9,
+    "roi": -0.346,
+    "roiIC": [
+     -0.808,
+     0.133
+    ],
+    "clv": -0.051,
+    "clvIC": [
+     -0.085,
+     -0.017
+    ],
+    "clvPositifs": 6,
+    "parChampionnat": {
+     "ELC": {
+      "paris": 26,
+      "u": -9,
+      "roi": -0.346
+     }
+    }
+   },
+   "value ≥ 5 % (toutes cotes)": {
+    "paris": 52,
+    "gagnes": 9,
+    "attendus": 14.128,
+    "coteMoy": 5.269,
+    "unites": -18.75,
+    "roi": -0.361,
+    "roiIC": [
+     -0.725,
+     0.131
+    ],
+    "clv": -0.044,
+    "clvIC": [
+     -0.071,
+     -0.013
+    ],
+    "clvPositifs": 15,
+    "parChampionnat": {
+     "ELC": {
+      "paris": 52,
+      "u": -18.75,
+      "roi": -0.361
+     }
+    }
+   },
+   "value ≥ 10 % (toutes cotes)": {
+    "paris": 26,
+    "gagnes": 5,
+    "attendus": 6.837,
+    "coteMoy": 6.019,
+    "unites": -8.25,
+    "roi": -0.317,
+    "roiIC": [
+     -0.838,
+     0.354
+    ],
+    "clv": -0.035,
+    "clvIC": [
+     -0.072,
+     0.014
+    ],
+    "clvPositifs": 9,
+    "parChampionnat": {
+     "ELC": {
+      "paris": 26,
+      "u": -8.25,
+      "roi": -0.317
+     }
+    }
+   }
+  }
+ },
+ "secondes": 370
+}

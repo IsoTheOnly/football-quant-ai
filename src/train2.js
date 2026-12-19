@@ -422,6 +422,7 @@
       oddsOf(r) ? { p3: FQ.blend(r.p3, oddsOf(r), wOf(r.comp), M).p3 } : {},
       r.ou && U2.isNum(r.pO) ? { pO: gW * r.pO + (1 - gW) * two(r.ou) } : {}));
     const trainB = blendRows(fitC), valB = blendRows(valC), testB = blendRows(testC);
+    if (o.keepRows) out._rows = { train: trainB, val: valB, test: testB };
     // après le gel du test : même modèle, matchs jamais vus pendant le développement (information, aucun choix n'en dépend)
     if (o.postTo && o.postTo > o.testTo) {
       const post = [];

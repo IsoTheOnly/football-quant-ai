@@ -1,0 +1,16 @@
+piste,hypothese,methode_configuration,resultat,incertitude,decision,justification
+Retrait de marge,Une méthode de retrait de marge décrit mieux les issues,"log loss hors échantillon, 5 méthodes × 3 sources","Shin / additif ≈ −0,0006 vs proportionnel",IC excluant 0 pour Shin (dév. et test),retenu en contre-test,"gain minime, sans effet sur les tickets"
+Consensus multibookmaker,Le consensus bat Pinnacle,"moyenne, médiane, pondéré 1/marge²","+0,0004 à +0,0006 (moins bon)",IC excluant 0,rejeté,Pinnacle reste la meilleure référence
+Betfair,La bourse est plus juste,commission 5 %,"+0,0011 (moins bon)",IC touchant 0,rejeté,couverture 2024-25+ seulement
+Modèles sportifs,Les statistiques prédisent mieux que le marché,"Poisson, Dixon-Coles, bivarié, Elo, multinomiale, L2, GAM, LightGBM","+0,012 à +0,023",IC excluant 0,rejeté,le marché intègre déjà l'information
+Hybrides et ML,Le marché a des erreurs résiduelles explicables,"logistique, hiérarchique, LightGBM résiduel, XGBoost, forêt, ensemble","−0,0001 à +0,007",aucun significatif,rejeté,"surapprentissage, pas de gain"
+Variables (16 familles),Une famille apporte au-delà du marché,"apport, ablation, redondance, Holm",aucune significative,voir registre_variables.csv,toutes rejetées,"Holm, test 2025-26 confirme"
+Combinés,Combiner des favoris augmente la chance,"2 à 5 sélections, chance ≥ 50–60 %","≈ −6,3 % (dév.), −8,3 % (test)",IC excluant la référence,rejeté,la marge est payée à chaque sélection
+Plages de cotes,Une plage a une meilleure espérance,"simples 2–2,3 / 2,3–3 / 3–5 / 5–10","3–5 : −2,1 % (dév.), −2,4 % (test)",meilleure que la référence,piste,favorable aux paliers
+Espérance estimée,Maximiser p × cote réduit la perte,"Shin et marché recalibré, chance ≥ 30–40 %","champion EV_shin_0.3 : −1,3 % (dév.), −2,5 % (test)","Holm significatif en dév., p = 0,03 en test",retenu (champion),reste négatif
+Incertitude,Pénaliser la dispersion entre bookmakers,p − k·σ,"≈ −3,7 %",pas de gain,rejeté,
+Abstention,Ne jouer que si l'espérance estimée dépasse un seuil,"−3 %, −1 %, 0 %","−2,1 à −2,9 % avec 47 à 190 tickets",non significatif,rejeté,trop peu de tickets
+Bons prix,Cote ≥ cote juste Pinnacle,"seuils 0, 1, 2 %","+1,6 à +1,8 % (dév.)",IC excluant 0 en dév.,"non éligible (< 100 tickets) ; 14 tickets en test : −0,6 %",à suivre en réel
+Politique selon l'état,Changer de règle quand le coffre est plein,simple 3–5 ou prudent,"≈ −3,2 %",pas de gain,rejeté,
+Marchés et bookmakers,Restreindre au 1N2 ou à Bet 365,,"≈ −3,7 %",pas de gain,rejeté,
+Structure du jeu,La cote du ticket change la chance d'atteindre 1 M€,théorie + simulation conditionnelle,cote 2 = la pire ; cote 3–5 ≈ ×4,analytique,retenu comme principe,le coffre neutralise les premiers gains à cote 2

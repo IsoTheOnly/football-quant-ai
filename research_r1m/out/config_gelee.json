@@ -1,0 +1,233 @@
+{
+ "abstention": "aucun ticket si aucune combinaison valide ; règles d'abstention propres à chaque finaliste",
+ "bootstrap": {
+  "blocs": [
+   5,
+   10,
+   20,
+   "auto"
+  ],
+  "reps": 10000,
+  "stationnaire": true
+ },
+ "causalite": "cote d'avant-match utilisable après son heure de relevé estimée (vendredi / mardi 16:00 Londres) ; coup d'envoi entre s + 30 min et s + 72 h",
+ "champion": "EV_shin_0.3",
+ "comptabilisation": "règles immuables du mandat, section 2 ; parcours en cours en fin de période = censuré",
+ "contre_tests": "voir r1m/campaign.py, fonction counter_tests",
+ "critere_principal": "espérance moyenne à la clôture, référence principale = Pinnacle sans marge (proportionnelle), sinon consensus de clôture hors Pinnacle",
+ "date_gel": "2026-12-20T17:55:47",
+ "departage_bookmakers": "chance la plus haute à 10 % près, puis espérance estimée",
+ "eligibilite": "au moins 100 tickets sur 2023-24 + 2024-25",
+ "graine": 20261220,
+ "manquants": "match sans cote d'avant-match du bookmaker : non sélectionnable ; sans cote de clôture de la référence : référence suivante",
+ "modeles_retenus": "probabilités du marché (Pinnacle, normalisation proportionnelle ; repli : moyenne du marché) — aucun modèle ni variable n'a amélioré le marché en développement",
+ "references_de_cloture": [
+  "pinnacle",
+  "consensus_hors_pinnacle",
+  "betfair",
+  "consensus_robuste",
+  "principale"
+ ],
+ "regles_testees_en_2025_26": {
+  "ABST_EDGE_0.01": {
+   "books": [
+    "B365",
+    "BW",
+    "WH"
+   ],
+   "delay_h": 0.0,
+   "drop_frac": 0.0,
+   "edge_min": 0.01,
+   "ev_min": null,
+   "haircut_post": 0.0,
+   "haircut_pre": 0.0,
+   "hi": 1000000000.0,
+   "id": "ABST_EDGE_0.01",
+   "k_lcb": 0.0,
+   "leg_hi": 1000000000.0,
+   "leg_lo": 1.01,
+   "lo": 2.0,
+   "markets": [
+    "1N2",
+    "OU"
+   ],
+   "max_legs": 15,
+   "name": "Abstention sauf cote ≥ cote juste Pinnacle +1% sur chaque sélection",
+   "objective": "p",
+   "p_over": 0.0,
+   "pmin": 0.3,
+   "prob": "prop",
+   "random_pick": false,
+   "state_rule": null,
+   "synthetic_dc": false,
+   "use_close_probs": false
+  },
+  "COMB_L3_p0.6": {
+   "books": [
+    "B365",
+    "BW",
+    "WH"
+   ],
+   "delay_h": 0.0,
+   "drop_frac": 0.0,
+   "edge_min": null,
+   "ev_min": null,
+   "haircut_post": 0.0,
+   "haircut_pre": 0.0,
+   "hi": 1000000000.0,
+   "id": "COMB_L3_p0.6",
+   "k_lcb": 0.0,
+   "leg_hi": 1.6,
+   "leg_lo": 1.01,
+   "lo": 2.0,
+   "markets": [
+    "1N2",
+    "OU"
+   ],
+   "max_legs": 3,
+   "name": "Combinés ≤ 3 sélections, chance ≥ 60%, cote ≤ 1.6 par sélection",
+   "objective": "p",
+   "p_over": 0.0,
+   "pmin": 0.6,
+   "prob": "prop",
+   "random_pick": false,
+   "state_rule": null,
+   "synthetic_dc": false,
+   "use_close_probs": false
+  },
+  "EV_recal_0.4": {
+   "books": [
+    "B365",
+    "BW",
+    "WH"
+   ],
+   "delay_h": 0.0,
+   "drop_frac": 0.0,
+   "edge_min": null,
+   "ev_min": null,
+   "haircut_post": 0.0,
+   "haircut_pre": 0.0,
+   "hi": 1000000000.0,
+   "id": "EV_recal_0.4",
+   "k_lcb": 0.0,
+   "leg_hi": 1000000000.0,
+   "leg_lo": 1.01,
+   "lo": 2.0,
+   "markets": [
+    "1N2",
+    "OU"
+   ],
+   "max_legs": 15,
+   "name": "Espérance estimée maximale (recal), chance ≥ 40%",
+   "objective": "ev",
+   "p_over": 0.0,
+   "pmin": 0.4,
+   "prob": "recal",
+   "random_pick": false,
+   "state_rule": null,
+   "synthetic_dc": false,
+   "use_close_probs": false
+  },
+  "EV_shin_0.3": {
+   "books": [
+    "B365",
+    "BW",
+    "WH"
+   ],
+   "delay_h": 0.0,
+   "drop_frac": 0.0,
+   "edge_min": null,
+   "ev_min": null,
+   "haircut_post": 0.0,
+   "haircut_pre": 0.0,
+   "hi": 1000000000.0,
+   "id": "EV_shin_0.3",
+   "k_lcb": 0.0,
+   "leg_hi": 1000000000.0,
+   "leg_lo": 1.01,
+   "lo": 2.0,
+   "markets": [
+    "1N2",
+    "OU"
+   ],
+   "max_legs": 15,
+   "name": "Espérance estimée maximale (shin), chance ≥ 30%",
+   "objective": "ev",
+   "p_over": 0.0,
+   "pmin": 0.3,
+   "prob": "shin",
+   "random_pick": false,
+   "state_rule": null,
+   "synthetic_dc": false,
+   "use_close_probs": false
+  },
+  "REF": {
+   "books": [
+    "B365",
+    "BW",
+    "WH"
+   ],
+   "delay_h": 0.0,
+   "drop_frac": 0.0,
+   "edge_min": null,
+   "ev_min": null,
+   "haircut_post": 0.0,
+   "haircut_pre": 0.0,
+   "hi": 1000000000.0,
+   "id": "REF",
+   "k_lcb": 0.0,
+   "leg_hi": 1000000000.0,
+   "leg_lo": 1.01,
+   "lo": 2.0,
+   "markets": [
+    "1N2",
+    "OU"
+   ],
+   "max_legs": 15,
+   "name": "Référence : ticket le plus probable, cote ≥ 2, chance ≥ 40 % par sélection, marché Pinnacle sans marge",
+   "objective": "p",
+   "p_over": 0.0,
+   "pmin": 0.4,
+   "prob": "prop",
+   "random_pick": false,
+   "state_rule": null,
+   "synthetic_dc": false,
+   "use_close_probs": false
+  },
+  "SIMPLE_3_5": {
+   "books": [
+    "B365",
+    "BW",
+    "WH"
+   ],
+   "delay_h": 0.0,
+   "drop_frac": 0.0,
+   "edge_min": null,
+   "ev_min": null,
+   "haircut_post": 0.0,
+   "haircut_pre": 0.0,
+   "hi": 5,
+   "id": "SIMPLE_3_5",
+   "k_lcb": 0.0,
+   "leg_hi": 1000000000.0,
+   "leg_lo": 1.01,
+   "lo": 3,
+   "markets": [
+    "1N2",
+    "OU"
+   ],
+   "max_legs": 1,
+   "name": "Simple à cote 3–5",
+   "objective": "p",
+   "p_over": 0.0,
+   "pmin": 0.0,
+   "prob": "prop",
+   "random_pick": false,
+   "state_rule": null,
+   "synthetic_dc": false,
+   "use_close_probs": false
+  }
+ },
+ "retrait_de_marge": "proportionnel (sources alternatives évaluées en contre-test)",
+ "variables_retenues": []
+}

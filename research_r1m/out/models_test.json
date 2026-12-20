@@ -1,0 +1,1625 @@
+{
+ "periode": "test 2025-26",
+ "reference": "Pinnacle avant-match, normalisation proportionnelle (repli : moyenne du marché)",
+ "modeles": [
+  {
+   "modele": "Pinnacle · raw",
+   "n": 1304,
+   "logloss": 0.93971,
+   "brier": 0.58359,
+   "ecart_marche": -0.03903,
+   "ic95": [
+    -0.03983,
+    -0.03827
+   ],
+   "p_amelioration": 0.0,
+   "pente_calibration": 1.09,
+   "intercept_calibration": -0.014,
+   "ece": 0.0191,
+   "par_saison": {
+    "2526": -0.03903
+   },
+   "par_championnat": {
+    "BL1": -0.03463,
+    "DED": -0.05144,
+    "ELC": -0.04741,
+    "FL1": -0.03468,
+    "PD": -0.03465,
+    "PL": -0.03481,
+    "SA": -0.0345
+   }
+  },
+  {
+   "modele": "Pinnacle · prop",
+   "n": 1304,
+   "logloss": 0.97874,
+   "brier": 0.58347,
+   "ecart_marche": 0.0,
+   "ic95": [
+    0.0,
+    0.0
+   ],
+   "p_amelioration": 1.0,
+   "pente_calibration": 1.131,
+   "intercept_calibration": 0.084,
+   "ece": 0.0137,
+   "par_saison": {
+    "2526": 0.0
+   },
+   "par_championnat": {
+    "BL1": 0.0,
+    "DED": 0.0,
+    "ELC": 0.0,
+    "FL1": 0.0,
+    "PD": 0.0,
+    "PL": 0.0,
+    "SA": 0.0
+   }
+  },
+  {
+   "modele": "Pinnacle · add",
+   "n": 1304,
+   "logloss": 0.97779,
+   "brier": 0.58304,
+   "ecart_marche": -0.00095,
+   "ic95": [
+    -0.00184,
+    4e-05
+   ],
+   "p_amelioration": 0.0345,
+   "pente_calibration": 1.075,
+   "intercept_calibration": 0.048,
+   "ece": 0.0132,
+   "par_saison": {
+    "2526": -0.00095
+   },
+   "par_championnat": {
+    "BL1": -0.00248,
+    "DED": -0.00092,
+    "ELC": 0.00015,
+    "FL1": -0.00124,
+    "PD": -0.00208,
+    "PL": -0.00072,
+    "SA": -0.00021
+   }
+  },
+  {
+   "modele": "Pinnacle · power",
+   "n": 1304,
+   "logloss": 0.97783,
+   "brier": 0.58303,
+   "ecart_marche": -0.00091,
+   "ic95": [
+    -0.00187,
+    0.00016
+   ],
+   "p_amelioration": 0.05,
+   "pente_calibration": 1.07,
+   "intercept_calibration": 0.045,
+   "ece": 0.0128,
+   "par_saison": {
+    "2526": -0.00091
+   },
+   "par_championnat": {
+    "BL1": -0.00218,
+    "DED": -0.00105,
+    "ELC": 0.00016,
+    "FL1": -0.00124,
+    "PD": -0.00227,
+    "PL": -0.00067,
+    "SA": 7e-05
+   }
+  },
+  {
+   "modele": "Pinnacle · shin",
+   "n": 1304,
+   "logloss": 0.97799,
+   "brier": 0.58313,
+   "ecart_marche": -0.00075,
+   "ic95": [
+    -0.00139,
+    -5e-05
+   ],
+   "p_amelioration": 0.021,
+   "pente_calibration": 1.089,
+   "intercept_calibration": 0.057,
+   "ece": 0.0115,
+   "par_saison": {
+    "2526": -0.00075
+   },
+   "par_championnat": {
+    "BL1": -0.00185,
+    "DED": -0.0009,
+    "ELC": 9e-05,
+    "FL1": -0.00096,
+    "PD": -0.00157,
+    "PL": -0.00056,
+    "SA": -0.00018
+   }
+  },
+  {
+   "modele": "Bet365 · raw",
+   "n": 2610,
+   "logloss": 0.93366,
+   "brier": 0.5933,
+   "ecart_marche": -0.05754,
+   "ic95": [
+    -0.05866,
+    -0.05641
+   ],
+   "p_amelioration": 0.0,
+   "pente_calibration": 0.999,
+   "intercept_calibration": -0.101,
+   "ece": 0.0212,
+   "par_saison": {
+    "2526": -0.05754
+   },
+   "par_championnat": {
+    "BL1": -0.05545,
+    "DED": -0.05206,
+    "ELC": -0.07332,
+    "FL1": -0.05497,
+    "PD": -0.05503,
+    "PL": -0.05095,
+    "SA": -0.05186
+   }
+  },
+  {
+   "modele": "Bet365 · prop",
+   "n": 2610,
+   "logloss": 0.99207,
+   "brier": 0.59212,
+   "ecart_marche": 0.00087,
+   "ic95": [
+    -5e-05,
+    0.00181
+   ],
+   "p_amelioration": 0.9665,
+   "pente_calibration": 1.051,
+   "intercept_calibration": 0.033,
+   "ece": 0.0138,
+   "par_saison": {
+    "2526": 0.00087
+   },
+   "par_championnat": {
+    "BL1": -0.00166,
+    "DED": 0.00316,
+    "ELC": 0.00063,
+    "FL1": -0.00023,
+    "PD": -0.00043,
+    "PL": 0.00272,
+    "SA": 0.00175
+   }
+  },
+  {
+   "modele": "Bet365 · add",
+   "n": 2610,
+   "logloss": 0.99173,
+   "brier": 0.59205,
+   "ecart_marche": 0.00054,
+   "ic95": [
+    -0.00102,
+    0.0022
+   ],
+   "p_amelioration": 0.74,
+   "pente_calibration": 0.979,
+   "intercept_calibration": -0.013,
+   "ece": 0.0169,
+   "par_saison": {
+    "2526": 0.00054
+   },
+   "par_championnat": {
+    "BL1": -0.0039,
+    "DED": 0.00413,
+    "ELC": 0.00093,
+    "FL1": -0.0011,
+    "PD": -0.00281,
+    "PL": 0.00387,
+    "SA": 0.00198
+   }
+  },
+  {
+   "modele": "Bet365 · power",
+   "n": 2610,
+   "logloss": 0.9918,
+   "brier": 0.59206,
+   "ecart_marche": 0.0006,
+   "ic95": [
+    -0.00101,
+    0.00234
+   ],
+   "p_amelioration": 0.7615,
+   "pente_calibration": 0.974,
+   "intercept_calibration": -0.017,
+   "ece": 0.0171,
+   "par_saison": {
+    "2526": 0.0006
+   },
+   "par_championnat": {
+    "BL1": -0.00369,
+    "DED": 0.00393,
+    "ELC": 0.0014,
+    "FL1": -0.00104,
+    "PD": -0.00328,
+    "PL": 0.00411,
+    "SA": 0.00191
+   }
+  },
+  {
+   "modele": "Bet365 · shin",
+   "n": 2610,
+   "logloss": 0.99174,
+   "brier": 0.59202,
+   "ecart_marche": 0.00054,
+   "ic95": [
+    -0.00081,
+    0.00196
+   ],
+   "p_amelioration": 0.773,
+   "pente_calibration": 0.997,
+   "intercept_calibration": -0.002,
+   "ece": 0.0154,
+   "par_saison": {
+    "2526": 0.00054
+   },
+   "par_championnat": {
+    "BL1": -0.00339,
+    "DED": 0.00369,
+    "ELC": 0.00082,
+    "FL1": -0.00096,
+    "PD": -0.00226,
+    "PL": 0.00353,
+    "SA": 0.00182
+   }
+  },
+  {
+   "modele": "Moyenne du marché · raw",
+   "n": 2610,
+   "logloss": 0.92822,
+   "brier": 0.59302,
+   "ecart_marche": -0.06297,
+   "ic95": [
+    -0.06398,
+    -0.06191
+   ],
+   "p_amelioration": 0.0,
+   "pente_calibration": 1.007,
+   "intercept_calibration": -0.104,
+   "ece": 0.0224,
+   "par_saison": {
+    "2526": -0.06297
+   },
+   "par_championnat": {
+    "BL1": -0.06549,
+    "DED": -0.06857,
+    "ELC": -0.06214,
+    "FL1": -0.06468,
+    "PD": -0.06259,
+    "PL": -0.05701,
+    "SA": -0.06264
+   }
+  },
+  {
+   "modele": "Moyenne du marché · prop",
+   "n": 2610,
+   "logloss": 0.99123,
+   "brier": 0.59173,
+   "ecart_marche": 3e-05,
+   "ic95": [
+    -0.00046,
+    0.00056
+   ],
+   "p_amelioration": 0.5735,
+   "pente_calibration": 1.064,
+   "intercept_calibration": 0.041,
+   "ece": 0.0095,
+   "par_saison": {
+    "2526": 3e-05
+   },
+   "par_championnat": {
+    "BL1": 0.00022,
+    "DED": 0.00037,
+    "ELC": 0.00032,
+    "FL1": 6e-05,
+    "PD": 1e-05,
+    "PL": -0.00058,
+    "SA": -0.0002
+   }
+  },
+  {
+   "modele": "Moyenne du marché · add",
+   "n": 2610,
+   "logloss": 0.99084,
+   "brier": 0.59159,
+   "ecart_marche": -0.00036,
+   "ic95": [
+    -0.00155,
+    0.00091
+   ],
+   "p_amelioration": 0.29,
+   "pente_calibration": 0.985,
+   "intercept_calibration": -0.01,
+   "ece": 0.015,
+   "par_saison": {
+    "2526": -0.00036
+   },
+   "par_championnat": {
+    "BL1": -0.00145,
+    "DED": 0.00138,
+    "ELC": 0.0004,
+    "FL1": -0.00104,
+    "PD": -0.00241,
+    "PL": 0.00053,
+    "SA": -0.0003
+   }
+  },
+  {
+   "modele": "Moyenne du marché · power",
+   "n": 2610,
+   "logloss": 0.99089,
+   "brier": 0.59161,
+   "ecart_marche": -0.00031,
+   "ic95": [
+    -0.00156,
+    0.00098
+   ],
+   "p_amelioration": 0.319,
+   "pente_calibration": 0.979,
+   "intercept_calibration": -0.014,
+   "ece": 0.0154,
+   "par_saison": {
+    "2526": -0.00031
+   },
+   "par_championnat": {
+    "BL1": -0.00143,
+    "DED": 0.00111,
+    "ELC": 0.00074,
+    "FL1": -0.00087,
+    "PD": -0.00295,
+    "PL": 0.00089,
+    "SA": -0.0002
+   }
+  },
+  {
+   "modele": "Moyenne du marché · shin",
+   "n": 2610,
+   "logloss": 0.99083,
+   "brier": 0.59157,
+   "ecart_marche": -0.00037,
+   "ic95": [
+    -0.00128,
+    0.00063
+   ],
+   "p_amelioration": 0.234,
+   "pente_calibration": 1.005,
+   "intercept_calibration": 0.003,
+   "ece": 0.015,
+   "par_saison": {
+    "2526": -0.00037
+   },
+   "par_championnat": {
+    "BL1": -0.00121,
+    "DED": 0.00086,
+    "ELC": 0.00036,
+    "FL1": -0.00084,
+    "PD": -0.00188,
+    "PL": 0.0002,
+    "SA": -0.00039
+   }
+  },
+  {
+   "modele": "Consensus moyen",
+   "n": 2610,
+   "logloss": 0.9915,
+   "brier": 0.59185,
+   "ecart_marche": 0.0003,
+   "ic95": [
+    -0.00025,
+    0.00087
+   ],
+   "p_amelioration": 0.8655,
+   "pente_calibration": 1.062,
+   "intercept_calibration": 0.04,
+   "ece": 0.0107,
+   "par_saison": {
+    "2526": 0.0003
+   },
+   "par_championnat": {
+    "BL1": 0.00055,
+    "DED": 0.00083,
+    "ELC": 0.00059,
+    "FL1": -0.00029,
+    "PD": 7e-05,
+    "PL": -0.00021,
+    "SA": 0.00047
+   }
+  },
+  {
+   "modele": "Consensus médian robuste",
+   "n": 2610,
+   "logloss": 0.99156,
+   "brier": 0.59189,
+   "ecart_marche": 0.00037,
+   "ic95": [
+    -0.0002,
+    0.00098
+   ],
+   "p_amelioration": 0.897,
+   "pente_calibration": 1.063,
+   "intercept_calibration": 0.041,
+   "ece": 0.0102,
+   "par_saison": {
+    "2526": 0.00037
+   },
+   "par_championnat": {
+    "BL1": 0.00068,
+    "DED": 0.00112,
+    "ELC": 0.00044,
+    "FL1": 0.00012,
+    "PD": 0.00031,
+    "PL": -0.00057,
+    "SA": 0.00058
+   }
+  },
+  {
+   "modele": "Consensus pondéré (1/marge²)",
+   "n": 2610,
+   "logloss": 0.99149,
+   "brier": 0.59187,
+   "ecart_marche": 0.00029,
+   "ic95": [
+    -0.00022,
+    0.00081
+   ],
+   "p_amelioration": 0.878,
+   "pente_calibration": 1.06,
+   "intercept_calibration": 0.039,
+   "ece": 0.0108,
+   "par_saison": {
+    "2526": 0.00029
+   },
+   "par_championnat": {
+    "BL1": 0.00049,
+    "DED": 0.00093,
+    "ELC": 0.00078,
+    "FL1": -0.00038,
+    "PD": -0.00017,
+    "PL": -0.00031,
+    "SA": 0.00049
+   }
+  },
+  {
+   "modele": "Betfair (commission 5 %) · prop",
+   "n": 2449,
+   "logloss": 0.99177,
+   "brier": 0.59219,
+   "ecart_marche": 0.0001,
+   "ic95": [
+    -0.00092,
+    0.00127
+   ],
+   "p_amelioration": 0.527,
+   "pente_calibration": 1.027,
+   "intercept_calibration": 0.018,
+   "ece": 0.0135,
+   "par_saison": {
+    "2526": 0.0001
+   },
+   "par_championnat": {
+    "BL1": -0.00245,
+    "DED": 0.00224,
+    "ELC": 7e-05,
+    "FL1": 0.00108,
+    "PD": -0.00062,
+    "PL": -0.00023,
+    "SA": 0.00069
+   }
+  },
+  {
+   "modele": "Betfair brut · prop",
+   "n": 2449,
+   "logloss": 0.99173,
+   "brier": 0.59219,
+   "ecart_marche": 5e-05,
+   "ic95": [
+    -0.00108,
+    0.0014
+   ],
+   "p_amelioration": 0.5,
+   "pente_calibration": 1.008,
+   "intercept_calibration": 0.005,
+   "ece": 0.0141,
+   "par_saison": {
+    "2526": 5e-05
+   },
+   "par_championnat": {
+    "BL1": -0.00328,
+    "DED": 0.00244,
+    "ELC": 0.00032,
+    "FL1": 0.00085,
+    "PD": -0.00112,
+    "PL": 0.00047,
+    "SA": 0.00053
+   }
+  },
+  {
+   "modele": "Poisson indépendant (forces dynamiques)",
+   "n": 2575,
+   "logloss": 1.01216,
+   "brier": 0.60507,
+   "ecart_marche": 0.0207,
+   "ic95": [
+    0.01631,
+    0.02535
+   ],
+   "p_amelioration": 1.0,
+   "pente_calibration": 0.984,
+   "intercept_calibration": -0.01,
+   "ece": 0.0139,
+   "par_saison": {
+    "2526": 0.0207
+   },
+   "par_championnat": {
+    "BL1": 0.02891,
+    "DED": 0.01388,
+    "ELC": 0.02286,
+    "FL1": 0.03222,
+    "PD": 0.01541,
+    "PL": 0.01278,
+    "SA": 0.02026
+   }
+  },
+  {
+   "modele": "Dixon-Coles (forces dynamiques)",
+   "n": 2575,
+   "logloss": 1.01211,
+   "brier": 0.60508,
+   "ecart_marche": 0.02065,
+   "ic95": [
+    0.01574,
+    0.02578
+   ],
+   "p_amelioration": 1.0,
+   "pente_calibration": 0.993,
+   "intercept_calibration": -0.004,
+   "ece": 0.0102,
+   "par_saison": {
+    "2526": 0.02065
+   },
+   "par_championnat": {
+    "BL1": 0.02752,
+    "DED": 0.01429,
+    "ELC": 0.02341,
+    "FL1": 0.03322,
+    "PD": 0.01597,
+    "PL": 0.01077,
+    "SA": 0.02054
+   }
+  },
+  {
+   "modele": "Poisson bivarié (λ3 = 0,1)",
+   "n": 2575,
+   "logloss": 1.01165,
+   "brier": 0.60484,
+   "ecart_marche": 0.02019,
+   "ic95": [
+    0.01553,
+    0.02506
+   ],
+   "p_amelioration": 1.0,
+   "pente_calibration": 0.98,
+   "intercept_calibration": -0.013,
+   "ece": 0.0108,
+   "par_saison": {
+    "2526": 0.02019
+   },
+   "par_championnat": {
+    "BL1": 0.02781,
+    "DED": 0.0119,
+    "ELC": 0.02404,
+    "FL1": 0.03173,
+    "PD": 0.01566,
+    "PL": 0.01067,
+    "SA": 0.01981
+   }
+  },
+  {
+   "modele": "Ratings dérivés des cotes passées",
+   "n": 2575,
+   "logloss": 1.00069,
+   "brier": 0.59747,
+   "ecart_marche": 0.00923,
+   "ic95": [
+    0.00424,
+    0.01386
+   ],
+   "p_amelioration": 1.0,
+   "pente_calibration": 1.075,
+   "intercept_calibration": 0.049,
+   "ece": 0.0093,
+   "par_saison": {
+    "2526": 0.00923
+   },
+   "par_championnat": {
+    "BL1": 0.01112,
+    "DED": 0.00334,
+    "ELC": 0.01872,
+    "FL1": 0.00924,
+    "PD": 0.0057,
+    "PL": 0.00622,
+    "SA": 0.00513
+   }
+  },
+  {
+   "modele": "Elo (régression logistique sur l'écart)",
+   "n": 2610,
+   "logloss": 1.01084,
+   "brier": 0.6045,
+   "ecart_marche": 0.01964,
+   "ic95": [
+    0.01355,
+    0.02633
+   ],
+   "p_amelioration": 1.0,
+   "pente_calibration": 0.896,
+   "intercept_calibration": -0.067,
+   "ece": 0.0203,
+   "par_saison": {
+    "2526": 0.01964
+   },
+   "par_championnat": {
+    "BL1": 0.01596,
+    "DED": 0.01702,
+    "ELC": 0.01787,
+    "FL1": 0.02291,
+    "PD": 0.02787,
+    "PL": 0.00977,
+    "SA": 0.02631
+   }
+  },
+  {
+   "modele": "Régression multinomiale (variables sportives)",
+   "n": 2610,
+   "logloss": 1.00472,
+   "brier": 0.60079,
+   "ecart_marche": 0.01352,
+   "ic95": [
+    0.00871,
+    0.01812
+   ],
+   "p_amelioration": 1.0,
+   "pente_calibration": 0.897,
+   "intercept_calibration": -0.066,
+   "ece": 0.0135,
+   "par_saison": {
+    "2526": 0.01352
+   },
+   "par_championnat": {
+    "BL1": 0.0096,
+    "DED": 0.02173,
+    "ELC": 0.01506,
+    "FL1": 0.00574,
+    "PD": 0.01079,
+    "PL": 0.00562,
+    "SA": 0.02473
+   }
+  },
+  {
+   "modele": "Régression régularisée L2 forte (sportives)",
+   "n": 2610,
+   "logloss": 1.0045,
+   "brier": 0.60067,
+   "ecart_marche": 0.01331,
+   "ic95": [
+    0.00856,
+    0.01775
+   ],
+   "p_amelioration": 1.0,
+   "pente_calibration": 0.902,
+   "intercept_calibration": -0.063,
+   "ece": 0.013,
+   "par_saison": {
+    "2526": 0.01331
+   },
+   "par_championnat": {
+    "BL1": 0.01052,
+    "DED": 0.0215,
+    "ELC": 0.01481,
+    "FL1": 0.00607,
+    "PD": 0.01012,
+    "PL": 0.00536,
+    "SA": 0.02373
+   }
+  },
+  {
+   "modele": "GAM (splines, sportives)",
+   "n": 2610,
+   "logloss": 1.00686,
+   "brier": 0.60227,
+   "ecart_marche": 0.01566,
+   "ic95": [
+    0.01097,
+    0.02055
+   ],
+   "p_amelioration": 1.0,
+   "pente_calibration": 0.894,
+   "intercept_calibration": -0.068,
+   "ece": 0.0136,
+   "par_saison": {
+    "2526": 0.01566
+   },
+   "par_championnat": {
+    "BL1": 0.01237,
+    "DED": 0.00831,
+    "ELC": 0.01983,
+    "FL1": 0.01758,
+    "PD": 0.01427,
+    "PL": 0.00608,
+    "SA": 0.02759
+   }
+  },
+  {
+   "modele": "LightGBM (sportives)",
+   "n": 2610,
+   "logloss": 1.00561,
+   "brier": 0.60099,
+   "ecart_marche": 0.01441,
+   "ic95": [
+    0.00889,
+    0.01969
+   ],
+   "p_amelioration": 1.0,
+   "pente_calibration": 0.909,
+   "intercept_calibration": -0.059,
+   "ece": 0.0142,
+   "par_saison": {
+    "2526": 0.01441
+   },
+   "par_championnat": {
+    "BL1": 0.009,
+    "DED": 0.01472,
+    "ELC": 0.01619,
+    "FL1": 0.00922,
+    "PD": 0.01206,
+    "PL": 0.0201,
+    "SA": 0.01675
+   }
+  },
+  {
+   "modele": "Marché recalibré (logistique sur logits du marché)",
+   "n": 2610,
+   "logloss": 0.9906,
+   "brier": 0.59153,
+   "ecart_marche": -0.0006,
+   "ic95": [
+    -0.00196,
+    0.00074
+   ],
+   "p_amelioration": 0.1875,
+   "pente_calibration": 1.003,
+   "intercept_calibration": 0.002,
+   "ece": 0.0115,
+   "par_saison": {
+    "2526": -0.0006
+   },
+   "par_championnat": {
+    "BL1": -0.00317,
+    "DED": -0.00163,
+    "ELC": 0.00014,
+    "FL1": 0.00102,
+    "PD": 9e-05,
+    "PL": 0.00033,
+    "SA": -0.00167
+   }
+  },
+  {
+   "modele": "Hybride : marché + sportives (logistique)",
+   "n": 2610,
+   "logloss": 0.99196,
+   "brier": 0.59241,
+   "ecart_marche": 0.00076,
+   "ic95": [
+    -0.00205,
+    0.00368
+   ],
+   "p_amelioration": 0.7085,
+   "pente_calibration": 0.986,
+   "intercept_calibration": -0.009,
+   "ece": 0.0118,
+   "par_saison": {
+    "2526": 0.00076
+   },
+   "par_championnat": {
+    "BL1": -0.00483,
+    "DED": 0.00385,
+    "ELC": 0.00475,
+    "FL1": -0.00552,
+    "PD": -0.00175,
+    "PL": 0.00146,
+    "SA": 0.00387
+   }
+  },
+  {
+   "modele": "Hybride : marché + toutes variables (logistique)",
+   "n": 2610,
+   "logloss": 0.99231,
+   "brier": 0.59264,
+   "ecart_marche": 0.00112,
+   "ic95": [
+    -0.00335,
+    0.00517
+   ],
+   "p_amelioration": 0.726,
+   "pente_calibration": 0.977,
+   "intercept_calibration": -0.014,
+   "ece": 0.013,
+   "par_saison": {
+    "2526": 0.00112
+   },
+   "par_championnat": {
+    "BL1": -0.00521,
+    "DED": 0.00406,
+    "ELC": 0.006,
+    "FL1": -0.00592,
+    "PD": 0.00027,
+    "PL": 0.00205,
+    "SA": 0.00234
+   }
+  },
+  {
+   "modele": "Hybride hiérarchique : marché × championnat",
+   "n": 2610,
+   "logloss": 0.99083,
+   "brier": 0.59173,
+   "ecart_marche": -0.00037,
+   "ic95": [
+    -0.00235,
+    0.00154
+   ],
+   "p_amelioration": 0.363,
+   "pente_calibration": 0.998,
+   "intercept_calibration": -0.002,
+   "ece": 0.0093,
+   "par_saison": {
+    "2526": -0.00037
+   },
+   "par_championnat": {
+    "BL1": -0.00237,
+    "DED": -0.00262,
+    "ELC": 0.0012,
+    "FL1": 0.00268,
+    "PD": -0.00254,
+    "PL": 0.00201,
+    "SA": -0.00187
+   }
+  },
+  {
+   "modele": "Hybride LightGBM résiduel (toutes variables)",
+   "n": 2610,
+   "logloss": 0.99105,
+   "brier": 0.5919,
+   "ecart_marche": -0.00015,
+   "ic95": [
+    -0.00334,
+    0.00327
+   ],
+   "p_amelioration": 0.4535,
+   "pente_calibration": 0.997,
+   "intercept_calibration": -0.002,
+   "ece": 0.0068,
+   "par_saison": {
+    "2526": -0.00015
+   },
+   "par_championnat": {
+    "BL1": -0.0036,
+    "DED": -0.00284,
+    "ELC": 0.00434,
+    "FL1": -0.00446,
+    "PD": 0.00139,
+    "PL": 0.00234,
+    "SA": -0.00229
+   }
+  },
+  {
+   "modele": "XGBoost (marché + toutes variables)",
+   "n": 2610,
+   "logloss": 0.99184,
+   "brier": 0.59233,
+   "ecart_marche": 0.00064,
+   "ic95": [
+    -0.00297,
+    0.00427
+   ],
+   "p_amelioration": 0.631,
+   "pente_calibration": 1.017,
+   "intercept_calibration": 0.011,
+   "ece": 0.0059,
+   "par_saison": {
+    "2526": 0.00064
+   },
+   "par_championnat": {
+    "BL1": -0.00346,
+    "DED": -0.00168,
+    "ELC": 0.00748,
+    "FL1": -0.00167,
+    "PD": 0.00141,
+    "PL": -0.00036,
+    "SA": -0.00202
+   }
+  },
+  {
+   "modele": "Forêt aléatoire (marché + toutes variables)",
+   "n": 2610,
+   "logloss": 0.99177,
+   "brier": 0.5919,
+   "ecart_marche": 0.00057,
+   "ic95": [
+    -0.00261,
+    0.00373
+   ],
+   "p_amelioration": 0.6225,
+   "pente_calibration": 1.009,
+   "intercept_calibration": 0.006,
+   "ece": 0.0037,
+   "par_saison": {
+    "2526": 0.00057
+   },
+   "par_championnat": {
+    "BL1": -0.00258,
+    "DED": 0.00903,
+    "ELC": 0.00148,
+    "FL1": -0.00448,
+    "PD": -0.00229,
+    "PL": 0.00191,
+    "SA": 0.00056
+   }
+  },
+  {
+   "modele": "Ensemble (moyenne marché + 2 hybrides)",
+   "n": 2610,
+   "logloss": 0.98999,
+   "brier": 0.59115,
+   "ecart_marche": -0.00121,
+   "ic95": [
+    -0.00331,
+    0.00087
+   ],
+   "p_amelioration": 0.124,
+   "pente_calibration": 1.025,
+   "intercept_calibration": 0.016,
+   "ece": 0.0075,
+   "par_saison": {
+    "2526": -0.00121
+   },
+   "par_championnat": {
+    "BL1": -0.00427,
+    "DED": -0.00098,
+    "ELC": 0.00155,
+    "FL1": -0.0047,
+    "PD": -0.00084,
+    "PL": -1e-05,
+    "SA": -0.00168
+   }
+  }
+ ],
+ "variables": {
+  "elo": {
+   "variables": [
+    "elo_diff"
+   ],
+   "apport_au_dela_du_marche": -0.00023,
+   "ic95": [
+    -0.00083,
+    0.00034
+   ],
+   "p": 0.223,
+   "par_saison": {
+    "2526": -0.00023
+   },
+   "par_championnat": {
+    "BL1": 0.00091,
+    "DED": 8e-05,
+    "ELC": -0.00026,
+    "FL1": -0.00052,
+    "PD": -0.0009,
+    "PL": 0.00026,
+    "SA": -0.00094
+   },
+   "ablation_perte_si_retiree": 3e-05,
+   "ablation_ic95": [
+    -0.00019,
+    0.00023
+   ],
+   "redondance_R2_avec_marche": 0.846,
+   "couverture": 1.0,
+   "holm": {
+    "p": 0.223,
+    "seuil_holm": 0.004166666666666667,
+    "rejet": false
+   },
+   "decision": "rejetée"
+  },
+  "forme": {
+   "variables": [
+    "pts5_h",
+    "pts5_a",
+    "pts5_diff"
+   ],
+   "apport_au_dela_du_marche": -0.00034,
+   "ic95": [
+    -0.00103,
+    0.00039
+   ],
+   "p": 0.1585,
+   "par_saison": {
+    "2526": -0.00034
+   },
+   "par_championnat": {
+    "BL1": -0.00183,
+    "DED": 0.00035,
+    "ELC": -0.00028,
+    "FL1": -0.00011,
+    "PD": -0.00068,
+    "PL": 0.00032,
+    "SA": -0.0003
+   },
+   "ablation_perte_si_retiree": 0.00032,
+   "ablation_ic95": [
+    -0.00025,
+    0.00093
+   ],
+   "redondance_R2_avec_marche": 0.274,
+   "couverture": 0.997,
+   "holm": {
+    "p": 0.1585,
+    "seuil_holm": 0.0035714285714285718,
+    "rejet": false
+   },
+   "decision": "rejetée"
+  },
+  "buts": {
+   "variables": [
+    "gf10_h",
+    "ga10_h",
+    "gf10_a",
+    "ga10_a",
+    "gd10_diff"
+   ],
+   "apport_au_dela_du_marche": -0.00016,
+   "ic95": [
+    -0.00119,
+    0.00085
+   ],
+   "p": 0.389,
+   "par_saison": {
+    "2526": -0.00016
+   },
+   "par_championnat": {
+    "BL1": 3e-05,
+    "DED": 0.00238,
+    "ELC": 0.00043,
+    "FL1": -0.0039,
+    "PD": -0.00157,
+    "PL": 0.00041,
+    "SA": 0.00066
+   },
+   "ablation_perte_si_retiree": 0.00031,
+   "ablation_ic95": [
+    -0.00047,
+    0.00111
+   ],
+   "redondance_R2_avec_marche": 0.349,
+   "couverture": 0.997,
+   "holm": {
+    "p": 0.389,
+    "seuil_holm": 0.005555555555555556,
+    "rejet": false
+   },
+   "decision": "rejetée"
+  },
+  "domext": {
+   "variables": [
+    "home_gf_h",
+    "home_ga_h",
+    "away_gf_a",
+    "away_ga_a"
+   ],
+   "apport_au_dela_du_marche": -0.00053,
+   "ic95": [
+    -0.00125,
+    0.00027
+   ],
+   "p": 0.076,
+   "par_saison": {
+    "2526": -0.00053
+   },
+   "par_championnat": {
+    "BL1": -0.00207,
+    "DED": 0.00138,
+    "ELC": 0.00126,
+    "FL1": -0.00331,
+    "PD": -0.00112,
+    "PL": -0.00125,
+    "SA": 0.00014
+   },
+   "ablation_perte_si_retiree": -0.00031,
+   "ablation_ic95": [
+    -0.00086,
+    0.00033
+   ],
+   "redondance_R2_avec_marche": 0.173,
+   "couverture": 0.994,
+   "holm": {
+    "p": 0.076,
+    "seuil_holm": 0.003125,
+    "rejet": false
+   },
+   "decision": "rejetée"
+  },
+  "tirs": {
+   "variables": [
+    "sh10_h",
+    "sh10_a",
+    "st10_h",
+    "st10_a",
+    "st_diff"
+   ],
+   "apport_au_dela_du_marche": 0.00017,
+   "ic95": [
+    -0.00089,
+    0.00122
+   ],
+   "p": 0.6255,
+   "par_saison": {
+    "2526": 0.00017
+   },
+   "par_championnat": {
+    "BL1": 0.00112,
+    "DED": 0.00071,
+    "ELC": 0.00102,
+    "FL1": -0.0016,
+    "PD": 0.00021,
+    "PL": 0.00016,
+    "SA": -0.00087
+   },
+   "ablation_perte_si_retiree": 0.00031,
+   "ablation_ic95": [
+    -0.00043,
+    0.00104
+   ],
+   "redondance_R2_avec_marche": 0.446,
+   "couverture": 0.997,
+   "holm": {
+    "p": 0.6255,
+    "seuil_holm": 0.0071428571428571435,
+    "rejet": false
+   },
+   "decision": "rejetée"
+  },
+  "efficacite": {
+   "variables": [
+    "conv_h",
+    "conv_a",
+    "save_h",
+    "save_a"
+   ],
+   "apport_au_dela_du_marche": 0.00068,
+   "ic95": [
+    -0.00045,
+    0.00183
+   ],
+   "p": 0.8935,
+   "par_saison": {
+    "2526": 0.00068
+   },
+   "par_championnat": {
+    "BL1": -0.00049,
+    "DED": 0.00268,
+    "ELC": 0.00241,
+    "FL1": -0.00357,
+    "PD": 0.00046,
+    "PL": 0.00104,
+    "SA": 0.00082
+   },
+   "ablation_perte_si_retiree": 0.00051,
+   "ablation_ic95": [
+    -0.00045,
+    0.00143
+   ],
+   "redondance_R2_avec_marche": 0.038,
+   "couverture": 0.997,
+   "holm": {
+    "p": 0.8935,
+    "seuil_holm": 0.025,
+    "rejet": false
+   },
+   "decision": "rejetée"
+  },
+  "repos": {
+   "variables": [
+    "rest_h",
+    "rest_a",
+    "rest_diff",
+    "cong_h",
+    "cong_a"
+   ],
+   "apport_au_dela_du_marche": 0.00097,
+   "ic95": [
+    -0.0002,
+    0.0022
+   ],
+   "p": 0.946,
+   "par_saison": {
+    "2526": 0.00097
+   },
+   "par_championnat": {
+    "BL1": 0.00173,
+    "DED": -0.00046,
+    "ELC": 0.00133,
+    "FL1": -0.00071,
+    "PD": -0.00388,
+    "PL": 0.00172,
+    "SA": 0.00645
+   },
+   "ablation_perte_si_retiree": 0.00063,
+   "ablation_ic95": [
+    -0.00068,
+    0.00193
+   ],
+   "redondance_R2_avec_marche": 0.002,
+   "couverture": 0.997,
+   "holm": {
+    "p": 0.946,
+    "seuil_holm": 0.05,
+    "rejet": false
+   },
+   "decision": "rejetée"
+  },
+  "calendrier": {
+   "variables": [
+    "md_frac",
+    "early",
+    "late"
+   ],
+   "apport_au_dela_du_marche": 6e-05,
+   "ic95": [
+    -0.00102,
+    0.00115
+   ],
+   "p": 0.553,
+   "par_saison": {
+    "2526": 6e-05
+   },
+   "par_championnat": {
+    "BL1": 0.00076,
+    "DED": 4e-05,
+    "ELC": -0.00053,
+    "FL1": -0.00078,
+    "PD": 0.00148,
+    "PL": 0.00088,
+    "SA": -0.00121
+   },
+   "ablation_perte_si_retiree": 0.00033,
+   "ablation_ic95": [
+    -0.0007,
+    0.00135
+   ],
+   "redondance_R2_avec_marche": 0.005,
+   "couverture": 1.0,
+   "holm": {
+    "p": 0.553,
+    "seuil_holm": 0.00625,
+    "rejet": false
+   },
+   "decision": "rejetée"
+  },
+  "promu": {
+   "variables": [
+    "prom_h",
+    "prom_a"
+   ],
+   "apport_au_dela_du_marche": -0.00049,
+   "ic95": [
+    -0.00147,
+    0.00041
+   ],
+   "p": 0.157,
+   "par_saison": {
+    "2526": -0.00049
+   },
+   "par_championnat": {
+    "BL1": -0.00179,
+    "DED": 0.00076,
+    "ELC": -0.00057,
+    "FL1": -0.00062,
+    "PD": -0.00046,
+    "PL": -0.00078,
+    "SA": 6e-05
+   },
+   "ablation_perte_si_retiree": -0.00026,
+   "ablation_ic95": [
+    -0.00108,
+    0.00052
+   ],
+   "redondance_R2_avec_marche": 0.04,
+   "couverture": 1.0,
+   "holm": {
+    "p": 0.157,
+    "seuil_holm": 0.0033333333333333335,
+    "rejet": false
+   },
+   "decision": "rejetée"
+  },
+  "marge": {
+   "variables": [
+    "margin_b365",
+    "margin_ps"
+   ],
+   "apport_au_dela_du_marche": 0.00042,
+   "ic95": [
+    -0.00031,
+    0.00114
+   ],
+   "p": 0.884,
+   "par_saison": {
+    "2526": 0.00042
+   },
+   "par_championnat": {
+    "BL1": -0.00053,
+    "DED": -6e-05,
+    "ELC": 0.00222,
+    "FL1": 6e-05,
+    "PD": -6e-05,
+    "PL": -0.00023,
+    "SA": 0.00038
+   },
+   "ablation_perte_si_retiree": 0.00048,
+   "ablation_ic95": [
+    -0.00057,
+    0.00147
+   ],
+   "redondance_R2_avec_marche": 0.056,
+   "couverture": 0.5,
+   "holm": {
+    "p": 0.884,
+    "seuil_holm": 0.0125,
+    "rejet": false
+   },
+   "decision": "rejetée"
+  },
+  "dispersion": {
+   "variables": [
+    "disp_h",
+    "disp_a",
+    "disp_d"
+   ],
+   "apport_au_dela_du_marche": -0.00012,
+   "ic95": [
+    -0.00079,
+    0.0005
+   ],
+   "p": 0.3625,
+   "par_saison": {
+    "2526": -0.00012
+   },
+   "par_championnat": {
+    "BL1": 0.00115,
+    "DED": -0.00045,
+    "ELC": -0.00016,
+    "FL1": -0.00016,
+    "PD": 0.00023,
+    "PL": -0.00062,
+    "SA": -0.00064
+   },
+   "ablation_perte_si_retiree": 8e-05,
+   "ablation_ic95": [
+    -0.0006,
+    0.00076
+   ],
+   "redondance_R2_avec_marche": 0.029,
+   "couverture": 1.0,
+   "holm": {
+    "p": 0.3625,
+    "seuil_holm": 0.005,
+    "rejet": false
+   },
+   "decision": "rejetée"
+  },
+  "ecart_consensus": {
+   "variables": [
+    "gap_ps_avg_h",
+    "gap_ps_avg_a"
+   ],
+   "apport_au_dela_du_marche": 0.00012,
+   "ic95": [
+    -0.00026,
+    0.00049
+   ],
+   "p": 0.736,
+   "par_saison": {
+    "2526": 0.00012
+   },
+   "par_championnat": {
+    "BL1": -0.00018,
+    "DED": -0.00082,
+    "ELC": 0.0002,
+    "FL1": 0.00021,
+    "PD": 0.00052,
+    "PL": 0.00074,
+    "SA": -0.00013
+   },
+   "ablation_perte_si_retiree": 0.00011,
+   "ablation_ic95": [
+    -0.00047,
+    0.00071
+   ],
+   "redondance_R2_avec_marche": 0.151,
+   "couverture": 0.5,
+   "holm": {
+    "p": 0.736,
+    "seuil_holm": 0.01,
+    "rejet": false
+   },
+   "decision": "rejetée"
+  },
+  "ecart_bourse": {
+   "variables": [
+    "gap_ps_bfe_h",
+    "gap_ps_bfe_a"
+   ],
+   "apport_au_dela_du_marche": -0.00011,
+   "ic95": [
+    -0.00067,
+    0.00049
+   ],
+   "p": 0.3335,
+   "par_saison": {
+    "2526": -0.00011
+   },
+   "par_championnat": {
+    "BL1": 0.00053,
+    "DED": -0.00127,
+    "ELC": -0.00056,
+    "FL1": 0.00048,
+    "PD": 0.00047,
+    "PL": 0.00011,
+    "SA": -0.00032
+   },
+   "ablation_perte_si_retiree": -0.00023,
+   "ablation_ic95": [
+    -0.00084,
+    0.00041
+   ],
+   "redondance_R2_avec_marche": 0.4,
+   "couverture": 0.5,
+   "holm": {
+    "p": 0.3335,
+    "seuil_holm": 0.004545454545454546,
+    "rejet": false
+   },
+   "decision": "rejetée"
+  },
+  "buts_marche": {
+   "variables": [
+    "p_over",
+    "over_x_fav"
+   ],
+   "apport_au_dela_du_marche": 0.00032,
+   "ic95": [
+    -0.00023,
+    0.00084
+   ],
+   "p": 0.89,
+   "par_saison": {
+    "2526": 0.00032
+   },
+   "par_championnat": {
+    "BL1": -0.0007,
+    "DED": 0.00199,
+    "ELC": -1e-05,
+    "FL1": -0.00071,
+    "PD": 2e-05,
+    "PL": 0.0006,
+    "SA": 0.00113
+   },
+   "ablation_perte_si_retiree": 0.00011,
+   "ablation_ic95": [
+    -0.00058,
+    0.00082
+   ],
+   "redondance_R2_avec_marche": 0.862,
+   "couverture": 1.0,
+   "holm": {
+    "p": 0.89,
+    "seuil_holm": 0.016666666666666666,
+    "rejet": false
+   },
+   "decision": "rejetée"
+  },
+  "favori_outsider": {
+   "variables": [
+    "fav_p",
+    "fav_bucket",
+    "fav_is_home"
+   ],
+   "apport_au_dela_du_marche": 0.00014,
+   "ic95": [
+    -0.00041,
+    0.00071
+   ],
+   "p": 0.68,
+   "par_saison": {
+    "2526": 0.00014
+   },
+   "par_championnat": {
+    "BL1": -0.00115,
+    "DED": 0.00196,
+    "ELC": -0.00099,
+    "FL1": 9e-05,
+    "PD": 0.00139,
+    "PL": 0.00025,
+    "SA": 1e-05
+   },
+   "ablation_perte_si_retiree": -0.00024,
+   "ablation_ic95": [
+    -0.00083,
+    0.00041
+   ],
+   "redondance_R2_avec_marche": 0.582,
+   "couverture": 1.0,
+   "holm": {
+    "p": 0.68,
+    "seuil_holm": 0.008333333333333333,
+    "rejet": false
+   },
+   "decision": "rejetée"
+  },
+  "contexte": {
+   "variables": [
+    "month",
+    "dow",
+    "hour",
+    "c_PL",
+    "c_ELC",
+    "c_PD",
+    "c_SA",
+    "c_BL1",
+    "c_FL1",
+    "c_DED"
+   ],
+   "apport_au_dela_du_marche": -0.00074,
+   "ic95": [
+    -0.0023,
+    0.00075
+   ],
+   "p": 0.165,
+   "par_saison": {
+    "2526": -0.00074
+   },
+   "par_championnat": {
+    "BL1": 0.00117,
+    "DED": -0.00179,
+    "ELC": -0.00151,
+    "FL1": 0.00011,
+    "PD": -0.00176,
+    "PL": -3e-05,
+    "SA": -0.00071
+   },
+   "ablation_perte_si_retiree": -0.00028,
+   "ablation_ic95": [
+    -0.0019,
+    0.00129
+   ],
+   "redondance_R2_avec_marche": 0.03,
+   "couverture": 1.0,
+   "holm": {
+    "p": 0.165,
+    "seuil_holm": 0.0038461538461538464,
+    "rejet": false
+   },
+   "decision": "rejetée"
+  }
+ },
+ "nb_configurations": 69,
+ "secondes": 159
+}

@@ -1162,14 +1162,15 @@
    * Un seul ticket à la fois ; il est placé (figé) dès qu'il est choisi, comme un vrai pari.
    */
   const CLAUDE_SIM = { start: 100, safeTarget: 400, goal: 1e6, safeShare: 0.5, horizonDays: 3, markets: ["1N2", "DC", "BTTS", "Buts"], estFactor: 0.9,
-    // cote totale d'au moins 2, nombre de sélections libre (jusqu'à 15).
-    // Leçon du 20/12/2026 (parcours n° 3 perdu sur « Valencia gagne » à environ 2,2, 0-2 contre Espanyol) : une victoire sèche à cote
-    // moyenne laisse le nul et la défaite à plus de 55 %, et c'est la zone où le bookmaker se sert le plus. Sur 10 514 matchs
-    // (7 championnats, 2022-23 → 2025-26, Bet 365) : victoire à domicile à cote 1,0–1,5 −0,7 à −1,8 %, à cote 2,0–2,5 −6,0 %.
-    // Désormais uniquement des favoris nets (chance ≥ 60 %, cote ≤ 1,60 par sélection) : pour la même cote totale, la chance du
-    // ticket est au moins aussi bonne et la marge payée plus faible.
-    sc: { id: "claude", label: "Simulation Claude", lo: 2, hi: 1e6, maxLegs: 15, maxLegOdds: 1.6, stake: 1, legPMin: 0.6 } };
-  const SIM_LESSONS = [{ id: "lesson_20261220", text: "Leçon du 20/12/2026 : le parcours n° 3 (monté à 543 €) s'est arrêté sur « Valencia gagne » à environ 2,2 (0-2 contre Espanyol). Une victoire sèche à cote moyenne laisse plus de 55 % au nul et à la défaite, et c'est là que la marge du bookmaker est la plus lourde (−6 % à cote 2,0–2,5 contre −1 à −2 % sous 1,50 sur 10 514 matchs). Depuis, la simulation ne prend que des favoris nets : chance ≥ 60 % et cote ≤ 1,60 par sélection." }];
+    // cote totale d'au moins 2, nombre de sélections libre (jusqu'à 15), chance ≥ 40 % par sélection.
+    // Campagne de recherche du 20/12/2026 (tools/research/sim_backtest.js, data/research/sim_results.json) : rejouée sur 7 championnats,
+    // réglée sur 2023-24 et 2024-25, testée une fois sur 2025-26. Cette règle (celle des parcours 1 à 3, le plus souvent une seule
+    // sélection vers 2,0–2,2) perd 3,3 % par ticket face à la cote juste de clôture, contre 7,3 % pour « favoris nets ≥ 60 %, cote ≤ 1,60 »,
+    // qui oblige à combiner 2 à 3 sélections et paie la marge du bookmaker à chacune. Probabilités : le marché seul (Pinnacle sans marge),
+    // les drivers du modèle n'apportant rien face à lui (data/research/drivers_audit.json).
+    sc: { id: "claude", label: "Simulation Claude", lo: 2, hi: 1e6, maxLegs: 15, maxLegOdds: 50, stake: 1, legPMin: 0.4 }, probs: "market" };
+  const SIM_LESSONS = [{ id: "lesson_20261220", text: "Leçon du 20/12/2026 : le parcours n° 3 (monté à 543 €) s'est arrêté sur « Valencia gagne » à environ 2,2 (0-2 contre Espanyol). La simulation est d'abord passée aux seuls favoris nets (chance ≥ 60 %, cote ≤ 1,60 par sélection)." },
+    { id: "research_20261220", text: "Campagne de recherche du 20/12/2026 (3 saisons, test sur 2025-26 jamais utilisé pour régler) : les favoris nets obligent à combiner 2 à 3 sélections et paient la marge à chacune (−7,3 % par ticket face à la cote de clôture), contre −3,3 % pour la règle des parcours 1 à 3. Retour à cette règle le soir même, avec les probabilités du marché seul (le modèle n'apporte rien face à lui). Aucune règle testée n'a d'espérance positive : 1 M€ reste de l'ordre d'une chance sur 390 000 par parcours." }];
   const r2 = (x) => Math.round(x * 100) / 100;
   function claudeSimState(s, now) {
     if (!s.claudeSim) s.claudeSim = { startedAt: now, run: 1, capital: CLAUDE_SIM.start, runSafe: 0, safe: 0, injected: CLAUDE_SIM.start, peak: CLAUDE_SIM.start,
@@ -1208,6 +1209,8 @@
     let best = null; const all = [], legPool = new Map();
     for (const b of BIG()) {
       let c; try { c = ticketCandidates(ctx, win, b); } catch (e) { continue; }
+      // probabilités du marché seul quand il est coté (campagne du 20/12/2026) ; sinon celles du modèle (cotes estimées)
+      if (CLAUDE_SIM.probs === "market") c = c.map((x) => (U.isNum(x.pMkt) && x.pMkt > 0 ? Object.assign({}, x, { p: x.pMkt, pR: x.pMkt, ev: x.pMkt * x.odds - 1 }) : x));
       c = c.concat(est).filter((x) => CLAUDE_SIM.markets.includes(x.market) && (!x.estOdds || x.simEst) && !x.userOdds && legOk(sc, x) && (!x.kickoff || Date.parse(x.kickoff) > nowMs + 30 * 60e3));
       for (const x of c) { const k = x.matchId + "|" + x.market + "|" + x.sel; if (!legPool.has(k) || legPool.get(k).odds < x.odds) legPool.set(k, x); }
       const tk = buildTicket(c, sc, { pool: 120, beam: 300 });
@@ -1292,7 +1295,7 @@
       + "Monaco – Lille (Monaco à 2,00, choisi le 22/10 ; 1-1, il aurait perdu) a été remplacé le 23/10 par Racing Santander – Espanyol (gagné) ; "
       + "Coritiba – Vitória (Coritiba à 2,03, choisi le 26/10 ; match reporté au 31/10, gagné 2-0) a été remplacé par Preston – Sheffield United. "
       + "Depuis le 05/11, chaque ticket est placé dès qu'il est choisi et ne change plus ; un match reporté est annulé (cote 1), comme chez les bookmakers."];
-    for (const L of SIM_LESSONS) if (!sim.fixes.includes(L.id) && sim.startedAt && sim.startedAt < "2026-12-20") { sim.notes = (sim.notes || []).concat([L.text]); sim.fixes.push(L.id); }
+    for (const L of SIM_LESSONS) if (!sim.fixes.includes(L.id) && sim.startedAt && sim.startedAt < "2026-12-21") { sim.notes = (sim.notes || []).concat([L.text]); sim.fixes.push(L.id); }
     const run = () => sim.runs[sim.runs.length - 1];
     claudeSimFixMonaco(ctx, sim, now);
     // 1. règlement du ticket en cours et mise à jour du capital

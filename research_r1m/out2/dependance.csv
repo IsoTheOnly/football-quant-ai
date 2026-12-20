@@ -1,0 +1,80 @@
+echantillon,sous_groupe,n,observe_sur_attendu,ic95,correlation_residus
+"Développement — 7 championnats, 2023-25 (déjà utilisé en campagne 1)",tous,47639,1.0066,"[0.9918, 1.023]",-0.0017
+"Développement — 7 championnats, 2023-25 (déjà utilisé en campagne 1)",meme_championnat,17089,1.0014,"[0.97, 1.0293]",-0.011
+"Développement — 7 championnats, 2023-25 (déjà utilisé en campagne 1)",championnats_differents,30550,1.0096,"[0.991, 1.0293]",0.0036
+"Développement — 7 championnats, 2023-25 (déjà utilisé en campagne 1)",meme_jour,21238,1.0243,"[0.9996, 1.048]",-0.0034
+"Développement — 7 championnats, 2023-25 (déjà utilisé en campagne 1)",jours_differents,26401,0.9925,"[0.9683, 1.0164]",-0.0004
+"Développement — 7 championnats, 2023-25 (déjà utilisé en campagne 1)",deux_favoris,4398,1.0813,"[1.0096, 1.1584]",0.0055
+"Développement — 7 championnats, 2023-25 (déjà utilisé en campagne 1)",marches 1N2+1N2,17223,1.0067,"[0.9684, 1.0424]",-0.0061
+"Développement — 7 championnats, 2023-25 (déjà utilisé en campagne 1)",marches 1N2+OU,22833,1.0054,"[0.9792, 1.0294]",0.0004
+"Développement — 7 championnats, 2023-25 (déjà utilisé en campagne 1)",marches OU+OU,7583,1.009,"[0.9681, 1.0513]",0.0007
+"Développement — 7 championnats, 2023-25 (déjà utilisé en campagne 1)",championnat BL1,579,0.9342,"[0.7812, 1.0918]",-0.1049
+"Développement — 7 championnats, 2023-25 (déjà utilisé en campagne 1)",championnat DED,788,1.0039,"[0.8365, 1.1692]",-0.0532
+"Développement — 7 championnats, 2023-25 (déjà utilisé en campagne 1)",championnat ELC,8687,0.987,"[0.9425, 1.0299]",-0.0143
+"Développement — 7 championnats, 2023-25 (déjà utilisé en campagne 1)",championnat FL1,582,1.039,"[0.8273, 1.2198]",0.0118
+"Développement — 7 championnats, 2023-25 (déjà utilisé en campagne 1)",championnat PD,2483,1.0629,"[0.9953, 1.154]",0.0256
+"Développement — 7 championnats, 2023-25 (déjà utilisé en campagne 1)",championnat PL,2371,0.9839,"[0.8959, 1.0966]",-0.0111
+"Développement — 7 championnats, 2023-25 (déjà utilisé en campagne 1)",championnat SA,1599,1.0199,"[0.9317, 1.1149]",-0.0048
+"Développement — 7 championnats, 2023-25 (déjà utilisé en campagne 1)",année 2023,10880,1.0274,"[0.9931, 1.0682]",0.0007
+"Développement — 7 championnats, 2023-25 (déjà utilisé en campagne 1)",année 2024,24134,1.0049,"[0.9874, 1.0214]",-0.0025
+"Développement — 7 championnats, 2023-25 (déjà utilisé en campagne 1)",année 2025,12625,0.992,"[0.9689, 1.0158]",-0.0022
+"Indépendant I1 — 7 championnats, 2021-23",tous,50099,1.0108,"[0.9907, 1.0308]",0.0105
+"Indépendant I1 — 7 championnats, 2021-23",meme_championnat,17797,1.0043,"[0.9696, 1.0369]",0.0147
+"Indépendant I1 — 7 championnats, 2021-23",championnats_differents,32302,1.0144,"[0.9905, 1.0393]",0.008
+"Indépendant I1 — 7 championnats, 2021-23",meme_jour,22955,1.0003,"[0.9713, 1.0292]",0.0109
+"Indépendant I1 — 7 championnats, 2021-23",jours_differents,27144,1.0197,"[0.9932, 1.0477]",0.0101
+"Indépendant I1 — 7 championnats, 2021-23",deux_favoris,4318,1.0355,"[0.9681, 1.1067]",0.0383
+"Indépendant I1 — 7 championnats, 2021-23",marches 1N2+1N2,18054,1.0178,"[0.9802, 1.0562]",0.0025
+"Indépendant I1 — 7 championnats, 2021-23",marches 1N2+OU,24072,1.0178,"[0.9882, 1.0474]",0.0137
+"Indépendant I1 — 7 championnats, 2021-23",marches OU+OU,7973,0.9899,"[0.9478, 1.0311]",0.0164
+"Indépendant I1 — 7 championnats, 2021-23",championnat BL1,710,0.9363,"[0.7358, 1.0855]",-0.0419
+"Indépendant I1 — 7 championnats, 2021-23",championnat DED,734,1.027,"[0.8683, 1.1635]",0.0331
+"Indépendant I1 — 7 championnats, 2021-23",championnat ELC,10011,1.054,"[1.0117, 1.0962]",0.0248
+"Indépendant I1 — 7 championnats, 2021-23",championnat FL1,1456,0.9211,"[0.7981, 1.0244]",-0.0098
+"Indépendant I1 — 7 championnats, 2021-23",championnat PD,1357,0.8477,"[0.7428, 0.9616]",-0.0033
+"Indépendant I1 — 7 championnats, 2021-23",championnat PL,2292,0.992,"[0.9276, 1.08]",-0.0048
+"Indépendant I1 — 7 championnats, 2021-23",championnat SA,1237,0.9199,"[0.7819, 1.0943]",0.0313
+"Indépendant I1 — 7 championnats, 2021-23",année 2021,12007,1.0002,"[0.9595, 1.0353]",0.0096
+"Indépendant I1 — 7 championnats, 2021-23",année 2022,24238,1.0133,"[0.9837, 1.0419]",0.0065
+"Indépendant I1 — 7 championnats, 2021-23",année 2023,13854,1.0159,"[0.9796, 1.0524]",0.0183
+"Indépendant I2 — 10 autres championnats, 2023-26",tous,82735,0.9964,"[0.9827, 1.0129]",0.0014
+"Indépendant I2 — 10 autres championnats, 2023-26",meme_championnat,27458,0.9987,"[0.9717, 1.0239]",-0.0023
+"Indépendant I2 — 10 autres championnats, 2023-26",championnats_differents,55277,0.9953,"[0.9778, 1.0116]",0.0032
+"Indépendant I2 — 10 autres championnats, 2023-26",meme_jour,40358,0.9955,"[0.9757, 1.0181]",0.0003
+"Indépendant I2 — 10 autres championnats, 2023-26",jours_differents,42377,0.9973,"[0.9776, 1.0165]",0.0024
+"Indépendant I2 — 10 autres championnats, 2023-26",deux_favoris,6465,1.006,"[0.9436, 1.0741]",0.0276
+"Indépendant I2 — 10 autres championnats, 2023-26",marches 1N2+1N2,29998,0.9797,"[0.9512, 1.0084]",-0.012
+"Indépendant I2 — 10 autres championnats, 2023-26",marches 1N2+OU,39556,1.0062,"[0.9872, 1.0283]",0.0034
+"Indépendant I2 — 10 autres championnats, 2023-26",marches OU+OU,13181,0.9938,"[0.9662, 1.0207]",0.0209
+"Indépendant I2 — 10 autres championnats, 2023-26",championnat BEL,2039,1.0115,"[0.9341, 1.1241]",-0.0008
+"Indépendant I2 — 10 autres championnats, 2023-26",championnat BL2,512,1.086,"[0.9393, 1.2494]",0.0234
+"Indépendant I2 — 10 autres championnats, 2023-26",championnat FL2,1161,1.0027,"[0.8218, 1.1336]",0.0073
+"Indépendant I2 — 10 autres championnats, 2023-26",championnat GRE,908,0.9985,"[0.8739, 1.1429]",-0.0086
+"Indépendant I2 — 10 autres championnats, 2023-26",championnat L1E,11433,0.986,"[0.9399, 1.0334]",-0.0034
+"Indépendant I2 — 10 autres championnats, 2023-26",championnat PD2,4769,1.0283,"[0.9544, 1.112]",0.005
+"Indépendant I2 — 10 autres championnats, 2023-26",championnat POR,602,0.8565,"[0.6942, 1.0128]",-0.0659
+"Indépendant I2 — 10 autres championnats, 2023-26",championnat SB,2715,0.9952,"[0.9144, 1.084]",0.0031
+"Indépendant I2 — 10 autres championnats, 2023-26",championnat SPR,1855,1.0101,"[0.9389, 1.0941]",-0.0092
+"Indépendant I2 — 10 autres championnats, 2023-26",championnat TUR,1464,0.9974,"[0.8785, 1.0901]",-0.0118
+"Indépendant I2 — 10 autres championnats, 2023-26",année 2023,13439,1.0074,"[0.9726, 1.0449]",0.0032
+"Indépendant I2 — 10 autres championnats, 2023-26",année 2024,28037,0.9873,"[0.9612, 1.0139]",-0.0049
+"Indépendant I2 — 10 autres championnats, 2023-26",année 2025,26686,1.0063,"[0.9806, 1.0338]",0.0081
+"Indépendant I2 — 10 autres championnats, 2023-26",année 2026,14573,0.9857,"[0.9511, 1.0236]",-0.0005
+"Exploratoire — 7 championnats, 2025-26 (déjà consulté)",tous,23286,1.0177,"[0.9926, 1.0411]",0.011
+"Exploratoire — 7 championnats, 2025-26 (déjà consulté)",meme_championnat,8471,1.0538,"[1.0056, 1.1007]",0.019
+"Exploratoire — 7 championnats, 2025-26 (déjà consulté)",championnats_differents,14815,0.9972,"[0.9616, 1.0344]",0.0063
+"Exploratoire — 7 championnats, 2025-26 (déjà consulté)",meme_jour,10855,1.0189,"[0.9796, 1.0598]",0.01
+"Exploratoire — 7 championnats, 2025-26 (déjà consulté)",jours_differents,12431,1.0166,"[0.976, 1.0548]",0.012
+"Exploratoire — 7 championnats, 2025-26 (déjà consulté)",deux_favoris,2051,1.0261,"[0.9335, 1.121]",-0.0002
+"Exploratoire — 7 championnats, 2025-26 (déjà consulté)",marches 1N2+1N2,8269,0.96,"[0.8977, 1.0141]",0.0032
+"Exploratoire — 7 championnats, 2025-26 (déjà consulté)",marches 1N2+OU,11171,1.0336,"[0.9995, 1.0634]",0.0139
+"Exploratoire — 7 championnats, 2025-26 (déjà consulté)",marches OU+OU,3846,1.0422,"[0.987, 1.0957]",0.0165
+"Exploratoire — 7 championnats, 2025-26 (déjà consulté)",championnat BL1,647,1.055,"[0.9036, 1.175]",-0.0169
+"Exploratoire — 7 championnats, 2025-26 (déjà consulté)",championnat DED,356,1.0776,"[0.8768, 1.332]",0.0282
+"Exploratoire — 7 championnats, 2025-26 (déjà consulté)",championnat ELC,4202,1.0269,"[0.9801, 1.0686]",0.0209
+"Exploratoire — 7 championnats, 2025-26 (déjà consulté)",championnat FL1,353,0.9612,"[0.7491, 1.1111]",-0.0127
+"Exploratoire — 7 championnats, 2025-26 (déjà consulté)",championnat PD,956,1.1173,"[0.8977, 1.2165]",0.0249
+"Exploratoire — 7 championnats, 2025-26 (déjà consulté)",championnat PL,1381,1.1061,"[0.9412, 1.2666]",0.0159
+"Exploratoire — 7 championnats, 2025-26 (déjà consulté)",championnat SA,576,1.0561,"[0.9598, 1.1833]",0.0586
+"Exploratoire — 7 championnats, 2025-26 (déjà consulté)",année 2025,10462,1.0235,"[0.9806, 1.0678]",0.0171
+"Exploratoire — 7 championnats, 2025-26 (déjà consulté)",année 2026,12824,1.013,"[0.9809, 1.0435]",0.0062

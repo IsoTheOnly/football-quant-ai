@@ -29,6 +29,7 @@ class Rule:
     lo: float = 2.0               # cote totale minimale (règle immuable : ≥ 2)
     hi: float = 1e9
     max_legs: int = 15
+    min_legs: int = 1             # campagne 2 : nombre minimal de sélections (groupe B = exactement 2)
     pmin: float = 0.4             # chance minimale par sélection
     leg_lo: float = 1.01          # cote minimale par sélection
     leg_hi: float = 1e9           # cote maximale par sélection
@@ -171,11 +172,11 @@ def best_ticket(legs, rule: Rule, rng=None):
                 if nlo > HI + 1e-12:
                     continue
                 ns = (sel + (k,), lp + a, nlo, ls + c, used | {t[0]})
-                if nlo >= LO - 1e-12:
+                if nlo >= LO - 1e-12 and len(ns[0]) >= rule.min_legs:
                     sc = score(ns[1], ns[2], ns[3])
                     if sc > bscore:
                         bscore, best = sc, ns
-                else:
+                elif len(ns[0]) < rule.max_legs:
                     nxt.append(ns)
         if not nxt:
             break

@@ -15,3 +15,10 @@ Recherche reproductible, budget 0 €, simulation fictive uniquement (aucune con
 
 Hypothèse de causalité : football-data ne date pas ses cotes d'avant-match ligne par ligne ; le fournisseur indique un relevé le vendredi après-midi (week-end)
 et le mardi après-midi (semaine). Un match n'est sélectionnable qu'après 16:00 (Londres) ce jour-là. Le backtest est donc une approximation causale documentée.
+
+## Campagne complémentaire : une ou deux sélections (20/12/2026)
+
+- Rapport : `out2/rapport_road_to_1M_une_ou_deux_selections.pdf` ; gel des hypothèses avant les échantillons indépendants : `out2/gel_campagne2.json` + `.sha256`.
+- Échantillons indépendants : I1 = 7 championnats 2021-23, I2 = 10 autres championnats 2023-26 (téléchargés dans `cache2/`) ; 2025-26 des 7 championnats = exploratoire.
+- Résultats : `out2/resultats.json`, `out2/tableau_comparatif_groupes.csv`, `out2/comparaisons_appariees.csv`, `out2/dependance.csv`, `out2/contre_tests.csv`, `out2/registre_experiences.csv`, tickets par groupe et échantillon, univers de candidats `out2/univers_dev.csv.gz`.
+- Lancer : `python3 -m r1m.campaign2 && python3 -m r1m.report2`.

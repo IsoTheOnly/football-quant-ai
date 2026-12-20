@@ -1,0 +1,9235 @@
+{
+ "audit_campagne1": {
+  "reproduction_REF_test": {
+   "publie": [
+    153,
+    -0.0396
+   ],
+   "rejoue": [
+    153,
+    -0.0396
+   ],
+   "identique": true
+  },
+  "coherence_exports": {
+   "tickets_csv": 153,
+   "tickets_json": 153,
+   "taux_csv": 0.4379,
+   "taux_json": 0.4379
+  },
+  "selections_par_ticket_campagne1": {
+   "REF (dev)": {
+    "1": 278,
+    "2": 13
+   },
+   "REF (test)": {
+    "1": 147,
+    "2": 6
+   },
+   "EV_shin_0.3 (dev)": {
+    "1": 206,
+    "2": 72
+   },
+   "EV_shin_0.3 (test)": {
+    "1": 104,
+    "2": 29,
+    "3": 1,
+    "4": 1
+   },
+   "COMB_L2_p0.5 (dev)": {
+    "1": 1,
+    "2": 234
+   },
+   "COMB_L2_p0.6 (dev)": {
+    "2": 181
+   },
+   "COMB_L3_p0.6 (dev)": {
+    "2": 177,
+    "3": 5
+   },
+   "COMB_L3_p0.6 (test)": {
+    "2": 85,
+    "3": 2
+   },
+   "SIMPLE_3_5 (dev)": {
+    "1": 286
+   },
+   "SIMPLE_3_5 (test)": {
+    "1": 140
+   }
+  },
+  "configurations_deux_selections_deja_etudiees": [
+   "COMB_L2_p0.5 et COMB_L2_p0.6 : combinés de favoris (chance ≥ 50–60 % par sélection, cote ≤ 2,2 ou 1,6) — uniquement des favoris",
+   "REF, EV_*, PROB_* : 15 sélections autorisées, mais l'optimum est presque toujours un simple (voir composition)",
+   "Aucune règle n'imposait exactement deux sélections hors favoris"
+  ],
+  "causalite": {
+   "releve_suppose_hors_vendredi_mardi": 84,
+   "part": 0.0064,
+   "explication": "matchs du vendredi ou du mardi avant 16:00 (Londres) : relevé supposé la veille ; impossible à vérifier, part négligeable ; contre-test « retard de 24 h » déjà fait",
+   "cloture_jamais_utilisee_pour_choisir": "vérifié dans sim.Universe.legs : seules les cotes « pre » et les probabilités avant-match entrent dans la sélection (sauf contrôle négatif volontaire)"
+  },
+  "intervalles": {
+   "esperance": "bootstrap en blocs mensuels sur les tickets (2 000 tirages) : adapté à la dépendance de court terme",
+   "comparaison_a_la_reference": "campagne 1 : bootstrap indépendant des deux règles (non apparié) — prudent mais moins puissant ; corrigé ici par une comparaison appariée par créneau de décision",
+   "paliers": "simulation conditionnelle sous tirage indépendant dans un réservoir : l'intervalle ne couvre que l'échantillonnage du réservoir"
+  },
+  "rendements": {
+   "non_pondere": "moyenne du rendement à 1 u par ticket",
+   "pondere": "profits ÷ mises réelles des parcours (les mises montent après chaque gain) : un ticket perdu avec 500 € en jeu pèse cinq fois plus",
+   "exemple": {
+    "REF": [
+     -0.1014,
+     -0.1224
+    ],
+    "EV_shin_0.3": [
+     -0.0278,
+     -0.1066
+    ]
+   }
+  },
+  "coffre": "vérifié par tests unitaires (tests/test_r1m.py) ; un objectif atteint (1 M€) est compté comme retiré, jamais observé",
+  "pinnacle": "référence principale = Pinnacle sinon consensus hors Pinnacle ; en 2025-26, 48 % des tickets REF seulement ont Pinnacle : l'espérance mesurée change de −3,7 % (Pinnacle) à −4,2 % (consensus) — biais faible mais réel",
+  "affirmation_cote_2": {
+   "esperance +0%": {
+    "pire_cote": 2.0,
+    "pire_un_sur": 262144,
+    "meilleure_cote": 11.2,
+    "meilleure_un_sur": 15735,
+    "cote2_un_sur": 262144,
+    "rang_cote_2_sur": "1/201",
+    "non_monotone": true
+   },
+   "esperance -3%": {
+    "pire_cote": 2.0,
+    "pire_un_sur": 453575,
+    "meilleure_cote": 11.2,
+    "meilleure_un_sur": 17774,
+    "cote2_un_sur": 453575,
+    "rang_cote_2_sur": "1/201",
+    "non_monotone": true
+   },
+   "esperance -6%": {
+    "pire_cote": 2.0,
+    "pire_un_sur": 798433,
+    "meilleure_cote": 11.2,
+    "meilleure_un_sur": 20154,
+    "cote2_un_sur": 798433,
+    "rang_cote_2_sur": "1/201",
+    "non_monotone": true
+   },
+   "conclusion": "Démontré (calcul exact, tickets indépendants, cote constante) : sur la grille 2,00–12,00, la cote 2 est la plus défavorable pour 1 M€ à espérance égale, car le coffre absorbe les 4 premiers gains sans faire monter le capital. Non démontré : que ce soit vrai à cote variable, ni à espérance différente selon la cote ; la relation n'est pas monotone (paliers discrets du nombre de gains), et en pratique l'espérance se dégrade aux cotes élevées."
+  }
+ },
+ "dev": {
+  "univers": {
+   "simples": 24870,
+   "doubles": 47639
+  },
+  "structure": {
+   "sans_controle": {
+    "two": {
+     "coef": -0.0417,
+     "ic95": [
+      -0.0433,
+      -0.0398
+     ]
+    }
+   },
+   "controle_cote": {
+    "two": {
+     "coef": -0.0332,
+     "ic95": [
+      -0.0363,
+      -0.0302
+     ]
+    },
+    "lo": {
+     "coef": -0.0184,
+     "ic95": [
+      -0.0223,
+      -0.0147
+     ]
+    }
+   },
+   "controle_cote_et_marge": {
+    "two": {
+     "coef": 0.0111,
+     "ic95": [
+      0.0073,
+      0.0149
+     ]
+    },
+    "lo": {
+     "coef": -0.0159,
+     "ic95": [
+      -0.0197,
+      -0.0119
+     ]
+    },
+    "lm": {
+     "coef": -0.8892,
+     "ic95": [
+      -0.9519,
+      -0.8208
+     ]
+    }
+   },
+   "par_bande": {
+    "2-2.3": {
+     "1": {
+      "n": 3684,
+      "ev": -0.0521,
+      "ic95": [
+       -0.054,
+       -0.05
+      ],
+      "marge_moy": 0.0522,
+      "taux": 0.443,
+      "attendu": 0.4512
+     },
+     "2": {
+      "n": 639,
+      "ev": -0.0892,
+      "ic95": [
+       -0.0955,
+       -0.0831
+      ],
+      "marge_moy": 0.1137,
+      "taux": 0.4507,
+      "attendu": 0.4212
+     }
+    },
+    "2.3-3": {
+     "1": {
+      "n": 3428,
+      "ev": -0.0641,
+      "ic95": [
+       -0.0662,
+       -0.0624
+      ],
+      "marge_moy": 0.0561,
+      "taux": 0.3588,
+      "attendu": 0.3689
+     },
+     "2": {
+      "n": 3221,
+      "ev": -0.088,
+      "ic95": [
+       -0.0924,
+       -0.0842
+      ],
+      "marge_moy": 0.1099,
+      "taux": 0.3614,
+      "attendu": 0.3396
+     }
+    },
+    "3-5": {
+     "1": {
+      "n": 7071,
+      "ev": -0.0519,
+      "ic95": [
+       -0.0536,
+       -0.05
+      ],
+      "marge_moy": 0.0554,
+      "taux": 0.2635,
+      "attendu": 0.2618
+     },
+     "2": {
+      "n": 12350,
+      "ev": -0.0969,
+      "ic95": [
+       -0.099,
+       -0.0952
+      ],
+      "marge_moy": 0.108,
+      "taux": 0.2345,
+      "attendu": 0.2332
+     }
+    },
+    "5-10": {
+     "1": {
+      "n": 2068,
+      "ev": -0.0827,
+      "ic95": [
+       -0.0898,
+       -0.076
+      ],
+      "marge_moy": 0.0555,
+      "taux": 0.1335,
+      "attendu": 0.1495
+     },
+     "2": {
+      "n": 18716,
+      "ev": -0.105,
+      "ic95": [
+       -0.1071,
+       -0.1027
+      ],
+      "marge_moy": 0.1117,
+      "taux": 0.1295,
+      "attendu": 0.1315
+     }
+    }
+   },
+   "par_marche": {
+    "1N2": {
+     "n": 11846,
+     "ev": -0.0593,
+     "marge_moy": 0.0556
+    },
+    "1N2+1N2": {
+     "n": 8500,
+     "ev": -0.1016,
+     "marge_moy": 0.1161
+    },
+    "1N2+OU": {
+     "n": 18995,
+     "ev": -0.1007,
+     "marge_moy": 0.1099
+    },
+    "OU": {
+     "n": 4475,
+     "ev": -0.0567,
+     "marge_moy": 0.0529
+    },
+    "OU+OU": {
+     "n": 7502,
+     "ev": -0.0978,
+     "marge_moy": 0.1045
+    }
+   }
+  },
+  "dependance": {
+   "tous": {
+    "n": 47639,
+    "observe_sur_attendu": 1.0066,
+    "ic95": [
+     0.9918,
+     1.023
+    ],
+    "correlation_residus": -0.0017
+   },
+   "meme_championnat": {
+    "n": 17089,
+    "observe_sur_attendu": 1.0014,
+    "ic95": [
+     0.97,
+     1.0293
+    ],
+    "correlation_residus": -0.011
+   },
+   "championnats_differents": {
+    "n": 30550,
+    "observe_sur_attendu": 1.0096,
+    "ic95": [
+     0.991,
+     1.0293
+    ],
+    "correlation_residus": 0.0036
+   },
+   "meme_jour": {
+    "n": 21238,
+    "observe_sur_attendu": 1.0243,
+    "ic95": [
+     0.9996,
+     1.048
+    ],
+    "correlation_residus": -0.0034
+   },
+   "jours_differents": {
+    "n": 26401,
+    "observe_sur_attendu": 0.9925,
+    "ic95": [
+     0.9683,
+     1.0164
+    ],
+    "correlation_residus": -0.0004
+   },
+   "deux_favoris": {
+    "n": 4398,
+    "observe_sur_attendu": 1.0813,
+    "ic95": [
+     1.0096,
+     1.1584
+    ],
+    "correlation_residus": 0.0055
+   },
+   "marches 1N2+1N2": {
+    "n": 17223,
+    "observe_sur_attendu": 1.0067,
+    "ic95": [
+     0.9684,
+     1.0424
+    ],
+    "correlation_residus": -0.0061
+   },
+   "marches 1N2+OU": {
+    "n": 22833,
+    "observe_sur_attendu": 1.0054,
+    "ic95": [
+     0.9792,
+     1.0294
+    ],
+    "correlation_residus": 0.0004
+   },
+   "marches OU+OU": {
+    "n": 7583,
+    "observe_sur_attendu": 1.009,
+    "ic95": [
+     0.9681,
+     1.0513
+    ],
+    "correlation_residus": 0.0007
+   },
+   "championnat BL1": {
+    "n": 579,
+    "observe_sur_attendu": 0.9342,
+    "ic95": [
+     0.7812,
+     1.0918
+    ],
+    "correlation_residus": -0.1049
+   },
+   "championnat DED": {
+    "n": 788,
+    "observe_sur_attendu": 1.0039,
+    "ic95": [
+     0.8365,
+     1.1692
+    ],
+    "correlation_residus": -0.0532
+   },
+   "championnat ELC": {
+    "n": 8687,
+    "observe_sur_attendu": 0.987,
+    "ic95": [
+     0.9425,
+     1.0299
+    ],
+    "correlation_residus": -0.0143
+   },
+   "championnat FL1": {
+    "n": 582,
+    "observe_sur_attendu": 1.039,
+    "ic95": [
+     0.8273,
+     1.2198
+    ],
+    "correlation_residus": 0.0118
+   },
+   "championnat PD": {
+    "n": 2483,
+    "observe_sur_attendu": 1.0629,
+    "ic95": [
+     0.9953,
+     1.154
+    ],
+    "correlation_residus": 0.0256
+   },
+   "championnat PL": {
+    "n": 2371,
+    "observe_sur_attendu": 0.9839,
+    "ic95": [
+     0.8959,
+     1.0966
+    ],
+    "correlation_residus": -0.0111
+   },
+   "championnat SA": {
+    "n": 1599,
+    "observe_sur_attendu": 1.0199,
+    "ic95": [
+     0.9317,
+     1.1149
+    ],
+    "correlation_residus": -0.0048
+   },
+   "année 2023": {
+    "n": 10880,
+    "observe_sur_attendu": 1.0274,
+    "ic95": [
+     0.9931,
+     1.0682
+    ],
+    "correlation_residus": 0.0007
+   },
+   "année 2024": {
+    "n": 24134,
+    "observe_sur_attendu": 1.0049,
+    "ic95": [
+     0.9874,
+     1.0214
+    ],
+    "correlation_residus": -0.0025
+   },
+   "année 2025": {
+    "n": 12625,
+    "observe_sur_attendu": 0.992,
+    "ic95": [
+     0.9689,
+     1.0158
+    ],
+    "correlation_residus": -0.0022
+   }
+  },
+  "calibration": {
+   "1": [
+    {
+     "tranche": "0.0-0.1",
+     "n": 430,
+     "annonce": 0.0746,
+     "observe": 0.0465
+    },
+    {
+     "tranche": "0.1-0.2",
+     "n": 2268,
+     "annonce": 0.1583,
+     "observe": 0.1393
+    },
+    {
+     "tranche": "0.2-0.3",
+     "n": 5837,
+     "annonce": 0.2562,
+     "observe": 0.2606
+    },
+    {
+     "tranche": "0.3-0.4",
+     "n": 3740,
+     "annonce": 0.3488,
+     "observe": 0.3404
+    },
+    {
+     "tranche": "0.4-0.5",
+     "n": 5054,
+     "annonce": 0.4508,
+     "observe": 0.442
+    },
+    {
+     "tranche": "0.5-0.6",
+     "n": 4799,
+     "annonce": 0.5465,
+     "observe": 0.5576
+    },
+    {
+     "tranche": "0.6-0.7",
+     "n": 1923,
+     "annonce": 0.642,
+     "observe": 0.6609
+    },
+    {
+     "tranche": "0.7-0.8",
+     "n": 656,
+     "annonce": 0.7376,
+     "observe": 0.75
+    },
+    {
+     "tranche": "0.8-0.9",
+     "n": 154,
+     "annonce": 0.8397,
+     "observe": 0.8831
+    }
+   ],
+   "ece_1": 0.0105,
+   "2": [
+    {
+     "tranche": "0.0-0.1",
+     "n": 14839,
+     "annonce": 0.0641,
+     "observe": 0.0599
+    },
+    {
+     "tranche": "0.1-0.2",
+     "n": 18933,
+     "annonce": 0.145,
+     "observe": 0.1422
+    },
+    {
+     "tranche": "0.2-0.3",
+     "n": 9447,
+     "annonce": 0.2442,
+     "observe": 0.249
+    },
+    {
+     "tranche": "0.3-0.4",
+     "n": 3504,
+     "annonce": 0.3379,
+     "observe": 0.357
+    },
+    {
+     "tranche": "0.4-0.5",
+     "n": 758,
+     "annonce": 0.4372,
+     "observe": 0.4842
+    },
+    {
+     "tranche": "0.5-0.6",
+     "n": 141,
+     "annonce": 0.5339,
+     "observe": 0.6241
+    }
+   ],
+   "ece_2": 0.0058
+  },
+  "groupes": {
+   "A_p": {
+    "nom": "A — exactement 1 sélection, chance maximale",
+    "decisions": 1031,
+    "abstentions": 729,
+    "tickets": 302,
+    "gagnes": 138,
+    "perdus": 164,
+    "neutralises": 0,
+    "taux": 0.457,
+    "taux_attendu_reference": 0.4657,
+    "taux_attendu_modele": 0.4675,
+    "cote_moy": 2.079,
+    "cote_med": 2.035,
+    "selections_moy": 1.0,
+    "ev_cloture": -0.0353,
+    "ev_cloture_ic95": [
+     -0.0437,
+     -0.0277
+    ],
+    "n_ev": 302,
+    "ev_avant_match_pinnacle": -0.0313,
+    "rendement_moyen_par_ticket": -0.0543,
+    "rendement_ic95": [
+     -0.1856,
+     0.0851
+    ],
+    "immobilisation_moy_h": 21.5,
+    "selections": {
+     "1": 302
+    },
+    "parcours": {
+     "tickets": 302,
+     "parcours": 165,
+     "parcours_censures": 1,
+     "coffres_partiels": 67,
+     "coffres_pleins": 7,
+     "coffres_total": 13107.79,
+     "injecte": 16500.0,
+     "capital_disponible": 101.0,
+     "capital_max": 28491.13,
+     "bilan_net": -3291.21,
+     "rendement_global": -0.1995,
+     "mises_totales": 85788.42,
+     "rendement_pondere": -0.0384,
+     "duree_parcours_moy_j": 4.0,
+     "duree_parcours_med_j": 2.1,
+     "victoires_consecutives_max": 11,
+     "paliers_observes": {
+      "500": 2,
+      "1000": 2,
+      "5000": 1,
+      "10000": 1,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    },
+    "taille_effective": {
+     "n": 302,
+     "n_effectif": 243.5,
+     "ecart_type": 0.0662,
+     "effet_detectable_80": 0.0119
+    },
+    "pertes": {
+     "median": 100.0,
+     "p90": 471.0,
+     "max": 357075.4
+    },
+    "extremes": {
+     "gains_cote_5_plus": 0,
+     "series_5_gains": 1
+    }
+   },
+   "B_p": {
+    "nom": "B — exactement 2 sélections, chance maximale",
+    "decisions": 998,
+    "abstentions": 766,
+    "tickets": 232,
+    "gagnes": 108,
+    "perdus": 124,
+    "neutralises": 0,
+    "taux": 0.4655,
+    "taux_attendu_reference": 0.4307,
+    "taux_attendu_modele": 0.4299,
+    "cote_moy": 2.214,
+    "cote_med": 2.051,
+    "selections_moy": 2.0,
+    "ev_cloture": -0.0629,
+    "ev_cloture_ic95": [
+     -0.0714,
+     -0.0542
+    ],
+    "n_ev": 232,
+    "ev_avant_match_pinnacle": -0.0643,
+    "rendement_moyen_par_ticket": 0.0174,
+    "rendement_ic95": [
+     -0.1459,
+     0.1779
+    ],
+    "immobilisation_moy_h": 28.7,
+    "selections": {
+     "2": 232
+    },
+    "parcours": {
+     "tickets": 232,
+     "parcours": 125,
+     "parcours_censures": 1,
+     "coffres_partiels": 49,
+     "coffres_pleins": 8,
+     "coffres_total": 10781.06,
+     "injecte": 12500.0,
+     "capital_disponible": 100.0,
+     "capital_max": 1235.05,
+     "bilan_net": -1618.94,
+     "rendement_global": -0.1295,
+     "mises_totales": 29834.57,
+     "rendement_pondere": -0.0543,
+     "duree_parcours_moy_j": 5.3,
+     "duree_parcours_med_j": 3.0,
+     "victoires_consecutives_max": 6,
+     "paliers_observes": {
+      "500": 3,
+      "1000": 2,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    },
+    "taille_effective": {
+     "n": 232,
+     "n_effectif": 194.7,
+     "ecart_type": 0.0696,
+     "effet_detectable_80": 0.014
+    },
+    "pertes": {
+     "median": 100.0,
+     "p90": 596.4,
+     "max": 11810.8
+    },
+    "extremes": {
+     "gains_cote_5_plus": 0,
+     "series_5_gains": 1
+    }
+   },
+   "C_p": {
+    "nom": "C — 1 ou 2 sélections, chance maximale",
+    "decisions": 1028,
+    "abstentions": 728,
+    "tickets": 300,
+    "gagnes": 135,
+    "perdus": 165,
+    "neutralises": 0,
+    "taux": 0.45,
+    "taux_attendu_reference": 0.4676,
+    "taux_attendu_modele": 0.4689,
+    "cote_moy": 2.071,
+    "cote_med": 2.03,
+    "selections_moy": 1.04,
+    "ev_cloture": -0.0351,
+    "ev_cloture_ic95": [
+     -0.0436,
+     -0.027
+    ],
+    "n_ev": 300,
+    "ev_avant_match_pinnacle": -0.032,
+    "rendement_moyen_par_ticket": -0.072,
+    "rendement_ic95": [
+     -0.1926,
+     0.0454
+    ],
+    "immobilisation_moy_h": 21.8,
+    "selections": {
+     "1": 288,
+     "2": 12
+    },
+    "parcours": {
+     "tickets": 300,
+     "parcours": 166,
+     "parcours_censures": 1,
+     "coffres_partiels": 65,
+     "coffres_pleins": 8,
+     "coffres_total": 13389.95,
+     "injecte": 16600.0,
+     "capital_disponible": 101.0,
+     "capital_max": 1133.64,
+     "bilan_net": -3109.05,
+     "rendement_global": -0.1873,
+     "mises_totales": 33041.87,
+     "rendement_pondere": -0.0941,
+     "duree_parcours_moy_j": 4.0,
+     "duree_parcours_med_j": 2.0,
+     "victoires_consecutives_max": 7,
+     "paliers_observes": {
+      "500": 1,
+      "1000": 1,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    },
+    "taille_effective": {
+     "n": 300,
+     "n_effectif": 220.9,
+     "ecart_type": 0.0661,
+     "effet_detectable_80": 0.0125
+    },
+    "pertes": {
+     "median": 100.0,
+     "p90": 479.9,
+     "max": 15407.1
+    },
+    "extremes": {
+     "gains_cote_5_plus": 0,
+     "series_5_gains": 1
+    }
+   },
+   "A_ev": {
+    "nom": "A — exactement 1 sélection, espérance maximale",
+    "decisions": 1017,
+    "abstentions": 729,
+    "tickets": 288,
+    "gagnes": 110,
+    "perdus": 178,
+    "neutralises": 0,
+    "taux": 0.3819,
+    "taux_attendu_reference": 0.3809,
+    "taux_attendu_modele": 0.3823,
+    "cote_moy": 2.677,
+    "cote_med": 2.7,
+    "selections_moy": 1.0,
+    "ev_cloture": -0.013,
+    "ev_cloture_ic95": [
+     -0.0214,
+     -0.0051
+    ],
+    "n_ev": 288,
+    "ev_avant_match_pinnacle": -0.0103,
+    "rendement_moyen_par_ticket": -0.0098,
+    "rendement_ic95": [
+     -0.1821,
+     0.1577
+    ],
+    "immobilisation_moy_h": 23.3,
+    "selections": {
+     "1": 288
+    },
+    "parcours": {
+     "tickets": 288,
+     "parcours": 179,
+     "parcours_censures": 1,
+     "coffres_partiels": 58,
+     "coffres_pleins": 8,
+     "coffres_total": 13718.35,
+     "injecte": 17900.0,
+     "capital_disponible": 100.0,
+     "capital_max": 3958.5,
+     "bilan_net": -4081.65,
+     "rendement_global": -0.228,
+     "mises_totales": 45228.86,
+     "rendement_pondere": -0.0902,
+     "duree_parcours_moy_j": 3.7,
+     "duree_parcours_med_j": 2.3,
+     "victoires_consecutives_max": 6,
+     "paliers_observes": {
+      "500": 5,
+      "1000": 3,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    },
+    "taille_effective": {
+     "n": 288,
+     "n_effectif": 225.2,
+     "ecart_type": 0.0721,
+     "effet_detectable_80": 0.0135
+    },
+    "pertes": {
+     "median": 100.0,
+     "p90": 630.7,
+     "max": 24948.0
+    },
+    "extremes": {
+     "gains_cote_5_plus": 0,
+     "series_5_gains": 1
+    }
+   },
+   "B_ev": {
+    "nom": "B — exactement 2 sélections, espérance maximale",
+    "decisions": 992,
+    "abstentions": 764,
+    "tickets": 228,
+    "gagnes": 55,
+    "perdus": 173,
+    "neutralises": 0,
+    "taux": 0.2412,
+    "taux_attendu_reference": 0.2567,
+    "taux_attendu_modele": 0.2593,
+    "cote_moy": 4.747,
+    "cote_med": 3.856,
+    "selections_moy": 2.0,
+    "ev_cloture": -0.0155,
+    "ev_cloture_ic95": [
+     -0.0252,
+     -0.0052
+    ],
+    "n_ev": 228,
+    "ev_avant_match_pinnacle": -0.0203,
+    "rendement_moyen_par_ticket": -0.1473,
+    "rendement_ic95": [
+     -0.3107,
+     0.023
+    ],
+    "immobilisation_moy_h": 29.5,
+    "selections": {
+     "2": 228
+    },
+    "parcours": {
+     "tickets": 228,
+     "parcours": 174,
+     "parcours_censures": 1,
+     "coffres_partiels": 44,
+     "coffres_pleins": 4,
+     "coffres_total": 9857.67,
+     "injecte": 17400.0,
+     "capital_disponible": 100.0,
+     "capital_max": 757.34,
+     "bilan_net": -7442.33,
+     "rendement_global": -0.4277,
+     "mises_totales": 28058.44,
+     "rendement_pondere": -0.2652,
+     "duree_parcours_moy_j": 3.8,
+     "duree_parcours_med_j": 2.8,
+     "victoires_consecutives_max": 3,
+     "paliers_observes": {
+      "500": 2,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    },
+    "taille_effective": {
+     "n": 228,
+     "n_effectif": 195.3,
+     "ecart_type": 0.0855,
+     "effet_detectable_80": 0.0171
+    },
+    "pertes": {
+     "median": 100.0,
+     "p90": 417.2,
+     "max": 1904.8
+    },
+    "extremes": {
+     "gains_cote_5_plus": 7,
+     "series_5_gains": 0
+    }
+   },
+   "C_ev": {
+    "nom": "C — 1 ou 2 sélections, espérance maximale",
+    "decisions": 1006,
+    "abstentions": 728,
+    "tickets": 278,
+    "gagnes": 101,
+    "perdus": 177,
+    "neutralises": 0,
+    "taux": 0.3633,
+    "taux_attendu_reference": 0.3633,
+    "taux_attendu_modele": 0.366,
+    "cote_moy": 2.838,
+    "cote_med": 2.88,
+    "selections_moy": 1.26,
+    "ev_cloture": -0.0129,
+    "ev_cloture_ic95": [
+     -0.0227,
+     -0.0032
+    ],
+    "n_ev": 278,
+    "ev_avant_match_pinnacle": -0.012,
+    "rendement_moyen_par_ticket": -0.0248,
+    "rendement_ic95": [
+     -0.2008,
+     0.1775
+    ],
+    "immobilisation_moy_h": 24.4,
+    "selections": {
+     "1": 206,
+     "2": 72
+    },
+    "parcours": {
+     "tickets": 278,
+     "parcours": 178,
+     "parcours_censures": 1,
+     "coffres_partiels": 50,
+     "coffres_pleins": 11,
+     "coffres_total": 13124.51,
+     "injecte": 17800.0,
+     "capital_disponible": 100.0,
+     "capital_max": 37117.99,
+     "bilan_net": -4575.49,
+     "rendement_global": -0.257,
+     "mises_totales": 100362.35,
+     "rendement_pondere": -0.0456,
+     "duree_parcours_moy_j": 3.7,
+     "duree_parcours_med_j": 2.8,
+     "victoires_consecutives_max": 9,
+     "paliers_observes": {
+      "500": 3,
+      "1000": 2,
+      "5000": 1,
+      "10000": 1,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    },
+    "taille_effective": {
+     "n": 278,
+     "n_effectif": 245.6,
+     "ecart_type": 0.0723,
+     "effet_detectable_80": 0.0129
+    },
+    "pertes": {
+     "median": 100.0,
+     "p90": 626.9,
+     "max": 369890.0
+    },
+    "extremes": {
+     "gains_cote_5_plus": 0,
+     "series_5_gains": 1
+    }
+   }
+  },
+  "apparie": {
+   "A_p vs B_p": {
+    "creneaux": 672,
+    "ev_premier": -0.0362,
+    "ev_second": -0.0666,
+    "difference": -0.0304,
+    "ic95": [
+     -0.0413,
+     -0.019
+    ],
+    "p_second_meilleur": 1.0,
+    "cote_moy": [
+     2.034,
+     2.18
+    ],
+    "holm": {
+     "p": 1.0,
+     "seuil_holm": 0.016666666666666666,
+     "rejet": false
+    }
+   },
+   "A_ev vs B_ev": {
+    "creneaux": 672,
+    "ev_premier": -0.0088,
+    "ev_second": -0.0216,
+    "difference": -0.0128,
+    "ic95": [
+     -0.0208,
+     -0.0049
+    ],
+    "p_second_meilleur": 0.9995,
+    "cote_moy": [
+     2.735,
+     4.78
+    ],
+    "holm": {
+     "p": 0.9995,
+     "seuil_holm": 0.01,
+     "rejet": false
+    }
+   },
+   "A_p vs C_p": {
+    "creneaux": 730,
+    "ev_premier": -0.0406,
+    "ev_second": -0.0402,
+    "difference": 0.0003,
+    "ic95": [
+     -0.0011,
+     0.0019
+    ],
+    "p_second_meilleur": 0.329,
+    "cote_moy": [
+     2.052,
+     2.048
+    ],
+    "holm": {
+     "p": 0.329,
+     "seuil_holm": 0.005555555555555556,
+     "rejet": false
+    }
+   },
+   "A_ev vs C_ev": {
+    "creneaux": 730,
+    "ev_premier": -0.0127,
+    "ev_second": -0.0136,
+    "difference": -0.0009,
+    "ic95": [
+     -0.006,
+     0.0039
+    ],
+    "p_second_meilleur": 0.5975,
+    "cote_moy": [
+     2.71,
+     2.863
+    ],
+    "holm": {
+     "p": 0.5975,
+     "seuil_holm": 0.00625,
+     "rejet": false
+    }
+   },
+   "C_p vs B_p": {
+    "creneaux": 673,
+    "ev_premier": -0.0358,
+    "ev_second": -0.0665,
+    "difference": -0.0307,
+    "ic95": [
+     -0.0418,
+     -0.0192
+    ],
+    "p_second_meilleur": 1.0,
+    "cote_moy": [
+     2.03,
+     2.18
+    ],
+    "holm": {
+     "p": 1.0,
+     "seuil_holm": 0.025,
+     "rejet": false
+    }
+   },
+   "C_ev vs B_ev": {
+    "creneaux": 673,
+    "ev_premier": -0.0097,
+    "ev_second": -0.0216,
+    "difference": -0.0118,
+    "ic95": [
+     -0.0193,
+     -0.0044
+    ],
+    "p_second_meilleur": 0.9995,
+    "cote_moy": [
+     2.901,
+     4.776
+    ],
+    "holm": {
+     "p": 0.9995,
+     "seuil_holm": 0.0125,
+     "rejet": false
+    }
+   },
+   "A vs B, cote 2.0–2.3, chance maximale": {
+    "creneaux": 541,
+    "ev_premier": -0.035,
+    "ev_second": -0.06,
+    "difference": -0.0251,
+    "ic95": [
+     -0.0373,
+     -0.013
+    ],
+    "p_second_meilleur": 1.0,
+    "cote_moy": [
+     2.023,
+     2.054
+    ],
+    "holm": {
+     "p": 1.0,
+     "seuil_holm": 0.05,
+     "rejet": false
+    }
+   },
+   "A vs B, cote 2.3–3.0, chance maximale": {
+    "creneaux": 634,
+    "ev_premier": -0.0491,
+    "ev_second": -0.0535,
+    "difference": -0.0044,
+    "ic95": [
+     -0.0185,
+     0.01
+    ],
+    "p_second_meilleur": 0.7215,
+    "cote_moy": [
+     2.347,
+     2.382
+    ],
+    "holm": {
+     "p": 0.7215,
+     "seuil_holm": 0.0071428571428571435,
+     "rejet": false
+    }
+   },
+   "A vs B, cote 3.0–5.0, chance maximale": {
+    "creneaux": 565,
+    "ev_premier": -0.0295,
+    "ev_second": -0.0545,
+    "difference": -0.025,
+    "ic95": [
+     -0.0406,
+     -0.0105
+    ],
+    "p_second_meilleur": 0.999,
+    "cote_moy": [
+     3.053,
+     3.053
+    ],
+    "holm": {
+     "p": 0.999,
+     "seuil_holm": 0.008333333333333333,
+     "rejet": false
+    }
+   }
+  }
+ },
+ "gel_sha256": "54b03808cdbff9fe83830716330bcf08f2c05091ce837da54b1c2d1342aad37e",
+ "audit_nouveaux": {
+  "matchs": {
+   "2324": 3545,
+   "2425": 3427,
+   "2526": 3393
+  },
+  "resultat_manquant": 1,
+  "doublons": 666,
+  "incoherences_score_resultat": 0,
+  "couverture_cotes": {
+   "1N2 B365 pre": {
+    "2324": 0.999,
+    "2425": 0.999,
+    "2526": 0.996
+   },
+   "1N2 B365 cl": {
+    "2324": 1.0,
+    "2425": 1.0,
+    "2526": 1.0
+   },
+   "1N2 BW pre": {
+    "2324": 0.976,
+    "2425": 0.631,
+    "2526": 0.996
+   },
+   "1N2 BW cl": {
+    "2324": 0.972,
+    "2425": 0.63,
+    "2526": 0.999
+   },
+   "1N2 IW pre": {
+    "2324": 0.496,
+    "2425": 0.0,
+    "2526": 0.0
+   },
+   "1N2 IW cl": {
+    "2324": 0.496,
+    "2425": 0.0,
+    "2526": 0.0
+   },
+   "1N2 PS pre": {
+    "2324": 0.999,
+    "2425": 0.999,
+    "2526": 0.332
+   },
+   "1N2 PS cl": {
+    "2324": 1.0,
+    "2425": 1.0,
+    "2526": 0.335
+   },
+   "1N2 WH pre": {
+    "2324": 0.877,
+    "2425": 0.712,
+    "2526": 0.0
+   },
+   "1N2 WH cl": {
+    "2324": 0.88,
+    "2425": 0.718,
+    "2526": 0.0
+   },
+   "1N2 VC pre": {
+    "2324": 0.988,
+    "2425": 0.0,
+    "2526": 0.0
+   },
+   "1N2 VC cl": {
+    "2324": 0.999,
+    "2425": 0.0,
+    "2526": 0.0
+   },
+   "1N2 BFD pre": {
+    "2324": 0.0,
+    "2425": 0.0,
+    "2526": 0.998
+   },
+   "1N2 BFD cl": {
+    "2324": 0.0,
+    "2425": 0.0,
+    "2526": 0.984
+   },
+   "1N2 BMGM pre": {
+    "2324": 0.0,
+    "2425": 0.0,
+    "2526": 0.976
+   },
+   "1N2 BMGM cl": {
+    "2324": 0.0,
+    "2425": 0.0,
+    "2526": 0.986
+   },
+   "1N2 BV pre": {
+    "2324": 0.0,
+    "2425": 0.0,
+    "2526": 0.945
+   },
+   "1N2 BV cl": {
+    "2324": 0.0,
+    "2425": 0.0,
+    "2526": 0.977
+   },
+   "1N2 CL pre": {
+    "2324": 0.0,
+    "2425": 0.0,
+    "2526": 0.699
+   },
+   "1N2 CL cl": {
+    "2324": 0.0,
+    "2425": 0.0,
+    "2526": 0.69
+   },
+   "1N2 LB pre": {
+    "2324": 0.0,
+    "2425": 0.0,
+    "2526": 0.721
+   },
+   "1N2 LB cl": {
+    "2324": 0.0,
+    "2425": 0.0,
+    "2526": 0.733
+   },
+   "1N2 1XB pre": {
+    "2324": 0.0,
+    "2425": 0.975,
+    "2526": 0.0
+   },
+   "1N2 1XB cl": {
+    "2324": 0.0,
+    "2425": 1.0,
+    "2526": 0.0
+   },
+   "1N2 BFE pre": {
+    "2324": 0.0,
+    "2425": 0.99,
+    "2526": 0.924
+   },
+   "1N2 BFE cl": {
+    "2324": 0.0,
+    "2425": 1.0,
+    "2526": 0.94
+   },
+   "1N2 Max pre": {
+    "2324": 1.0,
+    "2425": 1.0,
+    "2526": 1.0
+   },
+   "1N2 Max cl": {
+    "2324": 1.0,
+    "2425": 1.0,
+    "2526": 1.0
+   },
+   "1N2 Avg pre": {
+    "2324": 1.0,
+    "2425": 1.0,
+    "2526": 1.0
+   },
+   "1N2 Avg cl": {
+    "2324": 1.0,
+    "2425": 1.0,
+    "2526": 1.0
+   },
+   "+/-2,5 B365 pre": {
+    "2324": 0.998,
+    "2425": 0.999,
+    "2526": 0.996
+   },
+   "+/-2,5 B365 cl": {
+    "2324": 1.0,
+    "2425": 1.0,
+    "2526": 1.0
+   },
+   "+/-2,5 PS pre": {
+    "2324": 0.999,
+    "2425": 0.999,
+    "2526": 0.333
+   },
+   "+/-2,5 PS cl": {
+    "2324": 1.0,
+    "2425": 1.0,
+    "2526": 0.335
+   },
+   "+/-2,5 Max pre": {
+    "2324": 1.0,
+    "2425": 1.0,
+    "2526": 1.0
+   },
+   "+/-2,5 Max cl": {
+    "2324": 1.0,
+    "2425": 1.0,
+    "2526": 1.0
+   },
+   "+/-2,5 Avg pre": {
+    "2324": 1.0,
+    "2425": 1.0,
+    "2526": 1.0
+   },
+   "+/-2,5 Avg cl": {
+    "2324": 1.0,
+    "2425": 1.0,
+    "2526": 1.0
+   },
+   "+/-2,5 BFE pre": {
+    "2324": 0.0,
+    "2425": 0.923,
+    "2526": 0.88
+   },
+   "+/-2,5 BFE cl": {
+    "2324": 0.0,
+    "2425": 1.0,
+    "2526": 0.939
+   }
+  },
+  "marges_medianes_avant_match": {
+   "B365": 1.0669,
+   "BW": 1.0734,
+   "WH": 1.0799,
+   "PS": 1.0471,
+   "Avg": 1.0694,
+   "Max": 1.0247,
+   "BFE": 1.0275
+  }
+ },
+ "I1 (7 championnats, 2021-23)": {
+  "univers": {
+   "simples": 25588,
+   "doubles": 50099
+  },
+  "structure": {
+   "sans_controle": {
+    "two": {
+     "coef": -0.0411,
+     "ic95": [
+      -0.0433,
+      -0.0388
+     ]
+    }
+   },
+   "controle_cote": {
+    "two": {
+     "coef": -0.0362,
+     "ic95": [
+      -0.0401,
+      -0.0319
+     ]
+    },
+    "lo": {
+     "coef": -0.0101,
+     "ic95": [
+      -0.015,
+      -0.0055
+     ]
+    }
+   },
+   "controle_cote_et_marge": {
+    "two": {
+     "coef": 0.0066,
+     "ic95": [
+      0.0016,
+      0.0112
+     ]
+    },
+    "lo": {
+     "coef": -0.0078,
+     "ic95": [
+      -0.0127,
+      -0.0031
+     ]
+    },
+    "lm": {
+     "coef": -0.8991,
+     "ic95": [
+      -0.9714,
+      -0.8219
+     ]
+    }
+   },
+   "par_bande": {
+    "2-2.3": {
+     "1": {
+      "n": 4081,
+      "ev": -0.0542,
+      "ic95": [
+       -0.0568,
+       -0.0517
+      ],
+      "marge_moy": 0.051,
+      "taux": 0.4425,
+      "attendu": 0.4506
+     },
+     "2": {
+      "n": 441,
+      "ev": -0.0888,
+      "ic95": [
+       -0.096,
+       -0.0821
+      ],
+      "marge_moy": 0.1108,
+      "taux": 0.4444,
+      "attendu": 0.4205
+     }
+    },
+    "2.3-3": {
+     "1": {
+      "n": 3379,
+      "ev": -0.0619,
+      "ic95": [
+       -0.0643,
+       -0.0595
+      ],
+      "marge_moy": 0.0546,
+      "taux": 0.372,
+      "attendu": 0.372
+     },
+     "2": {
+      "n": 3187,
+      "ev": -0.0904,
+      "ic95": [
+       -0.0956,
+       -0.0855
+      ],
+      "marge_moy": 0.1083,
+      "taux": 0.3313,
+      "attendu": 0.3376
+     }
+    },
+    "3-5": {
+     "1": {
+      "n": 7339,
+      "ev": -0.0491,
+      "ic95": [
+       -0.0511,
+       -0.047
+      ],
+      "marge_moy": 0.054,
+      "taux": 0.2613,
+      "attendu": 0.2652
+     },
+     "2": {
+      "n": 13725,
+      "ev": -0.0954,
+      "ic95": [
+       -0.0982,
+       -0.0933
+      ],
+      "marge_moy": 0.1038,
+      "taux": 0.2386,
+      "attendu": 0.2342
+     }
+    },
+    "5-10": {
+     "1": {
+      "n": 1968,
+      "ev": -0.0724,
+      "ic95": [
+       -0.0786,
+       -0.0653
+      ],
+      "marge_moy": 0.0551,
+      "taux": 0.1484,
+      "attendu": 0.1502
+     },
+     "2": {
+      "n": 20142,
+      "ev": -0.0987,
+      "ic95": [
+       -0.1007,
+       -0.0968
+      ],
+      "marge_moy": 0.1076,
+      "taux": 0.1354,
+      "attendu": 0.1328
+     }
+    }
+   },
+   "par_marche": {
+    "1N2": {
+     "n": 12339,
+     "ev": -0.0554,
+     "marge_moy": 0.0542
+    },
+    "1N2+1N2": {
+     "n": 9011,
+     "ev": -0.1006,
+     "marge_moy": 0.1113
+    },
+    "1N2+OU": {
+     "n": 20610,
+     "ev": -0.096,
+     "marge_moy": 0.1063
+    },
+    "OU": {
+     "n": 4507,
+     "ev": -0.0566,
+     "marge_moy": 0.0518
+    },
+    "OU+OU": {
+     "n": 7935,
+     "ev": -0.0944,
+     "marge_moy": 0.1009
+    }
+   }
+  },
+  "dependance": {
+   "tous": {
+    "n": 50099,
+    "observe_sur_attendu": 1.0108,
+    "ic95": [
+     0.9907,
+     1.0308
+    ],
+    "correlation_residus": 0.0105
+   },
+   "meme_championnat": {
+    "n": 17797,
+    "observe_sur_attendu": 1.0043,
+    "ic95": [
+     0.9696,
+     1.0369
+    ],
+    "correlation_residus": 0.0147
+   },
+   "championnats_differents": {
+    "n": 32302,
+    "observe_sur_attendu": 1.0144,
+    "ic95": [
+     0.9905,
+     1.0393
+    ],
+    "correlation_residus": 0.008
+   },
+   "meme_jour": {
+    "n": 22955,
+    "observe_sur_attendu": 1.0003,
+    "ic95": [
+     0.9713,
+     1.0292
+    ],
+    "correlation_residus": 0.0109
+   },
+   "jours_differents": {
+    "n": 27144,
+    "observe_sur_attendu": 1.0197,
+    "ic95": [
+     0.9932,
+     1.0477
+    ],
+    "correlation_residus": 0.0101
+   },
+   "deux_favoris": {
+    "n": 4318,
+    "observe_sur_attendu": 1.0355,
+    "ic95": [
+     0.9681,
+     1.1067
+    ],
+    "correlation_residus": 0.0383
+   },
+   "marches 1N2+1N2": {
+    "n": 18054,
+    "observe_sur_attendu": 1.0178,
+    "ic95": [
+     0.9802,
+     1.0562
+    ],
+    "correlation_residus": 0.0025
+   },
+   "marches 1N2+OU": {
+    "n": 24072,
+    "observe_sur_attendu": 1.0178,
+    "ic95": [
+     0.9882,
+     1.0474
+    ],
+    "correlation_residus": 0.0137
+   },
+   "marches OU+OU": {
+    "n": 7973,
+    "observe_sur_attendu": 0.9899,
+    "ic95": [
+     0.9478,
+     1.0311
+    ],
+    "correlation_residus": 0.0164
+   },
+   "championnat BL1": {
+    "n": 710,
+    "observe_sur_attendu": 0.9363,
+    "ic95": [
+     0.7358,
+     1.0855
+    ],
+    "correlation_residus": -0.0419
+   },
+   "championnat DED": {
+    "n": 734,
+    "observe_sur_attendu": 1.027,
+    "ic95": [
+     0.8683,
+     1.1635
+    ],
+    "correlation_residus": 0.0331
+   },
+   "championnat ELC": {
+    "n": 10011,
+    "observe_sur_attendu": 1.054,
+    "ic95": [
+     1.0117,
+     1.0962
+    ],
+    "correlation_residus": 0.0248
+   },
+   "championnat FL1": {
+    "n": 1456,
+    "observe_sur_attendu": 0.9211,
+    "ic95": [
+     0.7981,
+     1.0244
+    ],
+    "correlation_residus": -0.0098
+   },
+   "championnat PD": {
+    "n": 1357,
+    "observe_sur_attendu": 0.8477,
+    "ic95": [
+     0.7428,
+     0.9616
+    ],
+    "correlation_residus": -0.0033
+   },
+   "championnat PL": {
+    "n": 2292,
+    "observe_sur_attendu": 0.992,
+    "ic95": [
+     0.9276,
+     1.08
+    ],
+    "correlation_residus": -0.0048
+   },
+   "championnat SA": {
+    "n": 1237,
+    "observe_sur_attendu": 0.9199,
+    "ic95": [
+     0.7819,
+     1.0943
+    ],
+    "correlation_residus": 0.0313
+   },
+   "année 2021": {
+    "n": 12007,
+    "observe_sur_attendu": 1.0002,
+    "ic95": [
+     0.9595,
+     1.0353
+    ],
+    "correlation_residus": 0.0096
+   },
+   "année 2022": {
+    "n": 24238,
+    "observe_sur_attendu": 1.0133,
+    "ic95": [
+     0.9837,
+     1.0419
+    ],
+    "correlation_residus": 0.0065
+   },
+   "année 2023": {
+    "n": 13854,
+    "observe_sur_attendu": 1.0159,
+    "ic95": [
+     0.9796,
+     1.0524
+    ],
+    "correlation_residus": 0.0183
+   }
+  },
+  "calibration": {
+   "1": [
+    {
+     "tranche": "0.0-0.1",
+     "n": 475,
+     "annonce": 0.0733,
+     "observe": 0.0674
+    },
+    {
+     "tranche": "0.1-0.2",
+     "n": 2108,
+     "annonce": 0.1577,
+     "observe": 0.1551
+    },
+    {
+     "tranche": "0.2-0.3",
+     "n": 6045,
+     "annonce": 0.2592,
+     "observe": 0.2569
+    },
+    {
+     "tranche": "0.3-0.4",
+     "n": 3687,
+     "annonce": 0.3481,
+     "observe": 0.3409
+    },
+    {
+     "tranche": "0.4-0.5",
+     "n": 5688,
+     "annonce": 0.4519,
+     "observe": 0.4467
+    },
+    {
+     "tranche": "0.5-0.6",
+     "n": 5202,
+     "annonce": 0.545,
+     "observe": 0.5538
+    },
+    {
+     "tranche": "0.6-0.7",
+     "n": 1649,
+     "annonce": 0.6385,
+     "observe": 0.6562
+    },
+    {
+     "tranche": "0.7-0.8",
+     "n": 560,
+     "annonce": 0.7379,
+     "observe": 0.7321
+    },
+    {
+     "tranche": "0.8-0.9",
+     "n": 168,
+     "annonce": 0.836,
+     "observe": 0.875
+    }
+   ],
+   "ece_1": 0.0064,
+   "2": [
+    {
+     "tranche": "0.0-0.1",
+     "n": 14691,
+     "annonce": 0.0649,
+     "observe": 0.0651
+    },
+    {
+     "tranche": "0.1-0.2",
+     "n": 20553,
+     "annonce": 0.1449,
+     "observe": 0.1458
+    },
+    {
+     "tranche": "0.2-0.3",
+     "n": 10778,
+     "annonce": 0.2446,
+     "observe": 0.2497
+    },
+    {
+     "tranche": "0.3-0.4",
+     "n": 3443,
+     "annonce": 0.3359,
+     "observe": 0.3369
+    },
+    {
+     "tranche": "0.4-0.5",
+     "n": 544,
+     "annonce": 0.4376,
+     "observe": 0.4449
+    }
+   ],
+   "ece_2": 0.0017
+  },
+  "groupes": {
+   "A_p": {
+    "nom": "A — exactement 1 sélection, chance maximale",
+    "decisions": 1010,
+    "abstentions": 700,
+    "tickets": 310,
+    "gagnes": 149,
+    "perdus": 161,
+    "neutralises": 0,
+    "taux": 0.4806,
+    "taux_attendu_reference": 0.4701,
+    "taux_attendu_modele": 0.4716,
+    "cote_moy": 2.072,
+    "cote_med": 2.03,
+    "selections_moy": 1.0,
+    "ev_cloture": -0.029,
+    "ev_cloture_ic95": [
+     -0.0357,
+     -0.0215
+    ],
+    "n_ev": 310,
+    "ev_avant_match_pinnacle": -0.0259,
+    "rendement_moyen_par_ticket": -0.0031,
+    "rendement_ic95": [
+     -0.1007,
+     0.0945
+    ],
+    "immobilisation_moy_h": 22.4,
+    "selections": {
+     "1": 310
+    },
+    "parcours": {
+     "tickets": 310,
+     "parcours": 162,
+     "parcours_censures": 1,
+     "coffres_partiels": 74,
+     "coffres_pleins": 8,
+     "coffres_total": 14919.75,
+     "injecte": 16200.0,
+     "capital_disponible": 100.0,
+     "capital_max": 718.93,
+     "bilan_net": -1180.25,
+     "rendement_global": -0.0729,
+     "mises_totales": 34312.58,
+     "rendement_pondere": -0.0344,
+     "duree_parcours_moy_j": 4.1,
+     "duree_parcours_med_j": 2.8,
+     "victoires_consecutives_max": 6,
+     "paliers_observes": {
+      "500": 2,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    },
+    "taille_effective": {
+     "n": 310,
+     "n_effectif": 266.0,
+     "ecart_type": 0.0632,
+     "effet_detectable_80": 0.0109
+    },
+    "pertes": {
+     "median": 200.0,
+     "p90": 524.0,
+     "max": 8390.0
+    },
+    "extremes": {
+     "gains_cote_5_plus": 0,
+     "series_5_gains": 1
+    }
+   },
+   "B_p": {
+    "nom": "B — exactement 2 sélections, chance maximale",
+    "decisions": 992,
+    "abstentions": 748,
+    "tickets": 244,
+    "gagnes": 100,
+    "perdus": 144,
+    "neutralises": 0,
+    "taux": 0.4098,
+    "taux_attendu_reference": 0.4236,
+    "taux_attendu_modele": 0.4226,
+    "cote_moy": 2.255,
+    "cote_med": 2.077,
+    "selections_moy": 2.0,
+    "ev_cloture": -0.0618,
+    "ev_cloture_ic95": [
+     -0.0737,
+     -0.0502
+    ],
+    "n_ev": 244,
+    "ev_avant_match_pinnacle": -0.0652,
+    "rendement_moyen_par_ticket": -0.093,
+    "rendement_ic95": [
+     -0.2092,
+     0.0347
+    ],
+    "immobilisation_moy_h": 27.3,
+    "selections": {
+     "2": 244
+    },
+    "parcours": {
+     "tickets": 244,
+     "parcours": 145,
+     "parcours_censures": 1,
+     "coffres_partiels": 57,
+     "coffres_pleins": 4,
+     "coffres_total": 11260.05,
+     "injecte": 14500.0,
+     "capital_disponible": 100.0,
+     "capital_max": 462.95,
+     "bilan_net": -3139.95,
+     "rendement_global": -0.2165,
+     "mises_totales": 26615.23,
+     "rendement_pondere": -0.118,
+     "duree_parcours_moy_j": 4.6,
+     "duree_parcours_med_j": 3.0,
+     "victoires_consecutives_max": 4,
+     "paliers_observes": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    },
+    "taille_effective": {
+     "n": 244,
+     "n_effectif": 179.1,
+     "ecart_type": 0.0721,
+     "effet_detectable_80": 0.0151
+    },
+    "pertes": {
+     "median": 100.0,
+     "p90": 596.1,
+     "max": 2685.5
+    },
+    "extremes": {
+     "gains_cote_5_plus": 0,
+     "series_5_gains": 0
+    }
+   },
+   "C_p": {
+    "nom": "C — 1 ou 2 sélections, chance maximale",
+    "decisions": 1011,
+    "abstentions": 700,
+    "tickets": 311,
+    "gagnes": 148,
+    "perdus": 163,
+    "neutralises": 0,
+    "taux": 0.4759,
+    "taux_attendu_reference": 0.4703,
+    "taux_attendu_modele": 0.4727,
+    "cote_moy": 2.066,
+    "cote_med": 2.03,
+    "selections_moy": 1.03,
+    "ev_cloture": -0.0308,
+    "ev_cloture_ic95": [
+     -0.0374,
+     -0.0235
+    ],
+    "n_ev": 311,
+    "ev_avant_match_pinnacle": -0.026,
+    "rendement_moyen_par_ticket": -0.0172,
+    "rendement_ic95": [
+     -0.1063,
+     0.0761
+    ],
+    "immobilisation_moy_h": 22.2,
+    "selections": {
+     "1": 301,
+     "2": 10
+    },
+    "parcours": {
+     "tickets": 311,
+     "parcours": 164,
+     "parcours_censures": 1,
+     "coffres_partiels": 74,
+     "coffres_pleins": 7,
+     "coffres_total": 14738.35,
+     "injecte": 16400.0,
+     "capital_disponible": 100.0,
+     "capital_max": 718.93,
+     "bilan_net": -1561.65,
+     "rendement_global": -0.0952,
+     "mises_totales": 34264.94,
+     "rendement_pondere": -0.0456,
+     "duree_parcours_moy_j": 4.0,
+     "duree_parcours_med_j": 2.8,
+     "victoires_consecutives_max": 6,
+     "paliers_observes": {
+      "500": 2,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    },
+    "taille_effective": {
+     "n": 311,
+     "n_effectif": 259.3,
+     "ecart_type": 0.0635,
+     "effet_detectable_80": 0.011
+    },
+    "pertes": {
+     "median": 100.0,
+     "p90": 505.6,
+     "max": 8390.0
+    },
+    "extremes": {
+     "gains_cote_5_plus": 0,
+     "series_5_gains": 1
+    }
+   },
+   "A_ev": {
+    "nom": "A — exactement 1 sélection, espérance maximale",
+    "decisions": 1002,
+    "abstentions": 700,
+    "tickets": 302,
+    "gagnes": 119,
+    "perdus": 183,
+    "neutralises": 0,
+    "taux": 0.394,
+    "taux_attendu_reference": 0.3933,
+    "taux_attendu_modele": 0.3949,
+    "cote_moy": 2.603,
+    "cote_med": 2.5,
+    "selections_moy": 1.0,
+    "ev_cloture": -0.0112,
+    "ev_cloture_ic95": [
+     -0.0201,
+     -0.002
+    ],
+    "n_ev": 302,
+    "ev_avant_match_pinnacle": -0.0066,
+    "rendement_moyen_par_ticket": -0.0046,
+    "rendement_ic95": [
+     -0.1202,
+     0.1069
+    ],
+    "immobilisation_moy_h": 23.1,
+    "selections": {
+     "1": 302
+    },
+    "parcours": {
+     "tickets": 302,
+     "parcours": 184,
+     "parcours_censures": 1,
+     "coffres_partiels": 71,
+     "coffres_pleins": 11,
+     "coffres_total": 15229.41,
+     "injecte": 18400.0,
+     "capital_disponible": 100.0,
+     "capital_max": 1512.18,
+     "bilan_net": -3070.59,
+     "rendement_global": -0.1669,
+     "mises_totales": 37910.78,
+     "rendement_pondere": -0.081,
+     "duree_parcours_moy_j": 3.6,
+     "duree_parcours_med_j": 2.1,
+     "victoires_consecutives_max": 4,
+     "paliers_observes": {
+      "500": 2,
+      "1000": 1,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    },
+    "taille_effective": {
+     "n": 302,
+     "n_effectif": 212.0,
+     "ecart_type": 0.0648,
+     "effet_detectable_80": 0.0125
+    },
+    "pertes": {
+     "median": 100.0,
+     "p90": 514.9,
+     "max": 7301.1
+    },
+    "extremes": {
+     "gains_cote_5_plus": 0,
+     "series_5_gains": 0
+    }
+   },
+   "B_ev": {
+    "nom": "B — exactement 2 sélections, espérance maximale",
+    "decisions": 983,
+    "abstentions": 745,
+    "tickets": 238,
+    "gagnes": 57,
+    "perdus": 181,
+    "neutralises": 0,
+    "taux": 0.2395,
+    "taux_attendu_reference": 0.2341,
+    "taux_attendu_modele": 0.237,
+    "cote_moy": 4.991,
+    "cote_med": 4.263,
+    "selections_moy": 2.0,
+    "ev_cloture": -0.0217,
+    "ev_cloture_ic95": [
+     -0.0331,
+     -0.0107
+    ],
+    "n_ev": 238,
+    "ev_avant_match_pinnacle": -0.0141,
+    "rendement_moyen_par_ticket": 0.0466,
+    "rendement_ic95": [
+     -0.2169,
+     0.323
+    ],
+    "immobilisation_moy_h": 28.8,
+    "selections": {
+     "2": 238
+    },
+    "parcours": {
+     "tickets": 238,
+     "parcours": 182,
+     "parcours_censures": 1,
+     "coffres_partiels": 32,
+     "coffres_pleins": 12,
+     "coffres_total": 11004.58,
+     "injecte": 18200.0,
+     "capital_disponible": 150.0,
+     "capital_max": 2757.13,
+     "bilan_net": -7045.42,
+     "rendement_global": -0.3871,
+     "mises_totales": 44445.34,
+     "rendement_pondere": -0.1585,
+     "duree_parcours_moy_j": 3.6,
+     "duree_parcours_med_j": 2.8,
+     "victoires_consecutives_max": 3,
+     "paliers_observes": {
+      "500": 10,
+      "1000": 6,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    },
+    "taille_effective": {
+     "n": 238,
+     "n_effectif": 189.0,
+     "ecart_type": 0.0856,
+     "effet_detectable_80": 0.0174
+    },
+    "pertes": {
+     "median": 100.0,
+     "p90": 460.8,
+     "max": 6444.4
+    },
+    "extremes": {
+     "gains_cote_5_plus": 15,
+     "series_5_gains": 0
+    }
+   },
+   "C_ev": {
+    "nom": "C — 1 ou 2 sélections, espérance maximale",
+    "decisions": 998,
+    "abstentions": 700,
+    "tickets": 298,
+    "gagnes": 118,
+    "perdus": 180,
+    "neutralises": 0,
+    "taux": 0.396,
+    "taux_attendu_reference": 0.3795,
+    "taux_attendu_modele": 0.3806,
+    "cote_moy": 2.747,
+    "cote_med": 2.632,
+    "selections_moy": 1.17,
+    "ev_cloture": -0.0084,
+    "ev_cloture_ic95": [
+     -0.0167,
+     0.0002
+    ],
+    "n_ev": 298,
+    "ev_avant_match_pinnacle": -0.0063,
+    "rendement_moyen_par_ticket": 0.0436,
+    "rendement_ic95": [
+     -0.084,
+     0.1651
+    ],
+    "immobilisation_moy_h": 23.2,
+    "selections": {
+     "1": 246,
+     "2": 52
+    },
+    "parcours": {
+     "tickets": 298,
+     "parcours": 181,
+     "parcours_censures": 1,
+     "coffres_partiels": 67,
+     "coffres_pleins": 13,
+     "coffres_total": 15350.91,
+     "injecte": 18100.0,
+     "capital_disponible": 100.0,
+     "capital_max": 2090.79,
+     "bilan_net": -2649.09,
+     "rendement_global": -0.1464,
+     "mises_totales": 44047.14,
+     "rendement_pondere": -0.0601,
+     "duree_parcours_moy_j": 3.7,
+     "duree_parcours_med_j": 2.1,
+     "victoires_consecutives_max": 5,
+     "paliers_observes": {
+      "500": 5,
+      "1000": 4,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    },
+    "taille_effective": {
+     "n": 298,
+     "n_effectif": 224.5,
+     "ecart_type": 0.0677,
+     "effet_detectable_80": 0.0127
+    },
+    "pertes": {
+     "median": 100.0,
+     "p90": 549.8,
+     "max": 10582.1
+    },
+    "extremes": {
+     "gains_cote_5_plus": 2,
+     "series_5_gains": 1
+    }
+   }
+  },
+  "apparie": {
+   "A_p vs B_p": {
+    "creneaux": 689,
+    "ev_premier": -0.0339,
+    "ev_second": -0.0682,
+    "difference": -0.0343,
+    "ic95": [
+     -0.0471,
+     -0.021
+    ],
+    "p_second_meilleur": 1.0,
+    "cote_moy": [
+     2.031,
+     2.209
+    ],
+    "holm": {
+     "p": 1.0,
+     "seuil_holm": 0.016666666666666666,
+     "rejet": false
+    }
+   },
+   "A_ev vs B_ev": {
+    "creneaux": 689,
+    "ev_premier": -0.012,
+    "ev_second": -0.0187,
+    "difference": -0.0067,
+    "ic95": [
+     -0.0162,
+     0.0029
+    ],
+    "p_second_meilleur": 0.9235,
+    "cote_moy": [
+     2.641,
+     4.978
+    ],
+    "holm": {
+     "p": 0.9235,
+     "seuil_holm": 0.01,
+     "rejet": false
+    }
+   },
+   "A_p vs C_p": {
+    "creneaux": 758,
+    "ev_premier": -0.0318,
+    "ev_second": -0.0318,
+    "difference": 0.0001,
+    "ic95": [
+     -0.0016,
+     0.0017
+    ],
+    "p_second_meilleur": 0.4725,
+    "cote_moy": [
+     2.044,
+     2.042
+    ],
+    "holm": {
+     "p": 0.4725,
+     "seuil_holm": 0.00625,
+     "rejet": false
+    }
+   },
+   "A_ev vs C_ev": {
+    "creneaux": 758,
+    "ev_premier": -0.01,
+    "ev_second": -0.0082,
+    "difference": 0.0017,
+    "ic95": [
+     -0.0032,
+     0.0072
+    ],
+    "p_second_meilleur": 0.2715,
+    "cote_moy": [
+     2.617,
+     2.761
+    ],
+    "holm": {
+     "p": 0.2715,
+     "seuil_holm": 0.005555555555555556,
+     "rejet": false
+    }
+   },
+   "C_p vs B_p": {
+    "creneaux": 689,
+    "ev_premier": -0.0338,
+    "ev_second": -0.0682,
+    "difference": -0.0344,
+    "ic95": [
+     -0.0468,
+     -0.0215
+    ],
+    "p_second_meilleur": 1.0,
+    "cote_moy": [
+     2.028,
+     2.209
+    ],
+    "holm": {
+     "p": 1.0,
+     "seuil_holm": 0.025,
+     "rejet": false
+    }
+   },
+   "C_ev vs B_ev": {
+    "creneaux": 689,
+    "ev_premier": -0.0101,
+    "ev_second": -0.0187,
+    "difference": -0.0086,
+    "ic95": [
+     -0.0165,
+     -0.0004
+    ],
+    "p_second_meilleur": 0.9835,
+    "cote_moy": [
+     2.8,
+     4.978
+    ],
+    "holm": {
+     "p": 0.9835,
+     "seuil_holm": 0.0125,
+     "rejet": false
+    }
+   },
+   "A vs B, cote 2.0–2.3, chance maximale": {
+    "creneaux": 498,
+    "ev_premier": -0.0309,
+    "ev_second": -0.0659,
+    "difference": -0.035,
+    "ic95": [
+     -0.0493,
+     -0.0198
+    ],
+    "p_second_meilleur": 1.0,
+    "cote_moy": [
+     2.022,
+     2.053
+    ],
+    "holm": {
+     "p": 1.0,
+     "seuil_holm": 0.05,
+     "rejet": false
+    }
+   },
+   "A vs B, cote 2.3–3.0, chance maximale": {
+    "creneaux": 640,
+    "ev_premier": -0.0449,
+    "ev_second": -0.0517,
+    "difference": -0.0067,
+    "ic95": [
+     -0.02,
+     0.0065
+    ],
+    "p_second_meilleur": 0.848,
+    "cote_moy": [
+     2.339,
+     2.385
+    ],
+    "holm": {
+     "p": 0.848,
+     "seuil_holm": 0.0071428571428571435,
+     "rejet": false
+    }
+   },
+   "A vs B, cote 3.0–5.0, chance maximale": {
+    "creneaux": 560,
+    "ev_premier": -0.0377,
+    "ev_second": -0.0454,
+    "difference": -0.0077,
+    "ic95": [
+     -0.0208,
+     0.0056
+    ],
+    "p_second_meilleur": 0.853,
+    "cote_moy": [
+     3.055,
+     3.047
+    ],
+    "holm": {
+     "p": 0.853,
+     "seuil_holm": 0.008333333333333333,
+     "rejet": false
+    }
+   }
+  },
+  "contre_tests": {
+   "A_ev": {
+    "cotes −3 %": {
+     "tickets": 296,
+     "taux": 0.3953,
+     "ev_cloture": -0.0459,
+     "ev_cloture_ic95": [
+      -0.0548,
+      -0.0375
+     ],
+     "rendement_moyen_par_ticket": 0.007
+    },
+    "cotes −5 %": {
+     "tickets": 285,
+     "taux": 0.4175,
+     "ev_cloture": -0.0657,
+     "ev_cloture_ic95": [
+      -0.0725,
+      -0.0595
+     ],
+     "rendement_moyen_par_ticket": 0.0558
+    },
+    "probabilités +5 %": {
+     "tickets": 309,
+     "taux": 0.3528,
+     "ev_cloture": -0.0031,
+     "ev_cloture_ic95": [
+      -0.0098,
+      0.0034
+     ],
+     "rendement_moyen_par_ticket": -0.0481
+    },
+    "stress combiné (−3 %, +5 %)": {
+     "tickets": 304,
+     "taux": 0.352,
+     "ev_cloture": -0.0347,
+     "ev_cloture_ic95": [
+      -0.042,
+      -0.0282
+     ],
+     "rendement_moyen_par_ticket": -0.0531
+    },
+    "conditions cumulées (−3 %, +5 %, 24 h de retard, 10 % de matchs en moins)": {
+     "tickets": 237,
+     "taux": 0.3713,
+     "ev_cloture": -0.0373,
+     "ev_cloture_ic95": [
+      -0.0448,
+      -0.0301
+     ],
+     "rendement_moyen_par_ticket": -0.0135
+    },
+    "couverture réduite (20 % de matchs en moins)": {
+     "tickets": 289,
+     "taux": 0.4083,
+     "ev_cloture": -0.009,
+     "ev_cloture_ic95": [
+      -0.0171,
+      -0.0004
+     ],
+     "rendement_moyen_par_ticket": 0.0256
+    },
+    "retard de 24 h": {
+     "tickets": 237,
+     "taux": 0.4093,
+     "ev_cloture": -0.0146,
+     "ev_cloture_ic95": [
+      -0.023,
+      -0.0061
+     ],
+     "rendement_moyen_par_ticket": 0.0254
+    },
+    "retrait de marge prop": {
+     "tickets": 300,
+     "taux": 0.3767,
+     "ev_cloture": -0.0118,
+     "ev_cloture_ic95": [
+      -0.0213,
+      -0.0017
+     ],
+     "rendement_moyen_par_ticket": -0.029
+    },
+    "retrait de marge add": {
+     "tickets": 299,
+     "taux": 0.4047,
+     "ev_cloture": -0.0105,
+     "ev_cloture_ic95": [
+      -0.0194,
+      -0.001
+     ],
+     "rendement_moyen_par_ticket": 0.0146
+    },
+    "retrait de marge power": {
+     "tickets": 299,
+     "taux": 0.4013,
+     "ev_cloture": -0.01,
+     "ev_cloture_ic95": [
+      -0.0191,
+      -0.0008
+     ],
+     "rendement_moyen_par_ticket": 0.0047
+    },
+    "retrait de marge median": {
+     "tickets": 309,
+     "taux": 0.3981,
+     "ev_cloture": -0.0215,
+     "ev_cloture_ic95": [
+      -0.0302,
+      -0.0115
+     ],
+     "rendement_moyen_par_ticket": -0.0119
+    },
+    "sans BL1": {
+     "tickets": 299,
+     "taux": 0.398,
+     "ev_cloture": -0.0114,
+     "ev_cloture_ic95": [
+      -0.0203,
+      -0.0016
+     ],
+     "rendement_moyen_par_ticket": 0.001
+    },
+    "sans DED": {
+     "tickets": 303,
+     "taux": 0.3894,
+     "ev_cloture": -0.0112,
+     "ev_cloture_ic95": [
+      -0.0188,
+      -0.0039
+     ],
+     "rendement_moyen_par_ticket": -0.0166
+    },
+    "sans ELC": {
+     "tickets": 253,
+     "taux": 0.4111,
+     "ev_cloture": -0.0155,
+     "ev_cloture_ic95": [
+      -0.0254,
+      -0.0043
+     ],
+     "rendement_moyen_par_ticket": 0.0116
+    },
+    "sans FL1": {
+     "tickets": 294,
+     "taux": 0.3946,
+     "ev_cloture": -0.0099,
+     "ev_cloture_ic95": [
+      -0.0178,
+      -0.0021
+     ],
+     "rendement_moyen_par_ticket": -0.0011
+    },
+    "sans PD": {
+     "tickets": 299,
+     "taux": 0.4214,
+     "ev_cloture": -0.0142,
+     "ev_cloture_ic95": [
+      -0.0233,
+      -0.0054
+     ],
+     "rendement_moyen_par_ticket": 0.0369
+    },
+    "sans PL": {
+     "tickets": 286,
+     "taux": 0.3916,
+     "ev_cloture": -0.012,
+     "ev_cloture_ic95": [
+      -0.0215,
+      -0.0018
+     ],
+     "rendement_moyen_par_ticket": 0.0059
+    },
+    "sans SA": {
+     "tickets": 300,
+     "taux": 0.41,
+     "ev_cloture": -0.0125,
+     "ev_cloture_ic95": [
+      -0.0207,
+      -0.0032
+     ],
+     "rendement_moyen_par_ticket": 0.0435
+    },
+    "1re moitié": {
+     "tickets": 128,
+     "taux": 0.3516,
+     "ev_cloture": -0.0141,
+     "ev_cloture_ic95": [
+      -0.0244,
+      -0.0047
+     ],
+     "rendement_moyen_par_ticket": -0.0812
+    },
+    "2e moitié": {
+     "tickets": 174,
+     "taux": 0.4253,
+     "ev_cloture": -0.009,
+     "ev_cloture_ic95": [
+      -0.022,
+      0.0047
+     ],
+     "rendement_moyen_par_ticket": 0.0517
+    },
+    "T1": {
+     "tickets": 46,
+     "taux": 0.2609,
+     "ev_cloture": -0.0276,
+     "ev_cloture_ic95": [
+      -0.0422,
+      -0.0059
+     ],
+     "rendement_moyen_par_ticket": -0.3172
+    },
+    "T2": {
+     "tickets": 82,
+     "taux": 0.4024,
+     "ev_cloture": -0.0066,
+     "ev_cloture_ic95": [
+      -0.012,
+      0.0016
+     ],
+     "rendement_moyen_par_ticket": 0.0512
+    },
+    "T3": {
+     "tickets": 105,
+     "taux": 0.4,
+     "ev_cloture": 0.0018,
+     "ev_cloture_ic95": [
+      -0.0136,
+      0.0176
+     ],
+     "rendement_moyen_par_ticket": -0.0149
+    },
+    "T4": {
+     "tickets": 69,
+     "taux": 0.4638,
+     "ev_cloture": -0.0254,
+     "ev_cloture_ic95": [
+      -0.0375,
+      -0.016
+     ],
+     "rendement_moyen_par_ticket": 0.1529
+    },
+    "sans les 1 plus gros gains": {
+     "tickets": 301,
+     "taux": 0.392,
+     "ev_cloture": -0.0125,
+     "ev_cloture_ic95": [
+      -0.0204,
+      -0.0052
+     ],
+     "rendement_moyen_par_ticket": -0.013,
+     "bilan_net": -3129.59
+    },
+    "sans les 3 plus gros gains": {
+     "tickets": 299,
+     "taux": 0.388,
+     "ev_cloture": -0.0127,
+     "ev_cloture_ic95": [
+      -0.0206,
+      -0.0053
+     ],
+     "rendement_moyen_par_ticket": -0.0294,
+     "bilan_net": -3474.59
+    },
+    "sans les 5 plus gros gains": {
+     "tickets": 297,
+     "taux": 0.3838,
+     "ev_cloture": -0.0126,
+     "ev_cloture_ic95": [
+      -0.0204,
+      -0.0053
+     ],
+     "rendement_moyen_par_ticket": -0.0455,
+     "bilan_net": -3877.09
+    },
+    "sans les 1 meilleurs parcours": {
+     "tickets": 297,
+     "taux": 0.3872,
+     "ev_cloture": -0.0112,
+     "ev_cloture_ic95": [
+      -0.0202,
+      -0.0019
+     ],
+     "rendement_moyen_par_ticket": -0.0276,
+     "bilan_net": -3370.59
+    },
+    "sans les 3 meilleurs parcours": {
+     "tickets": 289,
+     "taux": 0.3772,
+     "ev_cloture": -0.0106,
+     "ev_cloture_ic95": [
+      -0.0197,
+      -0.001
+     ],
+     "rendement_moyen_par_ticket": -0.062,
+     "bilan_net": -3970.59
+    }
+   },
+   "B_ev": {
+    "cotes −3 %": {
+     "tickets": 232,
+     "taux": 0.2284,
+     "ev_cloture": -0.0827,
+     "ev_cloture_ic95": [
+      -0.0933,
+      -0.0737
+     ],
+     "rendement_moyen_par_ticket": -0.0151
+    },
+    "cotes −5 %": {
+     "tickets": 232,
+     "taux": 0.2198,
+     "ev_cloture": -0.1186,
+     "ev_cloture_ic95": [
+      -0.1287,
+      -0.1088
+     ],
+     "rendement_moyen_par_ticket": -0.0704
+    },
+    "probabilités +5 %": {
+     "tickets": 242,
+     "taux": 0.2107,
+     "ev_cloture": -0.0139,
+     "ev_cloture_ic95": [
+      -0.024,
+      -0.0043
+     ],
+     "rendement_moyen_par_ticket": 0.0894
+    },
+    "stress combiné (−3 %, +5 %)": {
+     "tickets": 239,
+     "taux": 0.2176,
+     "ev_cloture": -0.0737,
+     "ev_cloture_ic95": [
+      -0.0834,
+      -0.0658
+     ],
+     "rendement_moyen_par_ticket": 0.0921
+    },
+    "conditions cumulées (−3 %, +5 %, 24 h de retard, 10 % de matchs en moins)": {
+     "tickets": 184,
+     "taux": 0.2283,
+     "ev_cloture": -0.0802,
+     "ev_cloture_ic95": [
+      -0.0917,
+      -0.07
+     ],
+     "rendement_moyen_par_ticket": 0.0748
+    },
+    "couverture réduite (20 % de matchs en moins)": {
+     "tickets": 231,
+     "taux": 0.2511,
+     "ev_cloture": -0.0246,
+     "ev_cloture_ic95": [
+      -0.0336,
+      -0.0163
+     ],
+     "rendement_moyen_par_ticket": 0.0723
+    },
+    "retard de 24 h": {
+     "tickets": 184,
+     "taux": 0.2717,
+     "ev_cloture": -0.0223,
+     "ev_cloture_ic95": [
+      -0.0338,
+      -0.0116
+     ],
+     "rendement_moyen_par_ticket": 0.1527
+    },
+    "retrait de marge prop": {
+     "tickets": 234,
+     "taux": 0.1752,
+     "ev_cloture": -0.021,
+     "ev_cloture_ic95": [
+      -0.0305,
+      -0.0108
+     ],
+     "rendement_moyen_par_ticket": -0.0857
+    },
+    "retrait de marge add": {
+     "tickets": 234,
+     "taux": 0.2564,
+     "ev_cloture": -0.0207,
+     "ev_cloture_ic95": [
+      -0.032,
+      -0.0096
+     ],
+     "rendement_moyen_par_ticket": 0.0156
+    },
+    "retrait de marge power": {
+     "tickets": 235,
+     "taux": 0.2426,
+     "ev_cloture": -0.0174,
+     "ev_cloture_ic95": [
+      -0.0284,
+      -0.0068
+     ],
+     "rendement_moyen_par_ticket": -0.085
+    },
+    "retrait de marge median": {
+     "tickets": 235,
+     "taux": 0.2255,
+     "ev_cloture": -0.0313,
+     "ev_cloture_ic95": [
+      -0.0428,
+      -0.0206
+     ],
+     "rendement_moyen_par_ticket": 0.0256
+    },
+    "dépendance supposée +5 %": {
+     "tickets": 241,
+     "taux": 0.2407,
+     "ev_cloture": -0.0182,
+     "ev_cloture_ic95": [
+      -0.0278,
+      -0.0096
+     ],
+     "rendement_moyen_par_ticket": 0.1923
+    },
+    "dépendance supposée −5 %": {
+     "tickets": 240,
+     "taux": 0.2542,
+     "ev_cloture": -0.0261,
+     "ev_cloture_ic95": [
+      -0.0393,
+      -0.0135
+     ],
+     "rendement_moyen_par_ticket": 0.0288
+    },
+    "sans BL1": {
+     "tickets": 238,
+     "taux": 0.2479,
+     "ev_cloture": -0.0221,
+     "ev_cloture_ic95": [
+      -0.0335,
+      -0.011
+     ],
+     "rendement_moyen_par_ticket": 0.0641
+    },
+    "sans DED": {
+     "tickets": 235,
+     "taux": 0.2255,
+     "ev_cloture": -0.0232,
+     "ev_cloture_ic95": [
+      -0.0358,
+      -0.011
+     ],
+     "rendement_moyen_par_ticket": -0.0145
+    },
+    "sans ELC": {
+     "tickets": 198,
+     "taux": 0.2677,
+     "ev_cloture": -0.0173,
+     "ev_cloture_ic95": [
+      -0.0283,
+      -0.0054
+     ],
+     "rendement_moyen_par_ticket": 0.0809
+    },
+    "sans FL1": {
+     "tickets": 230,
+     "taux": 0.2478,
+     "ev_cloture": -0.0192,
+     "ev_cloture_ic95": [
+      -0.03,
+      -0.0091
+     ],
+     "rendement_moyen_par_ticket": 0.1278
+    },
+    "sans PD": {
+     "tickets": 230,
+     "taux": 0.2217,
+     "ev_cloture": -0.0189,
+     "ev_cloture_ic95": [
+      -0.0272,
+      -0.0097
+     ],
+     "rendement_moyen_par_ticket": -0.0989
+    },
+    "sans PL": {
+     "tickets": 230,
+     "taux": 0.2435,
+     "ev_cloture": -0.0195,
+     "ev_cloture_ic95": [
+      -0.0314,
+      -0.0079
+     ],
+     "rendement_moyen_par_ticket": 0.085
+    },
+    "sans SA": {
+     "tickets": 224,
+     "taux": 0.2455,
+     "ev_cloture": -0.0273,
+     "ev_cloture_ic95": [
+      -0.0359,
+      -0.0189
+     ],
+     "rendement_moyen_par_ticket": 0.0568
+    },
+    "1re moitié": {
+     "tickets": 109,
+     "taux": 0.2294,
+     "ev_cloture": -0.0231,
+     "ev_cloture_ic95": [
+      -0.0452,
+      -0.0025
+     ],
+     "rendement_moyen_par_ticket": 0.0036
+    },
+    "2e moitié": {
+     "tickets": 129,
+     "taux": 0.2481,
+     "ev_cloture": -0.0204,
+     "ev_cloture_ic95": [
+      -0.0305,
+      -0.0105
+     ],
+     "rendement_moyen_par_ticket": 0.0829
+    },
+    "T1": {
+     "tickets": 40,
+     "taux": 0.175,
+     "ev_cloture": -0.0452,
+     "ev_cloture_ic95": [
+      -0.0849,
+      -0.014
+     ],
+     "rendement_moyen_par_ticket": -0.1846
+    },
+    "T2": {
+     "tickets": 69,
+     "taux": 0.2609,
+     "ev_cloture": -0.0103,
+     "ev_cloture_ic95": [
+      -0.0314,
+      0.0171
+     ],
+     "rendement_moyen_par_ticket": 0.1127
+    },
+    "T3": {
+     "tickets": 77,
+     "taux": 0.3117,
+     "ev_cloture": -0.0193,
+     "ev_cloture_ic95": [
+      -0.0344,
+      -0.0057
+     ],
+     "rendement_moyen_par_ticket": 0.3776
+    },
+    "T4": {
+     "tickets": 52,
+     "taux": 0.1538,
+     "ev_cloture": -0.0222,
+     "ev_cloture_ic95": [
+      -0.0326,
+      -0.0079
+     ],
+     "rendement_moyen_par_ticket": -0.3534
+    },
+    "sans les 1 plus gros gains": {
+     "tickets": 237,
+     "taux": 0.2363,
+     "ev_cloture": -0.0217,
+     "ev_cloture_ic95": [
+      -0.0332,
+      -0.0108
+     ],
+     "rendement_moyen_par_ticket": 0.0051,
+     "bilan_net": -7323.02
+    },
+    "sans les 3 plus gros gains": {
+     "tickets": 235,
+     "taux": 0.2298,
+     "ev_cloture": -0.0219,
+     "ev_cloture_ic95": [
+      -0.0339,
+      -0.0106
+     ],
+     "rendement_moyen_par_ticket": -0.0734,
+     "bilan_net": -8123.02
+    },
+    "sans les 5 plus gros gains": {
+     "tickets": 233,
+     "taux": 0.2232,
+     "ev_cloture": -0.0223,
+     "ev_cloture_ic95": [
+      -0.0344,
+      -0.011
+     ],
+     "rendement_moyen_par_ticket": -0.1369,
+     "bilan_net": -8675.52
+    },
+    "sans les 1 meilleurs parcours": {
+     "tickets": 234,
+     "taux": 0.2308,
+     "ev_cloture": -0.0212,
+     "ev_cloture_ic95": [
+      -0.0329,
+      -0.0101
+     ],
+     "rendement_moyen_par_ticket": 0.0121,
+     "bilan_net": -7345.42
+    },
+    "sans les 3 meilleurs parcours": {
+     "tickets": 227,
+     "taux": 0.2159,
+     "ev_cloture": -0.0193,
+     "ev_cloture_ic95": [
+      -0.031,
+      -0.0077
+     ],
+     "rendement_moyen_par_ticket": -0.0695,
+     "bilan_net": -7945.42
+    }
+   },
+   "C_ev": {
+    "cotes −3 %": {
+     "tickets": 297,
+     "taux": 0.3872,
+     "ev_cloture": -0.0459,
+     "ev_cloture_ic95": [
+      -0.0547,
+      -0.0373
+     ],
+     "rendement_moyen_par_ticket": -0.0126
+    },
+    "cotes −5 %": {
+     "tickets": 290,
+     "taux": 0.4069,
+     "ev_cloture": -0.0681,
+     "ev_cloture_ic95": [
+      -0.0745,
+      -0.0618
+     ],
+     "rendement_moyen_par_ticket": 0.0324
+    },
+    "probabilités +5 %": {
+     "tickets": 263,
+     "taux": 0.289,
+     "ev_cloture": -0.0197,
+     "ev_cloture_ic95": [
+      -0.0295,
+      -0.0096
+     ],
+     "rendement_moyen_par_ticket": -0.0722
+    },
+    "stress combiné (−3 %, +5 %)": {
+     "tickets": 275,
+     "taux": 0.3164,
+     "ev_cloture": -0.0496,
+     "ev_cloture_ic95": [
+      -0.0593,
+      -0.041
+     ],
+     "rendement_moyen_par_ticket": -0.0337
+    },
+    "conditions cumulées (−3 %, +5 %, 24 h de retard, 10 % de matchs en moins)": {
+     "tickets": 213,
+     "taux": 0.3099,
+     "ev_cloture": -0.0528,
+     "ev_cloture_ic95": [
+      -0.0617,
+      -0.0447
+     ],
+     "rendement_moyen_par_ticket": -0.1086
+    },
+    "couverture réduite (20 % de matchs en moins)": {
+     "tickets": 289,
+     "taux": 0.4048,
+     "ev_cloture": -0.0087,
+     "ev_cloture_ic95": [
+      -0.017,
+      -0.0005
+     ],
+     "rendement_moyen_par_ticket": 0.0479
+    },
+    "retard de 24 h": {
+     "tickets": 234,
+     "taux": 0.4145,
+     "ev_cloture": -0.011,
+     "ev_cloture_ic95": [
+      -0.0178,
+      -0.0043
+     ],
+     "rendement_moyen_par_ticket": 0.078
+    },
+    "retrait de marge prop": {
+     "tickets": 297,
+     "taux": 0.3704,
+     "ev_cloture": -0.0116,
+     "ev_cloture_ic95": [
+      -0.0205,
+      -0.0022
+     ],
+     "rendement_moyen_par_ticket": -0.0112
+    },
+    "retrait de marge add": {
+     "tickets": 288,
+     "taux": 0.4201,
+     "ev_cloture": -0.0075,
+     "ev_cloture_ic95": [
+      -0.0147,
+      -0.0003
+     ],
+     "rendement_moyen_par_ticket": 0.0816
+    },
+    "retrait de marge power": {
+     "tickets": 284,
+     "taux": 0.4225,
+     "ev_cloture": -0.0078,
+     "ev_cloture_ic95": [
+      -0.0149,
+      -0.0002
+     ],
+     "rendement_moyen_par_ticket": 0.0845
+    },
+    "retrait de marge median": {
+     "tickets": 301,
+     "taux": 0.3953,
+     "ev_cloture": -0.0192,
+     "ev_cloture_ic95": [
+      -0.0285,
+      -0.0097
+     ],
+     "rendement_moyen_par_ticket": 0.0273
+    },
+    "dépendance supposée +5 %": {
+     "tickets": 270,
+     "taux": 0.337,
+     "ev_cloture": -0.0126,
+     "ev_cloture_ic95": [
+      -0.0218,
+      -0.0036
+     ],
+     "rendement_moyen_par_ticket": 0.0155
+    },
+    "dépendance supposée −5 %": {
+     "tickets": 298,
+     "taux": 0.4094,
+     "ev_cloture": -0.0093,
+     "ev_cloture_ic95": [
+      -0.0178,
+      -0.0001
+     ],
+     "rendement_moyen_par_ticket": 0.021
+    },
+    "sans BL1": {
+     "tickets": 296,
+     "taux": 0.3953,
+     "ev_cloture": -0.0094,
+     "ev_cloture_ic95": [
+      -0.0177,
+      -0.0002
+     ],
+     "rendement_moyen_par_ticket": 0.0406
+    },
+    "sans DED": {
+     "tickets": 295,
+     "taux": 0.3695,
+     "ev_cloture": -0.009,
+     "ev_cloture_ic95": [
+      -0.0157,
+      -0.0027
+     ],
+     "rendement_moyen_par_ticket": -0.0314
+    },
+    "sans ELC": {
+     "tickets": 247,
+     "taux": 0.4251,
+     "ev_cloture": -0.0108,
+     "ev_cloture_ic95": [
+      -0.0205,
+      -0.0003
+     ],
+     "rendement_moyen_par_ticket": 0.0857
+    },
+    "sans FL1": {
+     "tickets": 288,
+     "taux": 0.3889,
+     "ev_cloture": -0.0062,
+     "ev_cloture_ic95": [
+      -0.0137,
+      0.0019
+     ],
+     "rendement_moyen_par_ticket": 0.0255
+    },
+    "sans PD": {
+     "tickets": 284,
+     "taux": 0.419,
+     "ev_cloture": -0.011,
+     "ev_cloture_ic95": [
+      -0.0178,
+      -0.0032
+     ],
+     "rendement_moyen_par_ticket": 0.0651
+    },
+    "sans PL": {
+     "tickets": 280,
+     "taux": 0.3893,
+     "ev_cloture": -0.0077,
+     "ev_cloture_ic95": [
+      -0.0171,
+      0.0018
+     ],
+     "rendement_moyen_par_ticket": 0.0549
+    },
+    "sans SA": {
+     "tickets": 295,
+     "taux": 0.4136,
+     "ev_cloture": -0.0097,
+     "ev_cloture_ic95": [
+      -0.0178,
+      -0.0013
+     ],
+     "rendement_moyen_par_ticket": 0.0743
+    },
+    "1re moitié": {
+     "tickets": 131,
+     "taux": 0.3511,
+     "ev_cloture": -0.0128,
+     "ev_cloture_ic95": [
+      -0.0255,
+      -0.0007
+     ],
+     "rendement_moyen_par_ticket": -0.0182
+    },
+    "2e moitié": {
+     "tickets": 167,
+     "taux": 0.4311,
+     "ev_cloture": -0.005,
+     "ev_cloture_ic95": [
+      -0.0138,
+      0.0066
+     ],
+     "rendement_moyen_par_ticket": 0.0921
+    },
+    "T1": {
+     "tickets": 46,
+     "taux": 0.2609,
+     "ev_cloture": -0.0342,
+     "ev_cloture_ic95": [
+      -0.0438,
+      -0.0236
+     ],
+     "rendement_moyen_par_ticket": -0.2211
+    },
+    "T2": {
+     "tickets": 85,
+     "taux": 0.4,
+     "ev_cloture": -0.0012,
+     "ev_cloture_ic95": [
+      -0.0129,
+      0.0128
+     ],
+     "rendement_moyen_par_ticket": 0.0916
+    },
+    "T3": {
+     "tickets": 101,
+     "taux": 0.4158,
+     "ev_cloture": 0.0009,
+     "ev_cloture_ic95": [
+      -0.0136,
+      0.0162
+     ],
+     "rendement_moyen_par_ticket": 0.0642
+    },
+    "T4": {
+     "tickets": 66,
+     "taux": 0.4545,
+     "ev_cloture": -0.0141,
+     "ev_cloture_ic95": [
+      -0.0193,
+      -0.0107
+     ],
+     "rendement_moyen_par_ticket": 0.1349
+    },
+    "sans les 1 plus gros gains": {
+     "tickets": 297,
+     "taux": 0.3939,
+     "ev_cloture": -0.0085,
+     "ev_cloture_ic95": [
+      -0.0168,
+      0.0002
+     ],
+     "rendement_moyen_par_ticket": 0.0293,
+     "bilan_net": -2914.14
+    },
+    "sans les 3 plus gros gains": {
+     "tickets": 295,
+     "taux": 0.3898,
+     "ev_cloture": -0.0075,
+     "ev_cloture_ic95": [
+      -0.0158,
+      0.0013
+     ],
+     "rendement_moyen_par_ticket": 0.0041,
+     "bilan_net": -3431.27
+    },
+    "sans les 5 plus gros gains": {
+     "tickets": 293,
+     "taux": 0.3857,
+     "ev_cloture": -0.0076,
+     "ev_cloture_ic95": [
+      -0.016,
+      0.0013
+     ],
+     "rendement_moyen_par_ticket": -0.0139,
+     "bilan_net": -3603.02
+    },
+    "sans les 1 meilleurs parcours": {
+     "tickets": 292,
+     "taux": 0.387,
+     "ev_cloture": -0.0106,
+     "ev_cloture_ic95": [
+      -0.0174,
+      -0.0042
+     ],
+     "rendement_moyen_par_ticket": 0.0205,
+     "bilan_net": -2949.09
+    },
+    "sans les 3 meilleurs parcours": {
+     "tickets": 282,
+     "taux": 0.3723,
+     "ev_cloture": -0.0106,
+     "ev_cloture_ic95": [
+      -0.0175,
+      -0.004
+     ],
+     "rendement_moyen_par_ticket": -0.0255,
+     "bilan_net": -3549.09
+    }
+   },
+   "B_p": {
+    "cotes −3 %": {
+     "tickets": 244,
+     "taux": 0.373,
+     "ev_cloture": -0.1145,
+     "ev_cloture_ic95": [
+      -0.1244,
+      -0.1043
+     ],
+     "rendement_moyen_par_ticket": -0.1844
+    },
+    "cotes −5 %": {
+     "tickets": 238,
+     "taux": 0.416,
+     "ev_cloture": -0.1545,
+     "ev_cloture_ic95": [
+      -0.1647,
+      -0.1453
+     ],
+     "rendement_moyen_par_ticket": -0.1117
+    },
+    "probabilités +5 %": {
+     "tickets": 244,
+     "taux": 0.4016,
+     "ev_cloture": -0.0621,
+     "ev_cloture_ic95": [
+      -0.0742,
+      -0.0503
+     ],
+     "rendement_moyen_par_ticket": -0.1096
+    },
+    "stress combiné (−3 %, +5 %)": {
+     "tickets": 242,
+     "taux": 0.3719,
+     "ev_cloture": -0.1126,
+     "ev_cloture_ic95": [
+      -0.1219,
+      -0.1029
+     ],
+     "rendement_moyen_par_ticket": -0.1836
+    },
+    "conditions cumulées (−3 %, +5 %, 24 h de retard, 10 % de matchs en moins)": {
+     "tickets": 185,
+     "taux": 0.373,
+     "ev_cloture": -0.1132,
+     "ev_cloture_ic95": [
+      -0.1289,
+      -0.0978
+     ],
+     "rendement_moyen_par_ticket": -0.1829
+    },
+    "couverture réduite (20 % de matchs en moins)": {
+     "tickets": 233,
+     "taux": 0.4249,
+     "ev_cloture": -0.0666,
+     "ev_cloture_ic95": [
+      -0.0785,
+      -0.0558
+     ],
+     "rendement_moyen_par_ticket": -0.0408
+    },
+    "retard de 24 h": {
+     "tickets": 196,
+     "taux": 0.3776,
+     "ev_cloture": -0.0625,
+     "ev_cloture_ic95": [
+      -0.0752,
+      -0.0507
+     ],
+     "rendement_moyen_par_ticket": -0.1562
+    },
+    "retrait de marge shin": {
+     "tickets": 243,
+     "taux": 0.4239,
+     "ev_cloture": -0.0628,
+     "ev_cloture_ic95": [
+      -0.0741,
+      -0.0519
+     ],
+     "rendement_moyen_par_ticket": -0.0639
+    },
+    "retrait de marge add": {
+     "tickets": 242,
+     "taux": 0.4339,
+     "ev_cloture": -0.0654,
+     "ev_cloture_ic95": [
+      -0.0792,
+      -0.0526
+     ],
+     "rendement_moyen_par_ticket": -0.0418
+    },
+    "retrait de marge power": {
+     "tickets": 244,
+     "taux": 0.4221,
+     "ev_cloture": -0.064,
+     "ev_cloture_ic95": [
+      -0.0776,
+      -0.0524
+     ],
+     "rendement_moyen_par_ticket": -0.068
+    },
+    "retrait de marge median": {
+     "tickets": 241,
+     "taux": 0.4149,
+     "ev_cloture": -0.0672,
+     "ev_cloture_ic95": [
+      -0.0781,
+      -0.0563
+     ],
+     "rendement_moyen_par_ticket": -0.0725
+    },
+    "dépendance supposée +5 %": {
+     "tickets": 244,
+     "taux": 0.4098,
+     "ev_cloture": -0.0618,
+     "ev_cloture_ic95": [
+      -0.0737,
+      -0.0502
+     ],
+     "rendement_moyen_par_ticket": -0.093
+    },
+    "dépendance supposée −5 %": {
+     "tickets": 244,
+     "taux": 0.4057,
+     "ev_cloture": -0.0627,
+     "ev_cloture_ic95": [
+      -0.0745,
+      -0.0514
+     ],
+     "rendement_moyen_par_ticket": -0.1017
+    },
+    "sans BL1": {
+     "tickets": 240,
+     "taux": 0.3875,
+     "ev_cloture": -0.0634,
+     "ev_cloture_ic95": [
+      -0.0746,
+      -0.0529
+     ],
+     "rendement_moyen_par_ticket": -0.1308
+    },
+    "sans DED": {
+     "tickets": 237,
+     "taux": 0.3966,
+     "ev_cloture": -0.0646,
+     "ev_cloture_ic95": [
+      -0.0756,
+      -0.0536
+     ],
+     "rendement_moyen_par_ticket": -0.119
+    },
+    "sans ELC": {
+     "tickets": 206,
+     "taux": 0.4029,
+     "ev_cloture": -0.0636,
+     "ev_cloture_ic95": [
+      -0.0759,
+      -0.0522
+     ],
+     "rendement_moyen_par_ticket": -0.1184
+    },
+    "sans FL1": {
+     "tickets": 245,
+     "taux": 0.4286,
+     "ev_cloture": -0.064,
+     "ev_cloture_ic95": [
+      -0.0779,
+      -0.0516
+     ],
+     "rendement_moyen_par_ticket": -0.0542
+    },
+    "sans PD": {
+     "tickets": 235,
+     "taux": 0.3957,
+     "ev_cloture": -0.06,
+     "ev_cloture_ic95": [
+      -0.0701,
+      -0.0497
+     ],
+     "rendement_moyen_par_ticket": -0.1077
+    },
+    "sans PL": {
+     "tickets": 228,
+     "taux": 0.4035,
+     "ev_cloture": -0.0594,
+     "ev_cloture_ic95": [
+      -0.0714,
+      -0.0486
+     ],
+     "rendement_moyen_par_ticket": -0.0947
+    },
+    "sans SA": {
+     "tickets": 235,
+     "taux": 0.4213,
+     "ev_cloture": -0.0631,
+     "ev_cloture_ic95": [
+      -0.0748,
+      -0.0532
+     ],
+     "rendement_moyen_par_ticket": -0.0649
+    },
+    "1re moitié": {
+     "tickets": 112,
+     "taux": 0.4464,
+     "ev_cloture": -0.0611,
+     "ev_cloture_ic95": [
+      -0.0838,
+      -0.0395
+     ],
+     "rendement_moyen_par_ticket": -0.0013
+    },
+    "2e moitié": {
+     "tickets": 132,
+     "taux": 0.3788,
+     "ev_cloture": -0.0625,
+     "ev_cloture_ic95": [
+      -0.0744,
+      -0.0527
+     ],
+     "rendement_moyen_par_ticket": -0.1709
+    },
+    "T1": {
+     "tickets": 44,
+     "taux": 0.4091,
+     "ev_cloture": -0.0832,
+     "ev_cloture_ic95": [
+      -0.1089,
+      -0.0569
+     ],
+     "rendement_moyen_par_ticket": -0.077
+    },
+    "T2": {
+     "tickets": 68,
+     "taux": 0.4706,
+     "ev_cloture": -0.0468,
+     "ev_cloture_ic95": [
+      -0.072,
+      -0.0242
+     ],
+     "rendement_moyen_par_ticket": 0.0477
+    },
+    "T3": {
+     "tickets": 71,
+     "taux": 0.3944,
+     "ev_cloture": -0.0732,
+     "ev_cloture_ic95": [
+      -0.0881,
+      -0.0601
+     ],
+     "rendement_moyen_par_ticket": -0.1464
+    },
+    "T4": {
+     "tickets": 61,
+     "taux": 0.3607,
+     "ev_cloture": -0.05,
+     "ev_cloture_ic95": [
+      -0.0553,
+      -0.0418
+     ],
+     "rendement_moyen_par_ticket": -0.1994
+    },
+    "sans les 1 plus gros gains": {
+     "tickets": 243,
+     "taux": 0.4074,
+     "ev_cloture": -0.062,
+     "ev_cloture_ic95": [
+      -0.0739,
+      -0.0503
+     ],
+     "rendement_moyen_par_ticket": -0.1023,
+     "bilan_net": -3350.25
+    },
+    "sans les 3 plus gros gains": {
+     "tickets": 241,
+     "taux": 0.4025,
+     "ev_cloture": -0.0613,
+     "ev_cloture_ic95": [
+      -0.0737,
+      -0.0494
+     ],
+     "rendement_moyen_par_ticket": -0.1199,
+     "bilan_net": -3704.91
+    },
+    "sans les 5 plus gros gains": {
+     "tickets": 239,
+     "taux": 0.3975,
+     "ev_cloture": -0.0614,
+     "ev_cloture_ic95": [
+      -0.0738,
+      -0.049
+     ],
+     "rendement_moyen_par_ticket": -0.1363,
+     "bilan_net": -3989.44
+    },
+    "sans les 1 meilleurs parcours": {
+     "tickets": 239,
+     "taux": 0.4017,
+     "ev_cloture": -0.0611,
+     "ev_cloture_ic95": [
+      -0.0731,
+      -0.0493
+     ],
+     "rendement_moyen_par_ticket": -0.1123,
+     "bilan_net": -3439.95
+    },
+    "sans les 3 meilleurs parcours": {
+     "tickets": 229,
+     "taux": 0.3843,
+     "ev_cloture": -0.0631,
+     "ev_cloture_ic95": [
+      -0.0751,
+      -0.0517
+     ],
+     "rendement_moyen_par_ticket": -0.1522,
+     "bilan_net": -4039.95
+    }
+   }
+  },
+  "paliers": {
+   "A_p": {
+    "500": 0.009968812283910986,
+    "1000": 0.00486066330240025,
+    "5000": 0.0008739003866406298,
+    "10000": 0.00042781881736368336,
+    "50000": 7.839088726599535e-05,
+    "100000": 3.822531124738335e-05,
+    "1000000": 3.507001231641652e-06
+   },
+   "A_ev": {
+    "500": 0.022606292600655987,
+    "1000": 0.011091305631469291,
+    "5000": 0.0021908423199621537,
+    "10000": 0.0010858039916924582,
+    "50000": 0.00021289817898538364,
+    "100000": 0.0001056066866666472,
+    "1000000": 1.0277043483331426e-05
+   },
+   "B_p": {
+    "500": 0.012057367803831756,
+    "1000": 0.00568463469919343,
+    "5000": 0.0009955941424184187,
+    "10000": 0.00047096643224745806,
+    "50000": 8.30337435254405e-05,
+    "100000": 3.928171676416803e-05,
+    "1000000": 3.2683464356423204e-06
+   },
+   "B_ev": {
+    "500": 0.04073577238907699,
+    "1000": 0.019143095045172382,
+    "5000": 0.0038078131851575427,
+    "10000": 0.001877650842587344,
+    "50000": 0.00036707414553175896,
+    "100000": 0.00018137266865805358,
+    "1000000": 1.754228184074689e-05
+   },
+   "C_ev": {
+    "500": 0.02497274085243392,
+    "1000": 0.012255951950632744,
+    "5000": 0.0024320724568964096,
+    "10000": 0.001210793933401343,
+    "50000": 0.00023855111664389613,
+    "100000": 0.00011861650735537752,
+    "1000000": 1.163356852976531e-05
+   }
+  },
+  "bootstrap": {
+   "A_ev": [
+    {
+     "bloc": 5,
+     "stationnaire": false,
+     "reps": 10000,
+     "bilan_p05": -5744.7,
+     "bilan_median": -3164.0,
+     "bilan_p95": -447.8,
+     "proba_bilan_positif": 0.0297,
+     "parcours_median": 184.0,
+     "capital_max_median": 1512.2,
+     "proba_palier_sur_la_periode": {
+      "500": 0.9537,
+      "1000": 0.7321,
+      "5000": 0.1233,
+      "10000": 0.0499,
+      "50000": 0.0028,
+      "100000": 0.0008,
+      "1000000": 0.0
+     }
+    },
+    {
+     "bloc": 10,
+     "stationnaire": false,
+     "reps": 10000,
+     "bilan_p05": -5598.5,
+     "bilan_median": -3059.1,
+     "bilan_p95": -492.5,
+     "proba_bilan_positif": 0.0263,
+     "parcours_median": 184.0,
+     "capital_max_median": 1512.2,
+     "proba_palier_sur_la_periode": {
+      "500": 0.9271,
+      "1000": 0.6922,
+      "5000": 0.0584,
+      "10000": 0.0219,
+      "50000": 0.0009,
+      "100000": 0.0004,
+      "1000000": 0.0
+     }
+    },
+    {
+     "bloc": 10,
+     "stationnaire": true,
+     "reps": 10000,
+     "bilan_p05": -5545.6,
+     "bilan_median": -3083.2,
+     "bilan_p95": -588.0,
+     "proba_bilan_positif": 0.0217,
+     "parcours_median": 184.0,
+     "capital_max_median": 1512.2,
+     "proba_palier_sur_la_periode": {
+      "500": 0.9248,
+      "1000": 0.6971,
+      "5000": 0.0587,
+      "10000": 0.0217,
+      "50000": 0.0013,
+      "100000": 0.0008,
+      "1000000": 0.0001
+     }
+    }
+   ],
+   "B_ev": [
+    {
+     "bloc": 5,
+     "stationnaire": false,
+     "reps": 10000,
+     "bilan_p05": -10092.6,
+     "bilan_median": -7017.0,
+     "bilan_p95": -3738.4,
+     "proba_bilan_positif": 0.0021,
+     "parcours_median": 182.0,
+     "capital_max_median": 3109.6,
+     "proba_palier_sur_la_periode": {
+      "500": 0.9999,
+      "1000": 0.994,
+      "5000": 0.3897,
+      "10000": 0.1975,
+      "50000": 0.0328,
+      "100000": 0.0115,
+      "1000000": 0.0
+     }
+    },
+    {
+     "bloc": 10,
+     "stationnaire": false,
+     "reps": 10000,
+     "bilan_p05": -10146.6,
+     "bilan_median": -7023.7,
+     "bilan_p95": -3621.9,
+     "proba_bilan_positif": 0.0008,
+     "parcours_median": 182.0,
+     "capital_max_median": 2757.1,
+     "proba_palier_sur_la_periode": {
+      "500": 0.9999,
+      "1000": 0.9962,
+      "5000": 0.2185,
+      "10000": 0.1079,
+      "50000": 0.0178,
+      "100000": 0.0059,
+      "1000000": 0.0
+     }
+    },
+    {
+     "bloc": 10,
+     "stationnaire": true,
+     "reps": 10000,
+     "bilan_p05": -10005.1,
+     "bilan_median": -7042.8,
+     "bilan_p95": -3834.1,
+     "proba_bilan_positif": 0.0019,
+     "parcours_median": 182.0,
+     "capital_max_median": 2757.1,
+     "proba_palier_sur_la_periode": {
+      "500": 1.0,
+      "1000": 0.998,
+      "5000": 0.2022,
+      "10000": 0.0936,
+      "50000": 0.015,
+      "100000": 0.0059,
+      "1000000": 0.0
+     }
+    }
+   ],
+   "C_ev": [
+    {
+     "bloc": 5,
+     "stationnaire": false,
+     "reps": 10000,
+     "bilan_p05": -5326.9,
+     "bilan_median": -2582.4,
+     "bilan_p95": 288.4,
+     "proba_bilan_positif": 0.069,
+     "parcours_median": 181.0,
+     "capital_max_median": 3054.6,
+     "proba_palier_sur_la_periode": {
+      "500": 0.9923,
+      "1000": 0.9306,
+      "5000": 0.3202,
+      "10000": 0.1593,
+      "50000": 0.0236,
+      "100000": 0.0093,
+      "1000000": 0.0005
+     }
+    },
+    {
+     "bloc": 10,
+     "stationnaire": false,
+     "reps": 10000,
+     "bilan_p05": -5159.2,
+     "bilan_median": -2567.5,
+     "bilan_p95": 94.3,
+     "proba_bilan_positif": 0.0556,
+     "parcours_median": 181.0,
+     "capital_max_median": 2090.8,
+     "proba_palier_sur_la_periode": {
+      "500": 0.9951,
+      "1000": 0.9683,
+      "5000": 0.1742,
+      "10000": 0.0751,
+      "50000": 0.0093,
+      "100000": 0.0032,
+      "1000000": 0.0
+     }
+    },
+    {
+     "bloc": 10,
+     "stationnaire": true,
+     "reps": 10000,
+     "bilan_p05": -5049.2,
+     "bilan_median": -2569.1,
+     "bilan_p95": 18.1,
+     "proba_bilan_positif": 0.0513,
+     "parcours_median": 181.0,
+     "capital_max_median": 2090.8,
+     "proba_palier_sur_la_periode": {
+      "500": 0.9961,
+      "1000": 0.9764,
+      "5000": 0.1487,
+      "10000": 0.0663,
+      "50000": 0.008,
+      "100000": 0.0039,
+      "1000000": 0.0001
+     }
+    }
+   ]
+  }
+ },
+ "I2 (10 autres championnats, 2023-26)": {
+  "univers": {
+   "simples": 47915,
+   "doubles": 82735
+  },
+  "structure": {
+   "sans_controle": {
+    "two": {
+     "coef": -0.0499,
+     "ic95": [
+      -0.0514,
+      -0.0484
+     ]
+    }
+   },
+   "controle_cote": {
+    "two": {
+     "coef": -0.0416,
+     "ic95": [
+      -0.0445,
+      -0.0384
+     ]
+    },
+    "lo": {
+     "coef": -0.0156,
+     "ic95": [
+      -0.0197,
+      -0.0116
+     ]
+    }
+   },
+   "controle_cote_et_marge": {
+    "two": {
+     "coef": 0.0043,
+     "ic95": [
+      0.0014,
+      0.0076
+     ]
+    },
+    "lo": {
+     "coef": -0.0078,
+     "ic95": [
+      -0.0123,
+      -0.0037
+     ]
+    },
+    "lm": {
+     "coef": -0.8514,
+     "ic95": [
+      -0.8926,
+      -0.8175
+     ]
+    }
+   },
+   "par_bande": {
+    "2-2.3": {
+     "1": {
+      "n": 7879,
+      "ev": -0.062,
+      "ic95": [
+       -0.0635,
+       -0.0605
+      ],
+      "marge_moy": 0.0611,
+      "taux": 0.4495,
+      "attendu": 0.4443
+     },
+     "2": {
+      "n": 695,
+      "ev": -0.0966,
+      "ic95": [
+       -0.1055,
+       -0.0878
+      ],
+      "marge_moy": 0.1329,
+      "taux": 0.4058,
+      "attendu": 0.4167
+     }
+    },
+    "2.3-3": {
+     "1": {
+      "n": 7164,
+      "ev": -0.0745,
+      "ic95": [
+       -0.076,
+       -0.0728
+      ],
+      "marge_moy": 0.0677,
+      "taux": 0.3607,
+      "attendu": 0.3639
+     },
+     "2": {
+      "n": 4944,
+      "ev": -0.1054,
+      "ic95": [
+       -0.1088,
+       -0.102
+      ],
+      "marge_moy": 0.1292,
+      "taux": 0.3426,
+      "attendu": 0.3318
+     }
+    },
+    "3-5": {
+     "1": {
+      "n": 14306,
+      "ev": -0.0609,
+      "ic95": [
+       -0.0631,
+       -0.0585
+      ],
+      "marge_moy": 0.0688,
+      "taux": 0.262,
+      "attendu": 0.2666
+     },
+     "2": {
+      "n": 23836,
+      "ev": -0.1135,
+      "ic95": [
+       -0.1158,
+       -0.1115
+      ],
+      "marge_moy": 0.1261,
+      "taux": 0.234,
+      "attendu": 0.2286
+     }
+    },
+    "5-10": {
+     "1": {
+      "n": 2454,
+      "ev": -0.0891,
+      "ic95": [
+       -0.097,
+       -0.0812
+      ],
+      "marge_moy": 0.0693,
+      "taux": 0.1373,
+      "attendu": 0.1504
+     },
+     "2": {
+      "n": 35775,
+      "ev": -0.1205,
+      "ic95": [
+       -0.1227,
+       -0.1182
+      ],
+      "marge_moy": 0.1353,
+      "taux": 0.1269,
+      "attendu": 0.1306
+     }
+    }
+   },
+   "par_marche": {
+    "1N2": {
+     "n": 23806,
+     "ev": -0.067,
+     "marge_moy": 0.0691
+    },
+    "1N2+1N2": {
+     "n": 16698,
+     "ev": -0.1262,
+     "marge_moy": 0.1461
+    },
+    "1N2+OU": {
+     "n": 35456,
+     "ev": -0.1155,
+     "marge_moy": 0.1303
+    },
+    "OU": {
+     "n": 8077,
+     "ev": -0.0654,
+     "marge_moy": 0.0595
+    },
+    "OU+OU": {
+     "n": 13162,
+     "ev": -0.1072,
+     "marge_moy": 0.116
+    }
+   }
+  },
+  "dependance": {
+   "tous": {
+    "n": 82735,
+    "observe_sur_attendu": 0.9964,
+    "ic95": [
+     0.9827,
+     1.0129
+    ],
+    "correlation_residus": 0.0014
+   },
+   "meme_championnat": {
+    "n": 27458,
+    "observe_sur_attendu": 0.9987,
+    "ic95": [
+     0.9717,
+     1.0239
+    ],
+    "correlation_residus": -0.0023
+   },
+   "championnats_differents": {
+    "n": 55277,
+    "observe_sur_attendu": 0.9953,
+    "ic95": [
+     0.9778,
+     1.0116
+    ],
+    "correlation_residus": 0.0032
+   },
+   "meme_jour": {
+    "n": 40358,
+    "observe_sur_attendu": 0.9955,
+    "ic95": [
+     0.9757,
+     1.0181
+    ],
+    "correlation_residus": 0.0003
+   },
+   "jours_differents": {
+    "n": 42377,
+    "observe_sur_attendu": 0.9973,
+    "ic95": [
+     0.9776,
+     1.0165
+    ],
+    "correlation_residus": 0.0024
+   },
+   "deux_favoris": {
+    "n": 6465,
+    "observe_sur_attendu": 1.006,
+    "ic95": [
+     0.9436,
+     1.0741
+    ],
+    "correlation_residus": 0.0276
+   },
+   "marches 1N2+1N2": {
+    "n": 29998,
+    "observe_sur_attendu": 0.9797,
+    "ic95": [
+     0.9512,
+     1.0084
+    ],
+    "correlation_residus": -0.012
+   },
+   "marches 1N2+OU": {
+    "n": 39556,
+    "observe_sur_attendu": 1.0062,
+    "ic95": [
+     0.9872,
+     1.0283
+    ],
+    "correlation_residus": 0.0034
+   },
+   "marches OU+OU": {
+    "n": 13181,
+    "observe_sur_attendu": 0.9938,
+    "ic95": [
+     0.9662,
+     1.0207
+    ],
+    "correlation_residus": 0.0209
+   },
+   "championnat BEL": {
+    "n": 2039,
+    "observe_sur_attendu": 1.0115,
+    "ic95": [
+     0.9341,
+     1.1241
+    ],
+    "correlation_residus": -0.0008
+   },
+   "championnat BL2": {
+    "n": 512,
+    "observe_sur_attendu": 1.086,
+    "ic95": [
+     0.9393,
+     1.2494
+    ],
+    "correlation_residus": 0.0234
+   },
+   "championnat FL2": {
+    "n": 1161,
+    "observe_sur_attendu": 1.0027,
+    "ic95": [
+     0.8218,
+     1.1336
+    ],
+    "correlation_residus": 0.0073
+   },
+   "championnat GRE": {
+    "n": 908,
+    "observe_sur_attendu": 0.9985,
+    "ic95": [
+     0.8739,
+     1.1429
+    ],
+    "correlation_residus": -0.0086
+   },
+   "championnat L1E": {
+    "n": 11433,
+    "observe_sur_attendu": 0.986,
+    "ic95": [
+     0.9399,
+     1.0334
+    ],
+    "correlation_residus": -0.0034
+   },
+   "championnat PD2": {
+    "n": 4769,
+    "observe_sur_attendu": 1.0283,
+    "ic95": [
+     0.9544,
+     1.112
+    ],
+    "correlation_residus": 0.005
+   },
+   "championnat POR": {
+    "n": 602,
+    "observe_sur_attendu": 0.8565,
+    "ic95": [
+     0.6942,
+     1.0128
+    ],
+    "correlation_residus": -0.0659
+   },
+   "championnat SB": {
+    "n": 2715,
+    "observe_sur_attendu": 0.9952,
+    "ic95": [
+     0.9144,
+     1.084
+    ],
+    "correlation_residus": 0.0031
+   },
+   "championnat SPR": {
+    "n": 1855,
+    "observe_sur_attendu": 1.0101,
+    "ic95": [
+     0.9389,
+     1.0941
+    ],
+    "correlation_residus": -0.0092
+   },
+   "championnat TUR": {
+    "n": 1464,
+    "observe_sur_attendu": 0.9974,
+    "ic95": [
+     0.8785,
+     1.0901
+    ],
+    "correlation_residus": -0.0118
+   },
+   "année 2023": {
+    "n": 13439,
+    "observe_sur_attendu": 1.0074,
+    "ic95": [
+     0.9726,
+     1.0449
+    ],
+    "correlation_residus": 0.0032
+   },
+   "année 2024": {
+    "n": 28037,
+    "observe_sur_attendu": 0.9873,
+    "ic95": [
+     0.9612,
+     1.0139
+    ],
+    "correlation_residus": -0.0049
+   },
+   "année 2025": {
+    "n": 26686,
+    "observe_sur_attendu": 1.0063,
+    "ic95": [
+     0.9806,
+     1.0338
+    ],
+    "correlation_residus": 0.0081
+   },
+   "année 2026": {
+    "n": 14573,
+    "observe_sur_attendu": 0.9857,
+    "ic95": [
+     0.9511,
+     1.0236
+    ],
+    "correlation_residus": -0.0005
+   }
+  },
+  "calibration": {
+   "1": [
+    {
+     "tranche": "0.0-0.1",
+     "n": 551,
+     "annonce": 0.0747,
+     "observe": 0.0436
+    },
+    {
+     "tranche": "0.1-0.2",
+     "n": 2791,
+     "annonce": 0.1609,
+     "observe": 0.1473
+    },
+    {
+     "tranche": "0.2-0.3",
+     "n": 11648,
+     "annonce": 0.2604,
+     "observe": 0.2567
+    },
+    {
+     "tranche": "0.3-0.4",
+     "n": 8493,
+     "annonce": 0.347,
+     "observe": 0.3426
+    },
+    {
+     "tranche": "0.4-0.5",
+     "n": 11113,
+     "annonce": 0.4511,
+     "observe": 0.4552
+    },
+    {
+     "tranche": "0.5-0.6",
+     "n": 9653,
+     "annonce": 0.5446,
+     "observe": 0.5474
+    },
+    {
+     "tranche": "0.6-0.7",
+     "n": 2907,
+     "annonce": 0.6345,
+     "observe": 0.6453
+    },
+    {
+     "tranche": "0.7-0.8",
+     "n": 569,
+     "annonce": 0.7427,
+     "observe": 0.7944
+    },
+    {
+     "tranche": "0.8-0.9",
+     "n": 188,
+     "annonce": 0.8336,
+     "observe": 0.8351
+    }
+   ],
+   "ece_1": 0.0056,
+   "2": [
+    {
+     "tranche": "0.0-0.1",
+     "n": 21970,
+     "annonce": 0.0679,
+     "observe": 0.0629
+    },
+    {
+     "tranche": "0.1-0.2",
+     "n": 37155,
+     "annonce": 0.1449,
+     "observe": 0.1418
+    },
+    {
+     "tranche": "0.2-0.3",
+     "n": 17997,
+     "annonce": 0.244,
+     "observe": 0.2532
+    },
+    {
+     "tranche": "0.3-0.4",
+     "n": 4822,
+     "annonce": 0.335,
+     "observe": 0.3393
+    },
+    {
+     "tranche": "0.4-0.5",
+     "n": 705,
+     "annonce": 0.4334,
+     "observe": 0.427
+    }
+   ],
+   "ece_2": 0.005
+  },
+  "groupes": {
+   "A_p": {
+    "nom": "A — exactement 1 sélection, chance maximale",
+    "decisions": 1467,
+    "abstentions": 919,
+    "tickets": 548,
+    "gagnes": 255,
+    "perdus": 293,
+    "neutralises": 0,
+    "taux": 0.4653,
+    "taux_attendu_reference": 0.4622,
+    "taux_attendu_modele": 0.4665,
+    "cote_moy": 2.076,
+    "cote_med": 2.03,
+    "selections_moy": 1.0,
+    "ev_cloture": -0.044,
+    "ev_cloture_ic95": [
+     -0.0508,
+     -0.0364
+    ],
+    "n_ev": 548,
+    "ev_avant_match_pinnacle": -0.0331,
+    "rendement_moyen_par_ticket": -0.0396,
+    "rendement_ic95": [
+     -0.1257,
+     0.0489
+    ],
+    "immobilisation_moy_h": 20.2,
+    "selections": {
+     "1": 548
+    },
+    "parcours": {
+     "tickets": 548,
+     "parcours": 294,
+     "parcours_censures": 1,
+     "coffres_partiels": 112,
+     "coffres_pleins": 18,
+     "coffres_total": 24731.66,
+     "injecte": 29400.0,
+     "capital_disponible": 150.0,
+     "capital_max": 2078.72,
+     "bilan_net": -4518.34,
+     "rendement_global": -0.1537,
+     "mises_totales": 65829.63,
+     "rendement_pondere": -0.0686,
+     "duree_parcours_moy_j": 3.5,
+     "duree_parcours_med_j": 2.1,
+     "victoires_consecutives_max": 8,
+     "paliers_observes": {
+      "500": 4,
+      "1000": 4,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    },
+    "taille_effective": {
+     "n": 548,
+     "n_effectif": 453.1,
+     "ecart_type": 0.0741,
+     "effet_detectable_80": 0.0097
+    },
+    "pertes": {
+     "median": 100.0,
+     "p90": 461.2,
+     "max": 29297.0
+    },
+    "extremes": {
+     "gains_cote_5_plus": 0,
+     "series_5_gains": 1
+    }
+   },
+   "B_p": {
+    "nom": "B — exactement 2 sélections, chance maximale",
+    "decisions": 1433,
+    "abstentions": 1044,
+    "tickets": 389,
+    "gagnes": 191,
+    "perdus": 198,
+    "neutralises": 0,
+    "taux": 0.491,
+    "taux_attendu_reference": 0.4232,
+    "taux_attendu_modele": 0.4215,
+    "cote_moy": 2.207,
+    "cote_med": 2.072,
+    "selections_moy": 2.0,
+    "ev_cloture": -0.0801,
+    "ev_cloture_ic95": [
+     -0.0869,
+     -0.073
+    ],
+    "n_ev": 389,
+    "ev_avant_match_pinnacle": -0.0762,
+    "rendement_moyen_par_ticket": 0.0548,
+    "rendement_ic95": [
+     -0.0687,
+     0.1696
+    ],
+    "immobilisation_moy_h": 27.6,
+    "selections": {
+     "2": 389
+    },
+    "parcours": {
+     "tickets": 389,
+     "parcours": 199,
+     "parcours_censures": 1,
+     "coffres_partiels": 79,
+     "coffres_pleins": 16,
+     "coffres_total": 18988.09,
+     "injecte": 19900.0,
+     "capital_disponible": 101.25,
+     "capital_max": 1445.29,
+     "bilan_net": -810.66,
+     "rendement_global": -0.0407,
+     "mises_totales": 49924.38,
+     "rendement_pondere": -0.0162,
+     "duree_parcours_moy_j": 5.2,
+     "duree_parcours_med_j": 3.5,
+     "victoires_consecutives_max": 7,
+     "paliers_observes": {
+      "500": 5,
+      "1000": 3,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    },
+    "taille_effective": {
+     "n": 389,
+     "n_effectif": 301.4,
+     "ecart_type": 0.0682,
+     "effet_detectable_80": 0.011
+    },
+    "pertes": {
+     "median": 100.0,
+     "p90": 886.5,
+     "max": 17884.2
+    },
+    "extremes": {
+     "gains_cote_5_plus": 0,
+     "series_5_gains": 1
+    }
+   },
+   "C_p": {
+    "nom": "C — 1 ou 2 sélections, chance maximale",
+    "decisions": 1463,
+    "abstentions": 919,
+    "tickets": 544,
+    "gagnes": 256,
+    "perdus": 288,
+    "neutralises": 0,
+    "taux": 0.4706,
+    "taux_attendu_reference": 0.4631,
+    "taux_attendu_modele": 0.4674,
+    "cote_moy": 2.072,
+    "cote_med": 2.03,
+    "selections_moy": 1.02,
+    "ev_cloture": -0.0438,
+    "ev_cloture_ic95": [
+     -0.0508,
+     -0.0365
+    ],
+    "n_ev": 544,
+    "ev_avant_match_pinnacle": -0.0328,
+    "rendement_moyen_par_ticket": -0.0301,
+    "rendement_ic95": [
+     -0.1215,
+     0.0585
+    ],
+    "immobilisation_moy_h": 20.4,
+    "selections": {
+     "1": 532,
+     "2": 12
+    },
+    "parcours": {
+     "tickets": 544,
+     "parcours": 289,
+     "parcours_censures": 1,
+     "coffres_partiels": 108,
+     "coffres_pleins": 20,
+     "coffres_total": 24532.74,
+     "injecte": 28900.0,
+     "capital_disponible": 150.0,
+     "capital_max": 2078.72,
+     "bilan_net": -4217.26,
+     "rendement_global": -0.1459,
+     "mises_totales": 65654.37,
+     "rendement_pondere": -0.0642,
+     "duree_parcours_moy_j": 3.6,
+     "duree_parcours_med_j": 2.1,
+     "victoires_consecutives_max": 8,
+     "paliers_observes": {
+      "500": 5,
+      "1000": 3,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    },
+    "taille_effective": {
+     "n": 544,
+     "n_effectif": 440.2,
+     "ecart_type": 0.0725,
+     "effet_detectable_80": 0.0097
+    },
+    "pertes": {
+     "median": 100.0,
+     "p90": 461.2,
+     "max": 29297.0
+    },
+    "extremes": {
+     "gains_cote_5_plus": 0,
+     "series_5_gains": 1
+    }
+   },
+   "A_ev": {
+    "nom": "A — exactement 1 sélection, espérance maximale",
+    "decisions": 1456,
+    "abstentions": 920,
+    "tickets": 536,
+    "gagnes": 198,
+    "perdus": 338,
+    "neutralises": 0,
+    "taux": 0.3694,
+    "taux_attendu_reference": 0.3793,
+    "taux_attendu_modele": 0.3833,
+    "cote_moy": 2.695,
+    "cote_med": 2.835,
+    "selections_moy": 1.0,
+    "ev_cloture": -0.0116,
+    "ev_cloture_ic95": [
+     -0.0193,
+     -0.0036
+    ],
+    "n_ev": 536,
+    "ev_avant_match_pinnacle": 0.0038,
+    "rendement_moyen_par_ticket": -0.0474,
+    "rendement_ic95": [
+     -0.1702,
+     0.0741
+    ],
+    "immobilisation_moy_h": 20.3,
+    "selections": {
+     "1": 536
+    },
+    "parcours": {
+     "tickets": 536,
+     "parcours": 339,
+     "parcours_censures": 1,
+     "coffres_partiels": 102,
+     "coffres_pleins": 17,
+     "coffres_total": 25322.12,
+     "injecte": 33900.0,
+     "capital_disponible": 100.0,
+     "capital_max": 7823.07,
+     "bilan_net": -8477.88,
+     "rendement_global": -0.2501,
+     "mises_totales": 84397.73,
+     "rendement_pondere": -0.1005,
+     "duree_parcours_moy_j": 3.1,
+     "duree_parcours_med_j": 2.0,
+     "victoires_consecutives_max": 8,
+     "paliers_observes": {
+      "500": 9,
+      "1000": 3,
+      "5000": 1,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    },
+    "taille_effective": {
+     "n": 536,
+     "n_effectif": 476.7,
+     "ecart_type": 0.0842,
+     "effet_detectable_80": 0.0108
+    },
+    "pertes": {
+     "median": 100.0,
+     "p90": 657.1,
+     "max": 67118.4
+    },
+    "extremes": {
+     "gains_cote_5_plus": 0,
+     "series_5_gains": 1
+    }
+   },
+   "B_ev": {
+    "nom": "B — exactement 2 sélections, espérance maximale",
+    "decisions": 1441,
+    "abstentions": 1041,
+    "tickets": 400,
+    "gagnes": 97,
+    "perdus": 303,
+    "neutralises": 0,
+    "taux": 0.2425,
+    "taux_attendu_reference": 0.2214,
+    "taux_attendu_modele": 0.2261,
+    "cote_moy": 5.683,
+    "cote_med": 4.898,
+    "selections_moy": 2.0,
+    "ev_cloture": -0.0151,
+    "ev_cloture_ic95": [
+     -0.0274,
+     -0.0014
+    ],
+    "n_ev": 400,
+    "ev_avant_match_pinnacle": 0.006,
+    "rendement_moyen_par_ticket": 0.0365,
+    "rendement_ic95": [
+     -0.115,
+     0.202
+    ],
+    "immobilisation_moy_h": 26.6,
+    "selections": {
+     "2": 400
+    },
+    "parcours": {
+     "tickets": 400,
+     "parcours": 304,
+     "parcours_censures": 1,
+     "coffres_partiels": 51,
+     "coffres_pleins": 19,
+     "coffres_total": 18501.17,
+     "injecte": 30400.0,
+     "capital_disponible": 110.05,
+     "capital_max": 90414.17,
+     "bilan_net": -11788.78,
+     "rendement_global": -0.3878,
+     "mises_totales": 212981.6,
+     "rendement_pondere": -0.0554,
+     "duree_parcours_moy_j": 3.4,
+     "duree_parcours_med_j": 2.1,
+     "victoires_consecutives_max": 5,
+     "paliers_observes": {
+      "500": 16,
+      "1000": 5,
+      "5000": 2,
+      "10000": 2,
+      "50000": 1,
+      "100000": 0,
+      "1000000": 0
+     }
+    },
+    "taille_effective": {
+     "n": 400,
+     "n_effectif": 298.7,
+     "ecart_type": 0.1111,
+     "effet_detectable_80": 0.018
+    },
+    "pertes": {
+     "median": 100.0,
+     "p90": 621.5,
+     "max": 144192.1
+    },
+    "extremes": {
+     "gains_cote_5_plus": 28,
+     "series_5_gains": 1
+    }
+   },
+   "C_ev": {
+    "nom": "C — 1 ou 2 sélections, espérance maximale",
+    "decisions": 1444,
+    "abstentions": 919,
+    "tickets": 525,
+    "gagnes": 190,
+    "perdus": 335,
+    "neutralises": 0,
+    "taux": 0.3619,
+    "taux_attendu_reference": 0.3696,
+    "taux_attendu_modele": 0.3747,
+    "cote_moy": 2.806,
+    "cote_med": 2.9,
+    "selections_moy": 1.12,
+    "ev_cloture": -0.0112,
+    "ev_cloture_ic95": [
+     -0.019,
+     -0.0029
+    ],
+    "n_ev": 525,
+    "ev_avant_match_pinnacle": 0.0043,
+    "rendement_moyen_par_ticket": -0.0245,
+    "rendement_ic95": [
+     -0.1416,
+     0.0964
+    ],
+    "immobilisation_moy_h": 21.0,
+    "selections": {
+     "1": 460,
+     "2": 65
+    },
+    "parcours": {
+     "tickets": 525,
+     "parcours": 336,
+     "parcours_censures": 1,
+     "coffres_partiels": 96,
+     "coffres_pleins": 20,
+     "coffres_total": 24765.32,
+     "injecte": 33600.0,
+     "capital_disponible": 100.0,
+     "capital_max": 7823.07,
+     "bilan_net": -8734.68,
+     "rendement_global": -0.26,
+     "mises_totales": 85758.05,
+     "rendement_pondere": -0.1019,
+     "duree_parcours_moy_j": 3.1,
+     "duree_parcours_med_j": 2.0,
+     "victoires_consecutives_max": 8,
+     "paliers_observes": {
+      "500": 11,
+      "1000": 3,
+      "5000": 1,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    },
+    "taille_effective": {
+     "n": 525,
+     "n_effectif": 455.6,
+     "ecart_type": 0.0899,
+     "effet_detectable_80": 0.0118
+    },
+    "pertes": {
+     "median": 100.0,
+     "p90": 645.6,
+     "max": 67118.4
+    },
+    "extremes": {
+     "gains_cote_5_plus": 5,
+     "series_5_gains": 1
+    }
+   }
+  },
+  "apparie": {
+   "A_p vs B_p": {
+    "creneaux": 1097,
+    "ev_premier": -0.0456,
+    "ev_second": -0.0806,
+    "difference": -0.035,
+    "ic95": [
+     -0.0446,
+     -0.0255
+    ],
+    "p_second_meilleur": 1.0,
+    "cote_moy": [
+     2.032,
+     2.164
+    ],
+    "holm": {
+     "p": 1.0,
+     "seuil_holm": 0.008333333333333333,
+     "rejet": false
+    }
+   },
+   "A_ev vs B_ev": {
+    "creneaux": 1097,
+    "ev_premier": -0.0023,
+    "ev_second": -0.0165,
+    "difference": -0.0143,
+    "ic95": [
+     -0.0225,
+     -0.0056
+    ],
+    "p_second_meilleur": 1.0,
+    "cote_moy": [
+     2.785,
+     5.802
+    ],
+    "holm": {
+     "p": 1.0,
+     "seuil_holm": 0.01,
+     "rejet": false
+    }
+   },
+   "A_p vs C_p": {
+    "creneaux": 1268,
+    "ev_premier": -0.0482,
+    "ev_second": -0.0474,
+    "difference": 0.0007,
+    "ic95": [
+     -0.0006,
+     0.0023
+    ],
+    "p_second_meilleur": 0.144,
+    "cote_moy": [
+     2.055,
+     2.052
+    ],
+    "holm": {
+     "p": 0.144,
+     "seuil_holm": 0.005555555555555556,
+     "rejet": false
+    }
+   },
+   "A_ev vs C_ev": {
+    "creneaux": 1266,
+    "ev_premier": -0.0095,
+    "ev_second": -0.0096,
+    "difference": -0.0001,
+    "ic95": [
+     -0.0048,
+     0.0043
+    ],
+    "p_second_meilleur": 0.5125,
+    "cote_moy": [
+     2.73,
+     2.833
+    ],
+    "holm": {
+     "p": 0.5125,
+     "seuil_holm": 0.00625,
+     "rejet": false
+    }
+   },
+   "C_p vs B_p": {
+    "creneaux": 1097,
+    "ev_premier": -0.0447,
+    "ev_second": -0.0806,
+    "difference": -0.0359,
+    "ic95": [
+     -0.045,
+     -0.0265
+    ],
+    "p_second_meilleur": 1.0,
+    "cote_moy": [
+     2.028,
+     2.164
+    ],
+    "holm": {
+     "p": 1.0,
+     "seuil_holm": 0.0125,
+     "rejet": false
+    }
+   },
+   "C_ev vs B_ev": {
+    "creneaux": 1097,
+    "ev_premier": -0.0024,
+    "ev_second": -0.0165,
+    "difference": -0.0142,
+    "ic95": [
+     -0.0206,
+     -0.0076
+    ],
+    "p_second_meilleur": 1.0,
+    "cote_moy": [
+     2.903,
+     5.802
+    ],
+    "holm": {
+     "p": 1.0,
+     "seuil_holm": 0.016666666666666666,
+     "rejet": false
+    }
+   },
+   "A vs B, cote 2.0–2.3, chance maximale": {
+    "creneaux": 894,
+    "ev_premier": -0.0412,
+    "ev_second": -0.0775,
+    "difference": -0.0363,
+    "ic95": [
+     -0.0468,
+     -0.0257
+    ],
+    "p_second_meilleur": 1.0,
+    "cote_moy": [
+     2.023,
+     2.056
+    ],
+    "holm": {
+     "p": 1.0,
+     "seuil_holm": 0.025,
+     "rejet": false
+    }
+   },
+   "A vs B, cote 2.3–3.0, chance maximale": {
+    "creneaux": 1041,
+    "ev_premier": -0.0553,
+    "ev_second": -0.0739,
+    "difference": -0.0186,
+    "ic95": [
+     -0.0292,
+     -0.0082
+    ],
+    "p_second_meilleur": 0.9995,
+    "cote_moy": [
+     2.354,
+     2.371
+    ],
+    "holm": {
+     "p": 0.9995,
+     "seuil_holm": 0.0071428571428571435,
+     "rejet": false
+    }
+   },
+   "A vs B, cote 3.0–5.0, chance maximale": {
+    "creneaux": 925,
+    "ev_premier": -0.0221,
+    "ev_second": -0.0659,
+    "difference": -0.0438,
+    "ic95": [
+     -0.0564,
+     -0.0312
+    ],
+    "p_second_meilleur": 1.0,
+    "cote_moy": [
+     3.07,
+     3.047
+    ],
+    "holm": {
+     "p": 1.0,
+     "seuil_holm": 0.05,
+     "rejet": false
+    }
+   }
+  },
+  "contre_tests": {
+   "A_ev": {
+    "cotes −3 %": {
+     "tickets": 520,
+     "taux": 0.3615,
+     "ev_cloture": -0.0436,
+     "ev_cloture_ic95": [
+      -0.0523,
+      -0.0342
+     ],
+     "rendement_moyen_par_ticket": -0.0568
+    },
+    "cotes −5 %": {
+     "tickets": 500,
+     "taux": 0.342,
+     "ev_cloture": -0.0598,
+     "ev_cloture_ic95": [
+      -0.0669,
+      -0.052
+     ],
+     "rendement_moyen_par_ticket": -0.0983
+    },
+    "probabilités +5 %": {
+     "tickets": 532,
+     "taux": 0.3383,
+     "ev_cloture": -0.0083,
+     "ev_cloture_ic95": [
+      -0.0161,
+      -0.0004
+     ],
+     "rendement_moyen_par_ticket": -0.0794
+    },
+    "stress combiné (−3 %, +5 %)": {
+     "tickets": 518,
+     "taux": 0.3359,
+     "ev_cloture": -0.0404,
+     "ev_cloture_ic95": [
+      -0.0487,
+      -0.0319
+     ],
+     "rendement_moyen_par_ticket": -0.0766
+    },
+    "conditions cumulées (−3 %, +5 %, 24 h de retard, 10 % de matchs en moins)": {
+     "tickets": 367,
+     "taux": 0.3433,
+     "ev_cloture": -0.0502,
+     "ev_cloture_ic95": [
+      -0.06,
+      -0.0399
+     ],
+     "rendement_moyen_par_ticket": -0.0595
+    },
+    "couverture réduite (20 % de matchs en moins)": {
+     "tickets": 522,
+     "taux": 0.3602,
+     "ev_cloture": -0.0142,
+     "ev_cloture_ic95": [
+      -0.0228,
+      -0.0049
+     ],
+     "rendement_moyen_par_ticket": -0.0632
+    },
+    "retard de 24 h": {
+     "tickets": 381,
+     "taux": 0.3885,
+     "ev_cloture": -0.0157,
+     "ev_cloture_ic95": [
+      -0.0246,
+      -0.0072
+     ],
+     "rendement_moyen_par_ticket": -0.0057
+    },
+    "retrait de marge prop": {
+     "tickets": 545,
+     "taux": 0.3486,
+     "ev_cloture": -0.0069,
+     "ev_cloture_ic95": [
+      -0.0142,
+      0.0012
+     ],
+     "rendement_moyen_par_ticket": -0.0721
+    },
+    "retrait de marge add": {
+     "tickets": 535,
+     "taux": 0.3682,
+     "ev_cloture": -0.0144,
+     "ev_cloture_ic95": [
+      -0.0231,
+      -0.0055
+     ],
+     "rendement_moyen_par_ticket": -0.057
+    },
+    "retrait de marge power": {
+     "tickets": 530,
+     "taux": 0.3698,
+     "ev_cloture": -0.0146,
+     "ev_cloture_ic95": [
+      -0.0235,
+      -0.0052
+     ],
+     "rendement_moyen_par_ticket": -0.0555
+    },
+    "retrait de marge median": {
+     "tickets": 558,
+     "taux": 0.3477,
+     "ev_cloture": -0.0289,
+     "ev_cloture_ic95": [
+      -0.0366,
+      -0.0204
+     ],
+     "rendement_moyen_par_ticket": -0.1185
+    },
+    "sans BEL": {
+     "tickets": 525,
+     "taux": 0.3714,
+     "ev_cloture": -0.0113,
+     "ev_cloture_ic95": [
+      -0.0186,
+      -0.0035
+     ],
+     "rendement_moyen_par_ticket": -0.0401
+    },
+    "sans BL2": {
+     "tickets": 533,
+     "taux": 0.3715,
+     "ev_cloture": -0.0102,
+     "ev_cloture_ic95": [
+      -0.0182,
+      -0.0018
+     ],
+     "rendement_moyen_par_ticket": -0.0357
+    },
+    "sans FL2": {
+     "tickets": 524,
+     "taux": 0.3664,
+     "ev_cloture": -0.0141,
+     "ev_cloture_ic95": [
+      -0.0216,
+      -0.0058
+     ],
+     "rendement_moyen_par_ticket": -0.0531
+    },
+    "sans GRE": {
+     "tickets": 535,
+     "taux": 0.372,
+     "ev_cloture": -0.0114,
+     "ev_cloture_ic95": [
+      -0.0194,
+      -0.0029
+     ],
+     "rendement_moyen_par_ticket": -0.0301
+    },
+    "sans L1E": {
+     "tickets": 488,
+     "taux": 0.3627,
+     "ev_cloture": -0.0104,
+     "ev_cloture_ic95": [
+      -0.0183,
+      -0.0024
+     ],
+     "rendement_moyen_par_ticket": -0.0609
+    },
+    "sans PD2": {
+     "tickets": 519,
+     "taux": 0.3738,
+     "ev_cloture": -0.0167,
+     "ev_cloture_ic95": [
+      -0.0238,
+      -0.0093
+     ],
+     "rendement_moyen_par_ticket": -0.0401
+    },
+    "sans POR": {
+     "tickets": 531,
+     "taux": 0.3785,
+     "ev_cloture": -0.0114,
+     "ev_cloture_ic95": [
+      -0.0193,
+      -0.0029
+     ],
+     "rendement_moyen_par_ticket": -0.0275
+    },
+    "sans SB": {
+     "tickets": 524,
+     "taux": 0.3588,
+     "ev_cloture": -0.0173,
+     "ev_cloture_ic95": [
+      -0.0246,
+      -0.0098
+     ],
+     "rendement_moyen_par_ticket": -0.0956
+    },
+    "sans SPR": {
+     "tickets": 522,
+     "taux": 0.3563,
+     "ev_cloture": -0.0126,
+     "ev_cloture_ic95": [
+      -0.0207,
+      -0.0041
+     ],
+     "rendement_moyen_par_ticket": -0.0806
+    },
+    "sans TUR": {
+     "tickets": 517,
+     "taux": 0.3733,
+     "ev_cloture": -0.0126,
+     "ev_cloture_ic95": [
+      -0.0205,
+      -0.004
+     ],
+     "rendement_moyen_par_ticket": -0.0248
+    },
+    "1re moitié": {
+     "tickets": 267,
+     "taux": 0.3933,
+     "ev_cloture": -0.0084,
+     "ev_cloture_ic95": [
+      -0.0196,
+      0.0026
+     ],
+     "rendement_moyen_par_ticket": 0.0461
+    },
+    "2e moitié": {
+     "tickets": 269,
+     "taux": 0.3457,
+     "ev_cloture": -0.0149,
+     "ev_cloture_ic95": [
+      -0.0261,
+      -0.0028
+     ],
+     "rendement_moyen_par_ticket": -0.1401
+    },
+    "T1": {
+     "tickets": 96,
+     "taux": 0.3958,
+     "ev_cloture": -0.0142,
+     "ev_cloture_ic95": [
+      -0.0344,
+      0.005
+     ],
+     "rendement_moyen_par_ticket": 0.0725
+    },
+    "T2": {
+     "tickets": 171,
+     "taux": 0.3918,
+     "ev_cloture": -0.0052,
+     "ev_cloture_ic95": [
+      -0.017,
+      0.0078
+     ],
+     "rendement_moyen_par_ticket": 0.0313
+    },
+    "T3": {
+     "tickets": 164,
+     "taux": 0.3354,
+     "ev_cloture": -0.0111,
+     "ev_cloture_ic95": [
+      -0.0245,
+      0.0011
+     ],
+     "rendement_moyen_par_ticket": -0.176
+    },
+    "T4": {
+     "tickets": 105,
+     "taux": 0.3619,
+     "ev_cloture": -0.0207,
+     "ev_cloture_ic95": [
+      -0.0391,
+      0.0015
+     ],
+     "rendement_moyen_par_ticket": -0.0841
+    },
+    "sans les 1 plus gros gains": {
+     "tickets": 535,
+     "taux": 0.3682,
+     "ev_cloture": -0.0117,
+     "ev_cloture_ic95": [
+      -0.0193,
+      -0.0037
+     ],
+     "rendement_moyen_par_ticket": -0.0519,
+     "bilan_net": -8647.88
+    },
+    "sans les 3 plus gros gains": {
+     "tickets": 533,
+     "taux": 0.3659,
+     "ev_cloture": -0.0121,
+     "ev_cloture_ic95": [
+      -0.0198,
+      -0.004
+     ],
+     "rendement_moyen_par_ticket": -0.0611,
+     "bilan_net": -8844.88
+    },
+    "sans les 5 plus gros gains": {
+     "tickets": 531,
+     "taux": 0.3635,
+     "ev_cloture": -0.0121,
+     "ev_cloture_ic95": [
+      -0.0198,
+      -0.0041
+     ],
+     "rendement_moyen_par_ticket": -0.0702,
+     "bilan_net": -9108.88
+    },
+    "sans les 1 meilleurs parcours": {
+     "tickets": 527,
+     "taux": 0.3605,
+     "ev_cloture": -0.0111,
+     "ev_cloture_ic95": [
+      -0.0187,
+      -0.0032
+     ],
+     "rendement_moyen_par_ticket": -0.0658,
+     "bilan_net": -8777.88
+    },
+    "sans les 3 meilleurs parcours": {
+     "tickets": 516,
+     "taux": 0.3508,
+     "ev_cloture": -0.0106,
+     "ev_cloture_ic95": [
+      -0.0185,
+      -0.0024
+     ],
+     "rendement_moyen_par_ticket": -0.0916,
+     "bilan_net": -9377.88
+    }
+   },
+   "B_ev": {
+    "cotes −3 %": {
+     "tickets": 400,
+     "taux": 0.2325,
+     "ev_cloture": -0.0764,
+     "ev_cloture_ic95": [
+      -0.0875,
+      -0.0637
+     ],
+     "rendement_moyen_par_ticket": -0.0604
+    },
+    "cotes −5 %": {
+     "tickets": 402,
+     "taux": 0.2139,
+     "ev_cloture": -0.1142,
+     "ev_cloture_ic95": [
+      -0.1253,
+      -0.1016
+     ],
+     "rendement_moyen_par_ticket": -0.1337
+    },
+    "probabilités +5 %": {
+     "tickets": 401,
+     "taux": 0.2045,
+     "ev_cloture": -0.0142,
+     "ev_cloture_ic95": [
+      -0.0272,
+      0.0007
+     ],
+     "rendement_moyen_par_ticket": 0.0178
+    },
+    "stress combiné (−3 %, +5 %)": {
+     "tickets": 400,
+     "taux": 0.2025,
+     "ev_cloture": -0.0754,
+     "ev_cloture_ic95": [
+      -0.0884,
+      -0.0614
+     ],
+     "rendement_moyen_par_ticket": -0.0547
+    },
+    "conditions cumulées (−3 %, +5 %, 24 h de retard, 10 % de matchs en moins)": {
+     "tickets": 270,
+     "taux": 0.2074,
+     "ev_cloture": -0.0875,
+     "ev_cloture_ic95": [
+      -0.0985,
+      -0.076
+     ],
+     "rendement_moyen_par_ticket": -0.147
+    },
+    "couverture réduite (20 % de matchs en moins)": {
+     "tickets": 384,
+     "taux": 0.2578,
+     "ev_cloture": -0.022,
+     "ev_cloture_ic95": [
+      -0.0351,
+      -0.0061
+     ],
+     "rendement_moyen_par_ticket": 0.05
+    },
+    "retard de 24 h": {
+     "tickets": 280,
+     "taux": 0.2393,
+     "ev_cloture": -0.0231,
+     "ev_cloture_ic95": [
+      -0.0354,
+      -0.0102
+     ],
+     "rendement_moyen_par_ticket": -0.0221
+    },
+    "retrait de marge prop": {
+     "tickets": 404,
+     "taux": 0.1856,
+     "ev_cloture": -0.0105,
+     "ev_cloture_ic95": [
+      -0.0221,
+      0.0029
+     ],
+     "rendement_moyen_par_ticket": -0.0081
+    },
+    "retrait de marge add": {
+     "tickets": 391,
+     "taux": 0.2788,
+     "ev_cloture": -0.0216,
+     "ev_cloture_ic95": [
+      -0.035,
+      -0.0071
+     ],
+     "rendement_moyen_par_ticket": 0.0689
+    },
+    "retrait de marge power": {
+     "tickets": 395,
+     "taux": 0.3038,
+     "ev_cloture": -0.0237,
+     "ev_cloture_ic95": [
+      -0.0373,
+      -0.0093
+     ],
+     "rendement_moyen_par_ticket": 0.1103
+    },
+    "retrait de marge median": {
+     "tickets": 414,
+     "taux": 0.1691,
+     "ev_cloture": -0.0466,
+     "ev_cloture_ic95": [
+      -0.0581,
+      -0.0341
+     ],
+     "rendement_moyen_par_ticket": -0.2101
+    },
+    "dépendance supposée +5 %": {
+     "tickets": 404,
+     "taux": 0.2302,
+     "ev_cloture": -0.0129,
+     "ev_cloture_ic95": [
+      -0.0257,
+      0.0021
+     ],
+     "rendement_moyen_par_ticket": 0.0702
+    },
+    "dépendance supposée −5 %": {
+     "tickets": 401,
+     "taux": 0.2519,
+     "ev_cloture": -0.0225,
+     "ev_cloture_ic95": [
+      -0.0352,
+      -0.0083
+     ],
+     "rendement_moyen_par_ticket": 0.0265
+    },
+    "sans BEL": {
+     "tickets": 390,
+     "taux": 0.2308,
+     "ev_cloture": -0.0177,
+     "ev_cloture_ic95": [
+      -0.0286,
+      -0.0055
+     ],
+     "rendement_moyen_par_ticket": -0.0066
+    },
+    "sans BL2": {
+     "tickets": 398,
+     "taux": 0.2462,
+     "ev_cloture": -0.0161,
+     "ev_cloture_ic95": [
+      -0.0285,
+      -0.0025
+     ],
+     "rendement_moyen_par_ticket": 0.0428
+    },
+    "sans FL2": {
+     "tickets": 394,
+     "taux": 0.2386,
+     "ev_cloture": -0.0173,
+     "ev_cloture_ic95": [
+      -0.03,
+      -0.0026
+     ],
+     "rendement_moyen_par_ticket": 0.0008
+    },
+    "sans GRE": {
+     "tickets": 403,
+     "taux": 0.2457,
+     "ev_cloture": -0.0178,
+     "ev_cloture_ic95": [
+      -0.0311,
+      -0.0029
+     ],
+     "rendement_moyen_par_ticket": 0.0694
+    },
+    "sans L1E": {
+     "tickets": 357,
+     "taux": 0.2437,
+     "ev_cloture": -0.0169,
+     "ev_cloture_ic95": [
+      -0.0302,
+      -0.0029
+     ],
+     "rendement_moyen_par_ticket": 0.0468
+    },
+    "sans PD2": {
+     "tickets": 386,
+     "taux": 0.2746,
+     "ev_cloture": -0.0212,
+     "ev_cloture_ic95": [
+      -0.0336,
+      -0.0088
+     ],
+     "rendement_moyen_par_ticket": 0.1055
+    },
+    "sans POR": {
+     "tickets": 394,
+     "taux": 0.2462,
+     "ev_cloture": -0.0177,
+     "ev_cloture_ic95": [
+      -0.0315,
+      -0.0016
+     ],
+     "rendement_moyen_par_ticket": 0.0606
+    },
+    "sans SB": {
+     "tickets": 391,
+     "taux": 0.243,
+     "ev_cloture": -0.0272,
+     "ev_cloture_ic95": [
+      -0.0385,
+      -0.0148
+     ],
+     "rendement_moyen_par_ticket": -0.0665
+    },
+    "sans SPR": {
+     "tickets": 392,
+     "taux": 0.2245,
+     "ev_cloture": -0.0185,
+     "ev_cloture_ic95": [
+      -0.031,
+      -0.004
+     ],
+     "rendement_moyen_par_ticket": -0.037
+    },
+    "sans TUR": {
+     "tickets": 392,
+     "taux": 0.2398,
+     "ev_cloture": -0.0169,
+     "ev_cloture_ic95": [
+      -0.0288,
+      -0.0036
+     ],
+     "rendement_moyen_par_ticket": -0.0247
+    },
+    "1re moitié": {
+     "tickets": 191,
+     "taux": 0.2408,
+     "ev_cloture": 0.0031,
+     "ev_cloture_ic95": [
+      -0.0119,
+      0.0191
+     ],
+     "rendement_moyen_par_ticket": 0.1684
+    },
+    "2e moitié": {
+     "tickets": 209,
+     "taux": 0.244,
+     "ev_cloture": -0.0318,
+     "ev_cloture_ic95": [
+      -0.0472,
+      -0.0155
+     ],
+     "rendement_moyen_par_ticket": -0.084
+    },
+    "T1": {
+     "tickets": 73,
+     "taux": 0.1918,
+     "ev_cloture": -0.0011,
+     "ev_cloture_ic95": [
+      -0.0397,
+      0.0373
+     ],
+     "rendement_moyen_par_ticket": 0.0632
+    },
+    "T2": {
+     "tickets": 118,
+     "taux": 0.2712,
+     "ev_cloture": 0.0057,
+     "ev_cloture_ic95": [
+      -0.0037,
+      0.0166
+     ],
+     "rendement_moyen_par_ticket": 0.2335
+    },
+    "T3": {
+     "tickets": 130,
+     "taux": 0.2615,
+     "ev_cloture": -0.0332,
+     "ev_cloture_ic95": [
+      -0.0506,
+      -0.0159
+     ],
+     "rendement_moyen_par_ticket": -0.017
+    },
+    "T4": {
+     "tickets": 79,
+     "taux": 0.2152,
+     "ev_cloture": -0.0295,
+     "ev_cloture_ic95": [
+      -0.0576,
+      0.0038
+     ],
+     "rendement_moyen_par_ticket": -0.1943
+    },
+    "sans les 1 plus gros gains": {
+     "tickets": 399,
+     "taux": 0.2406,
+     "ev_cloture": -0.0152,
+     "ev_cloture_ic95": [
+      -0.0274,
+      -0.0014
+     ],
+     "rendement_moyen_par_ticket": 0.0122,
+     "bilan_net": -11788.78
+    },
+    "sans les 3 plus gros gains": {
+     "tickets": 397,
+     "taux": 0.2368,
+     "ev_cloture": -0.0157,
+     "ev_cloture_ic95": [
+      -0.028,
+      -0.002
+     ],
+     "rendement_moyen_par_ticket": -0.0351,
+     "bilan_net": -12588.78
+    },
+    "sans les 5 plus gros gains": {
+     "tickets": 395,
+     "taux": 0.2329,
+     "ev_cloture": -0.0163,
+     "ev_cloture_ic95": [
+      -0.0283,
+      -0.0028
+     ],
+     "rendement_moyen_par_ticket": -0.0811,
+     "bilan_net": -13388.78
+    },
+    "sans les 1 meilleurs parcours": {
+     "tickets": 394,
+     "taux": 0.2335,
+     "ev_cloture": -0.0143,
+     "ev_cloture_ic95": [
+      -0.0255,
+      -0.0013
+     ],
+     "rendement_moyen_par_ticket": -0.0131,
+     "bilan_net": -12088.78
+    },
+    "sans les 3 meilleurs parcours": {
+     "tickets": 385,
+     "taux": 0.2208,
+     "ev_cloture": -0.0141,
+     "ev_cloture_ic95": [
+      -0.0257,
+      -0.001
+     ],
+     "rendement_moyen_par_ticket": -0.0626,
+     "bilan_net": -12688.78
+    }
+   },
+   "C_ev": {
+    "cotes −3 %": {
+     "tickets": 519,
+     "taux": 0.3603,
+     "ev_cloture": -0.0429,
+     "ev_cloture_ic95": [
+      -0.0517,
+      -0.0335
+     ],
+     "rendement_moyen_par_ticket": -0.04
+    },
+    "cotes −5 %": {
+     "tickets": 507,
+     "taux": 0.3373,
+     "ev_cloture": -0.0602,
+     "ev_cloture_ic95": [
+      -0.0674,
+      -0.0521
+     ],
+     "rendement_moyen_par_ticket": -0.1053
+    },
+    "probabilités +5 %": {
+     "tickets": 475,
+     "taux": 0.3053,
+     "ev_cloture": -0.0277,
+     "ev_cloture_ic95": [
+      -0.0355,
+      -0.0196
+     ],
+     "rendement_moyen_par_ticket": -0.0365
+    },
+    "stress combiné (−3 %, +5 %)": {
+     "tickets": 494,
+     "taux": 0.3097,
+     "ev_cloture": -0.0519,
+     "ev_cloture_ic95": [
+      -0.0613,
+      -0.0411
+     ],
+     "rendement_moyen_par_ticket": -0.0979
+    },
+    "conditions cumulées (−3 %, +5 %, 24 h de retard, 10 % de matchs en moins)": {
+     "tickets": 354,
+     "taux": 0.3136,
+     "ev_cloture": -0.0594,
+     "ev_cloture_ic95": [
+      -0.0693,
+      -0.0486
+     ],
+     "rendement_moyen_par_ticket": -0.1091
+    },
+    "couverture réduite (20 % de matchs en moins)": {
+     "tickets": 508,
+     "taux": 0.3524,
+     "ev_cloture": -0.0131,
+     "ev_cloture_ic95": [
+      -0.0215,
+      -0.004
+     ],
+     "rendement_moyen_par_ticket": -0.0594
+    },
+    "retard de 24 h": {
+     "tickets": 376,
+     "taux": 0.3777,
+     "ev_cloture": -0.0148,
+     "ev_cloture_ic95": [
+      -0.0227,
+      -0.0068
+     ],
+     "rendement_moyen_par_ticket": -0.0133
+    },
+    "retrait de marge prop": {
+     "tickets": 540,
+     "taux": 0.3574,
+     "ev_cloture": -0.0046,
+     "ev_cloture_ic95": [
+      -0.0119,
+      0.0041
+     ],
+     "rendement_moyen_par_ticket": -0.0299
+    },
+    "retrait de marge add": {
+     "tickets": 508,
+     "taux": 0.3504,
+     "ev_cloture": -0.0172,
+     "ev_cloture_ic95": [
+      -0.0256,
+      -0.0081
+     ],
+     "rendement_moyen_par_ticket": -0.0641
+    },
+    "retrait de marge power": {
+     "tickets": 497,
+     "taux": 0.3642,
+     "ev_cloture": -0.0167,
+     "ev_cloture_ic95": [
+      -0.0259,
+      -0.0071
+     ],
+     "rendement_moyen_par_ticket": -0.0218
+    },
+    "retrait de marge median": {
+     "tickets": 556,
+     "taux": 0.3525,
+     "ev_cloture": -0.0287,
+     "ev_cloture_ic95": [
+      -0.0361,
+      -0.0203
+     ],
+     "rendement_moyen_par_ticket": -0.093
+    },
+    "dépendance supposée +5 %": {
+     "tickets": 489,
+     "taux": 0.3436,
+     "ev_cloture": -0.0141,
+     "ev_cloture_ic95": [
+      -0.0224,
+      -0.0045
+     ],
+     "rendement_moyen_par_ticket": 0.0127
+    },
+    "dépendance supposée −5 %": {
+     "tickets": 541,
+     "taux": 0.3752,
+     "ev_cloture": -0.015,
+     "ev_cloture_ic95": [
+      -0.0233,
+      -0.0064
+     ],
+     "rendement_moyen_par_ticket": -0.0291
+    },
+    "sans BEL": {
+     "tickets": 514,
+     "taux": 0.3638,
+     "ev_cloture": -0.0121,
+     "ev_cloture_ic95": [
+      -0.0192,
+      -0.0043
+     ],
+     "rendement_moyen_par_ticket": -0.0242
+    },
+    "sans BL2": {
+     "tickets": 523,
+     "taux": 0.3633,
+     "ev_cloture": -0.0103,
+     "ev_cloture_ic95": [
+      -0.0192,
+      -0.0005
+     ],
+     "rendement_moyen_par_ticket": -0.0147
+    },
+    "sans FL2": {
+     "tickets": 516,
+     "taux": 0.3624,
+     "ev_cloture": -0.0144,
+     "ev_cloture_ic95": [
+      -0.0223,
+      -0.0059
+     ],
+     "rendement_moyen_par_ticket": -0.0222
+    },
+    "sans GRE": {
+     "tickets": 525,
+     "taux": 0.3638,
+     "ev_cloture": -0.0114,
+     "ev_cloture_ic95": [
+      -0.0198,
+      -0.0023
+     ],
+     "rendement_moyen_par_ticket": -0.0181
+    },
+    "sans L1E": {
+     "tickets": 478,
+     "taux": 0.3515,
+     "ev_cloture": -0.0094,
+     "ev_cloture_ic95": [
+      -0.0171,
+      -0.0011
+     ],
+     "rendement_moyen_par_ticket": -0.0562
+    },
+    "sans PD2": {
+     "tickets": 504,
+     "taux": 0.375,
+     "ev_cloture": -0.0159,
+     "ev_cloture_ic95": [
+      -0.0243,
+      -0.007
+     ],
+     "rendement_moyen_par_ticket": -0.0006
+    },
+    "sans POR": {
+     "tickets": 521,
+     "taux": 0.3647,
+     "ev_cloture": -0.0118,
+     "ev_cloture_ic95": [
+      -0.0201,
+      -0.0028
+     ],
+     "rendement_moyen_par_ticket": -0.0201
+    },
+    "sans SB": {
+     "tickets": 520,
+     "taux": 0.3558,
+     "ev_cloture": -0.0196,
+     "ev_cloture_ic95": [
+      -0.0267,
+      -0.0122
+     ],
+     "rendement_moyen_par_ticket": -0.0772
+    },
+    "sans SPR": {
+     "tickets": 513,
+     "taux": 0.3528,
+     "ev_cloture": -0.0109,
+     "ev_cloture_ic95": [
+      -0.019,
+      -0.0023
+     ],
+     "rendement_moyen_par_ticket": -0.049
+    },
+    "sans TUR": {
+     "tickets": 509,
+     "taux": 0.3615,
+     "ev_cloture": -0.0142,
+     "ev_cloture_ic95": [
+      -0.0225,
+      -0.0054
+     ],
+     "rendement_moyen_par_ticket": -0.0208
+    },
+    "1re moitié": {
+     "tickets": 258,
+     "taux": 0.376,
+     "ev_cloture": -0.0041,
+     "ev_cloture_ic95": [
+      -0.015,
+      0.0066
+     ],
+     "rendement_moyen_par_ticket": 0.0494
+    },
+    "2e moitié": {
+     "tickets": 267,
+     "taux": 0.3483,
+     "ev_cloture": -0.0181,
+     "ev_cloture_ic95": [
+      -0.0292,
+      -0.0058
+     ],
+     "rendement_moyen_par_ticket": -0.0959
+    },
+    "T1": {
+     "tickets": 95,
+     "taux": 0.3474,
+     "ev_cloture": -0.008,
+     "ev_cloture_ic95": [
+      -0.0293,
+      0.0106
+     ],
+     "rendement_moyen_par_ticket": -0.0135
+    },
+    "T2": {
+     "tickets": 163,
+     "taux": 0.3926,
+     "ev_cloture": -0.0017,
+     "ev_cloture_ic95": [
+      -0.0144,
+      0.0101
+     ],
+     "rendement_moyen_par_ticket": 0.086
+    },
+    "T3": {
+     "tickets": 163,
+     "taux": 0.3436,
+     "ev_cloture": -0.0163,
+     "ev_cloture_ic95": [
+      -0.0296,
+      -0.0033
+     ],
+     "rendement_moyen_par_ticket": -0.101
+    },
+    "T4": {
+     "tickets": 104,
+     "taux": 0.3558,
+     "ev_cloture": -0.0209,
+     "ev_cloture_ic95": [
+      -0.0404,
+      0.0009
+     ],
+     "rendement_moyen_par_ticket": -0.0879
+    },
+    "sans les 1 plus gros gains": {
+     "tickets": 524,
+     "taux": 0.3607,
+     "ev_cloture": -0.0121,
+     "ev_cloture_ic95": [
+      -0.0195,
+      -0.0041
+     ],
+     "rendement_moyen_par_ticket": -0.0347,
+     "bilan_net": -8926.61
+    },
+    "sans les 3 plus gros gains": {
+     "tickets": 522,
+     "taux": 0.3582,
+     "ev_cloture": -0.0124,
+     "ev_cloture_ic95": [
+      -0.0199,
+      -0.0045
+     ],
+     "rendement_moyen_par_ticket": -0.0536,
+     "bilan_net": -9219.11
+    },
+    "sans les 5 plus gros gains": {
+     "tickets": 520,
+     "taux": 0.3558,
+     "ev_cloture": -0.0125,
+     "ev_cloture_ic95": [
+      -0.02,
+      -0.0046
+     ],
+     "rendement_moyen_par_ticket": -0.0718,
+     "bilan_net": -9795.61
+    },
+    "sans les 1 meilleurs parcours": {
+     "tickets": 516,
+     "taux": 0.3527,
+     "ev_cloture": -0.0107,
+     "ev_cloture_ic95": [
+      -0.0185,
+      -0.0024
+     ],
+     "rendement_moyen_par_ticket": -0.043,
+     "bilan_net": -9034.68
+    },
+    "sans les 3 meilleurs parcours": {
+     "tickets": 503,
+     "taux": 0.34,
+     "ev_cloture": -0.0108,
+     "ev_cloture_ic95": [
+      -0.0189,
+      -0.0024
+     ],
+     "rendement_moyen_par_ticket": -0.0756,
+     "bilan_net": -9634.68
+    }
+   },
+   "B_p": {
+    "cotes −3 %": {
+     "tickets": 391,
+     "taux": 0.3964,
+     "ev_cloture": -0.1398,
+     "ev_cloture_ic95": [
+      -0.1478,
+      -0.1318
+     ],
+     "rendement_moyen_par_ticket": -0.1543
+    },
+    "cotes −5 %": {
+     "tickets": 396,
+     "taux": 0.4242,
+     "ev_cloture": -0.1763,
+     "ev_cloture_ic95": [
+      -0.1845,
+      -0.168
+     ],
+     "rendement_moyen_par_ticket": -0.1054
+    },
+    "probabilités +5 %": {
+     "tickets": 386,
+     "taux": 0.4896,
+     "ev_cloture": -0.0816,
+     "ev_cloture_ic95": [
+      -0.0887,
+      -0.0745
+     ],
+     "rendement_moyen_par_ticket": 0.0525
+    },
+    "stress combiné (−3 %, +5 %)": {
+     "tickets": 385,
+     "taux": 0.387,
+     "ev_cloture": -0.14,
+     "ev_cloture_ic95": [
+      -0.1478,
+      -0.1321
+     ],
+     "rendement_moyen_par_ticket": -0.1748
+    },
+    "conditions cumulées (−3 %, +5 %, 24 h de retard, 10 % de matchs en moins)": {
+     "tickets": 286,
+     "taux": 0.4196,
+     "ev_cloture": -0.142,
+     "ev_cloture_ic95": [
+      -0.1528,
+      -0.1321
+     ],
+     "rendement_moyen_par_ticket": -0.1024
+    },
+    "couverture réduite (20 % de matchs en moins)": {
+     "tickets": 371,
+     "taux": 0.4501,
+     "ev_cloture": -0.0821,
+     "ev_cloture_ic95": [
+      -0.0889,
+      -0.0756
+     ],
+     "rendement_moyen_par_ticket": -0.019
+    },
+    "retard de 24 h": {
+     "tickets": 282,
+     "taux": 0.4397,
+     "ev_cloture": -0.082,
+     "ev_cloture_ic95": [
+      -0.0902,
+      -0.0734
+     ],
+     "rendement_moyen_par_ticket": -0.0471
+    },
+    "retrait de marge shin": {
+     "tickets": 396,
+     "taux": 0.4621,
+     "ev_cloture": -0.0798,
+     "ev_cloture_ic95": [
+      -0.0878,
+      -0.0724
+     ],
+     "rendement_moyen_par_ticket": -0.0093
+    },
+    "retrait de marge add": {
+     "tickets": 396,
+     "taux": 0.4646,
+     "ev_cloture": -0.0794,
+     "ev_cloture_ic95": [
+      -0.0881,
+      -0.0714
+     ],
+     "rendement_moyen_par_ticket": -0.0028
+    },
+    "retrait de marge power": {
+     "tickets": 399,
+     "taux": 0.4637,
+     "ev_cloture": -0.0823,
+     "ev_cloture_ic95": [
+      -0.0902,
+      -0.0749
+     ],
+     "rendement_moyen_par_ticket": -0.0057
+    },
+    "retrait de marge median": {
+     "tickets": 391,
+     "taux": 0.4476,
+     "ev_cloture": -0.0798,
+     "ev_cloture_ic95": [
+      -0.0865,
+      -0.0735
+     ],
+     "rendement_moyen_par_ticket": -0.0353
+    },
+    "dépendance supposée +5 %": {
+     "tickets": 387,
+     "taux": 0.491,
+     "ev_cloture": -0.081,
+     "ev_cloture_ic95": [
+      -0.088,
+      -0.074
+     ],
+     "rendement_moyen_par_ticket": 0.0538
+    },
+    "dépendance supposée −5 %": {
+     "tickets": 390,
+     "taux": 0.4897,
+     "ev_cloture": -0.0801,
+     "ev_cloture_ic95": [
+      -0.087,
+      -0.0731
+     ],
+     "rendement_moyen_par_ticket": 0.0525
+    },
+    "sans BEL": {
+     "tickets": 376,
+     "taux": 0.4707,
+     "ev_cloture": -0.0811,
+     "ev_cloture_ic95": [
+      -0.0871,
+      -0.0748
+     ],
+     "rendement_moyen_par_ticket": 0.0144
+    },
+    "sans BL2": {
+     "tickets": 388,
+     "taux": 0.4897,
+     "ev_cloture": -0.0813,
+     "ev_cloture_ic95": [
+      -0.0881,
+      -0.0745
+     ],
+     "rendement_moyen_par_ticket": 0.054
+    },
+    "sans FL2": {
+     "tickets": 383,
+     "taux": 0.4778,
+     "ev_cloture": -0.0813,
+     "ev_cloture_ic95": [
+      -0.088,
+      -0.0748
+     ],
+     "rendement_moyen_par_ticket": 0.0283
+    },
+    "sans GRE": {
+     "tickets": 391,
+     "taux": 0.4808,
+     "ev_cloture": -0.0757,
+     "ev_cloture_ic95": [
+      -0.0839,
+      -0.0681
+     ],
+     "rendement_moyen_par_ticket": 0.0392
+    },
+    "sans L1E": {
+     "tickets": 349,
+     "taux": 0.4699,
+     "ev_cloture": -0.0791,
+     "ev_cloture_ic95": [
+      -0.0878,
+      -0.0713
+     ],
+     "rendement_moyen_par_ticket": 0.0036
+    },
+    "sans PD2": {
+     "tickets": 372,
+     "taux": 0.4946,
+     "ev_cloture": -0.0787,
+     "ev_cloture_ic95": [
+      -0.0869,
+      -0.0703
+     ],
+     "rendement_moyen_par_ticket": 0.0751
+    },
+    "sans POR": {
+     "tickets": 375,
+     "taux": 0.4587,
+     "ev_cloture": -0.0823,
+     "ev_cloture_ic95": [
+      -0.0889,
+      -0.0755
+     ],
+     "rendement_moyen_par_ticket": 0.0019
+    },
+    "sans SB": {
+     "tickets": 386,
+     "taux": 0.487,
+     "ev_cloture": -0.0795,
+     "ev_cloture_ic95": [
+      -0.0866,
+      -0.0724
+     ],
+     "rendement_moyen_par_ticket": 0.0402
+    },
+    "sans SPR": {
+     "tickets": 377,
+     "taux": 0.4668,
+     "ev_cloture": -0.0812,
+     "ev_cloture_ic95": [
+      -0.0889,
+      -0.0736
+     ],
+     "rendement_moyen_par_ticket": 0.0171
+    },
+    "sans TUR": {
+     "tickets": 386,
+     "taux": 0.4767,
+     "ev_cloture": -0.0794,
+     "ev_cloture_ic95": [
+      -0.0868,
+      -0.0727
+     ],
+     "rendement_moyen_par_ticket": 0.0316
+    },
+    "1re moitié": {
+     "tickets": 184,
+     "taux": 0.5,
+     "ev_cloture": -0.0779,
+     "ev_cloture_ic95": [
+      -0.0845,
+      -0.0715
+     ],
+     "rendement_moyen_par_ticket": 0.075
+    },
+    "2e moitié": {
+     "tickets": 205,
+     "taux": 0.4829,
+     "ev_cloture": -0.0821,
+     "ev_cloture_ic95": [
+      -0.0929,
+      -0.0705
+     ],
+     "rendement_moyen_par_ticket": 0.0367
+    },
+    "T1": {
+     "tickets": 74,
+     "taux": 0.527,
+     "ev_cloture": -0.0687,
+     "ev_cloture_ic95": [
+      -0.0773,
+      -0.0599
+     ],
+     "rendement_moyen_par_ticket": 0.1234
+    },
+    "T2": {
+     "tickets": 110,
+     "taux": 0.4818,
+     "ev_cloture": -0.084,
+     "ev_cloture_ic95": [
+      -0.0913,
+      -0.077
+     ],
+     "rendement_moyen_par_ticket": 0.0424
+    },
+    "T3": {
+     "tickets": 123,
+     "taux": 0.5041,
+     "ev_cloture": -0.085,
+     "ev_cloture_ic95": [
+      -0.0953,
+      -0.0724
+     ],
+     "rendement_moyen_par_ticket": 0.0763
+    },
+    "T4": {
+     "tickets": 82,
+     "taux": 0.4512,
+     "ev_cloture": -0.0777,
+     "ev_cloture_ic95": [
+      -0.0989,
+      -0.0544
+     ],
+     "rendement_moyen_par_ticket": -0.0228
+    },
+    "sans les 1 plus gros gains": {
+     "tickets": 388,
+     "taux": 0.4897,
+     "ev_cloture": -0.0804,
+     "ev_cloture_ic95": [
+      -0.0872,
+      -0.0735
+     ],
+     "rendement_moyen_par_ticket": 0.0493,
+     "bilan_net": -969.88
+    },
+    "sans les 3 plus gros gains": {
+     "tickets": 386,
+     "taux": 0.487,
+     "ev_cloture": -0.0802,
+     "ev_cloture_ic95": [
+      -0.0871,
+      -0.0732
+     ],
+     "rendement_moyen_par_ticket": 0.0393,
+     "bilan_net": -1338.79
+    },
+    "sans les 5 plus gros gains": {
+     "tickets": 384,
+     "taux": 0.4844,
+     "ev_cloture": -0.0797,
+     "ev_cloture_ic95": [
+      -0.0869,
+      -0.0725
+     ],
+     "rendement_moyen_par_ticket": 0.0296,
+     "bilan_net": -1693.61
+    },
+    "sans les 1 meilleurs parcours": {
+     "tickets": 381,
+     "taux": 0.4829,
+     "ev_cloture": -0.0804,
+     "ev_cloture_ic95": [
+      -0.0875,
+      -0.0732
+     ],
+     "rendement_moyen_par_ticket": 0.0383,
+     "bilan_net": -1110.66
+    },
+    "sans les 3 meilleurs parcours": {
+     "tickets": 367,
+     "taux": 0.4687,
+     "ev_cloture": -0.081,
+     "ev_cloture_ic95": [
+      -0.0883,
+      -0.0736
+     ],
+     "rendement_moyen_par_ticket": 0.0064,
+     "bilan_net": -1710.66
+    }
+   }
+  },
+  "paliers": {
+   "A_p": {
+    "500": 0.009088702729158194,
+    "1000": 0.004372933616665258,
+    "5000": 0.0007627962725363281,
+    "10000": 0.000368036458187769,
+    "50000": 6.564582839931384e-05,
+    "100000": 3.151290866853883e-05,
+    "1000000": 2.7560684681622493e-06
+   },
+   "A_ev": {
+    "500": 0.024254230416017427,
+    "1000": 0.011741571021171324,
+    "5000": 0.002356009935184021,
+    "10000": 0.0011606717685889896,
+    "50000": 0.00022859248221489495,
+    "100000": 0.00011306479019768393,
+    "1000000": 1.1030689088780092e-05
+   },
+   "B_p": {
+    "500": 0.009843926351639254,
+    "1000": 0.004556703596287306,
+    "5000": 0.0007662408737245008,
+    "10000": 0.00035515401417355664,
+    "50000": 5.986824257977446e-05,
+    "100000": 2.7764426150180594e-05,
+    "1000000": 2.1753748383043296e-06
+   },
+   "B_ev": {
+    "500": 0.04784511578825361,
+    "1000": 0.01924166134873395,
+    "5000": 0.0040802899204850805,
+    "10000": 0.0019766597746503113,
+    "50000": 0.00039167634992511426,
+    "100000": 0.00019424355251509724,
+    "1000000": 1.902114252969123e-05
+   },
+   "C_ev": {
+    "500": 0.025857919002449853,
+    "1000": 0.012451825135676822,
+    "5000": 0.002502930073125693,
+    "10000": 0.0012368283893974888,
+    "50000": 0.0002427257073756215,
+    "100000": 0.0001206338197133569,
+    "1000000": 1.1758143787832916e-05
+   }
+  },
+  "bootstrap": {
+   "A_ev": [
+    {
+     "bloc": 5,
+     "stationnaire": false,
+     "reps": 10000,
+     "bilan_p05": -12698.1,
+     "bilan_median": -8419.8,
+     "bilan_p95": -4113.0,
+     "proba_bilan_positif": 0.0009,
+     "parcours_median": 339.0,
+     "capital_max_median": 4516.2,
+     "proba_palier_sur_la_periode": {
+      "500": 0.9997,
+      "1000": 0.9654,
+      "5000": 0.4644,
+      "10000": 0.2487,
+      "50000": 0.0499,
+      "100000": 0.0233,
+      "1000000": 0.0022
+     }
+    },
+    {
+     "bloc": 10,
+     "stationnaire": false,
+     "reps": 10000,
+     "bilan_p05": -12897.8,
+     "bilan_median": -8441.1,
+     "bilan_p95": -3965.4,
+     "proba_bilan_positif": 0.002,
+     "parcours_median": 339.0,
+     "capital_max_median": 4967.3,
+     "proba_palier_sur_la_periode": {
+      "500": 1.0,
+      "1000": 0.9593,
+      "5000": 0.499,
+      "10000": 0.197,
+      "50000": 0.0431,
+      "100000": 0.0186,
+      "1000000": 0.0013
+     }
+    },
+    {
+     "bloc": 10,
+     "stationnaire": true,
+     "reps": 10000,
+     "bilan_p05": -13125.9,
+     "bilan_median": -8412.8,
+     "bilan_p95": -3714.7,
+     "proba_bilan_positif": 0.0023,
+     "parcours_median": 339.0,
+     "capital_max_median": 5989.6,
+     "proba_palier_sur_la_periode": {
+      "500": 1.0,
+      "1000": 0.9657,
+      "5000": 0.5387,
+      "10000": 0.1438,
+      "50000": 0.0296,
+      "100000": 0.0149,
+      "1000000": 0.0012
+     }
+    }
+   ],
+   "B_ev": [
+    {
+     "bloc": 5,
+     "stationnaire": false,
+     "reps": 10000,
+     "bilan_p05": -15665.0,
+     "bilan_median": -11779.3,
+     "bilan_p95": -7664.1,
+     "proba_bilan_positif": 0.0053,
+     "parcours_median": 304.0,
+     "capital_max_median": 13837.3,
+     "proba_palier_sur_la_periode": {
+      "500": 1.0,
+      "1000": 0.9977,
+      "5000": 0.7812,
+      "10000": 0.6634,
+      "50000": 0.2771,
+      "100000": 0.1452,
+      "1000000": 0.0222
+     }
+    },
+    {
+     "bloc": 10,
+     "stationnaire": false,
+     "reps": 10000,
+     "bilan_p05": -15553.8,
+     "bilan_median": -11750.3,
+     "bilan_p95": -7657.2,
+     "proba_bilan_positif": 0.0052,
+     "parcours_median": 304.0,
+     "capital_max_median": 39742.5,
+     "proba_palier_sur_la_periode": {
+      "500": 1.0,
+      "1000": 0.9964,
+      "5000": 0.8403,
+      "10000": 0.7952,
+      "50000": 0.4797,
+      "100000": 0.0768,
+      "1000000": 0.009
+     }
+    },
+    {
+     "bloc": 10,
+     "stationnaire": true,
+     "reps": 10000,
+     "bilan_p05": -15495.2,
+     "bilan_median": -11805.7,
+     "bilan_p95": -7682.7,
+     "proba_bilan_positif": 0.0043,
+     "parcours_median": 304.0,
+     "capital_max_median": 90414.2,
+     "proba_palier_sur_la_periode": {
+      "500": 1.0,
+      "1000": 0.9967,
+      "5000": 0.8408,
+      "10000": 0.8052,
+      "50000": 0.517,
+      "100000": 0.0604,
+      "1000000": 0.007
+     }
+    }
+   ],
+   "C_ev": [
+    {
+     "bloc": 5,
+     "stationnaire": false,
+     "reps": 10000,
+     "bilan_p05": -12784.6,
+     "bilan_median": -8512.8,
+     "bilan_p95": -4152.6,
+     "proba_bilan_positif": 0.0024,
+     "parcours_median": 336.0,
+     "capital_max_median": 5297.0,
+     "proba_palier_sur_la_periode": {
+      "500": 0.9999,
+      "1000": 0.9707,
+      "5000": 0.5192,
+      "10000": 0.3021,
+      "50000": 0.0689,
+      "100000": 0.0354,
+      "1000000": 0.0037
+     }
+    },
+    {
+     "bloc": 10,
+     "stationnaire": false,
+     "reps": 10000,
+     "bilan_p05": -12993.6,
+     "bilan_median": -8576.5,
+     "bilan_p95": -4258.6,
+     "proba_bilan_positif": 0.0019,
+     "parcours_median": 336.0,
+     "capital_max_median": 5674.5,
+     "proba_palier_sur_la_periode": {
+      "500": 1.0,
+      "1000": 0.9639,
+      "5000": 0.5514,
+      "10000": 0.2427,
+      "50000": 0.0541,
+      "100000": 0.0259,
+      "1000000": 0.0016
+     }
+    },
+    {
+     "bloc": 10,
+     "stationnaire": true,
+     "reps": 10000,
+     "bilan_p05": -13077.3,
+     "bilan_median": -8580.8,
+     "bilan_p95": -4168.4,
+     "proba_bilan_positif": 0.0019,
+     "parcours_median": 336.0,
+     "capital_max_median": 7823.1,
+     "proba_palier_sur_la_periode": {
+      "500": 1.0,
+      "1000": 0.969,
+      "5000": 0.5753,
+      "10000": 0.188,
+      "50000": 0.0388,
+      "100000": 0.0196,
+      "1000000": 0.0013
+     }
+    }
+   ]
+  }
+ },
+ "Exploratoire (7 championnats, 2025-26)": {
+  "univers": {
+   "simples": 12350,
+   "doubles": 23286
+  },
+  "structure": {
+   "sans_controle": {
+    "two": {
+     "coef": -0.0497,
+     "ic95": [
+      -0.0517,
+      -0.0474
+     ]
+    }
+   },
+   "controle_cote": {
+    "two": {
+     "coef": -0.0473,
+     "ic95": [
+      -0.0515,
+      -0.043
+     ]
+    },
+    "lo": {
+     "coef": -0.005,
+     "ic95": [
+      -0.0109,
+      0.0009
+     ]
+    }
+   },
+   "controle_cote_et_marge": {
+    "two": {
+     "coef": 0.0011,
+     "ic95": [
+      -0.0039,
+      0.0066
+     ]
+    },
+    "lo": {
+     "coef": 0.0008,
+     "ic95": [
+      -0.0045,
+      0.0068
+     ]
+    },
+    "lm": {
+     "coef": -0.9478,
+     "ic95": [
+      -1.0438,
+      -0.8716
+     ]
+    }
+   },
+   "par_bande": {
+    "2-2.3": {
+     "1": {
+      "n": 1821,
+      "ev": -0.0549,
+      "ic95": [
+       -0.058,
+       -0.0518
+      ],
+      "marge_moy": 0.0553,
+      "taux": 0.4525,
+      "attendu": 0.4491
+     },
+     "2": {
+      "n": 247,
+      "ev": -0.1016,
+      "ic95": [
+       -0.1097,
+       -0.0944
+      ],
+      "marge_moy": 0.1166,
+      "taux": 0.4939,
+      "attendu": 0.4142
+     }
+    },
+    "2.3-3": {
+     "1": {
+      "n": 1787,
+      "ev": -0.0611,
+      "ic95": [
+       -0.0637,
+       -0.0584
+      ],
+      "marge_moy": 0.0588,
+      "taux": 0.3716,
+      "attendu": 0.3694
+     },
+     "2": {
+      "n": 1651,
+      "ev": -0.1016,
+      "ic95": [
+       -0.1089,
+       -0.0953
+      ],
+      "marge_moy": 0.1146,
+      "taux": 0.3162,
+      "attendu": 0.3344
+     }
+    },
+    "3-5": {
+     "1": {
+      "n": 3612,
+      "ev": -0.0511,
+      "ic95": [
+       -0.0534,
+       -0.0489
+      ],
+      "marge_moy": 0.0597,
+      "taux": 0.2638,
+      "attendu": 0.2625
+     },
+     "2": {
+      "n": 6349,
+      "ev": -0.1029,
+      "ic95": [
+       -0.1055,
+       -0.1006
+      ],
+      "marge_moy": 0.1133,
+      "taux": 0.2421,
+      "attendu": 0.2329
+     }
+    },
+    "5-10": {
+     "1": {
+      "n": 880,
+      "ev": -0.0585,
+      "ic95": [
+       -0.0676,
+       -0.0486
+      ],
+      "marge_moy": 0.0591,
+      "taux": 0.1409,
+      "attendu": 0.1535
+     },
+     "2": {
+      "n": 9427,
+      "ev": -0.1066,
+      "ic95": [
+       -0.1097,
+       -0.1034
+      ],
+      "marge_moy": 0.1204,
+      "taux": 0.1374,
+      "attendu": 0.1315
+     }
+    }
+   },
+   "par_marche": {
+    "1N2": {
+     "n": 5980,
+     "ev": -0.0555,
+     "marge_moy": 0.0602
+    },
+    "1N2+1N2": {
+     "n": 4290,
+     "ev": -0.1152,
+     "marge_moy": 0.1286
+    },
+    "1N2+OU": {
+     "n": 9588,
+     "ev": -0.1041,
+     "marge_moy": 0.1169
+    },
+    "OU": {
+     "n": 2146,
+     "ev": -0.0537,
+     "marge_moy": 0.0535
+    },
+    "OU+OU": {
+     "n": 3825,
+     "ev": -0.0945,
+     "marge_moy": 0.1053
+    }
+   }
+  },
+  "dependance": {
+   "tous": {
+    "n": 23286,
+    "observe_sur_attendu": 1.0177,
+    "ic95": [
+     0.9926,
+     1.0411
+    ],
+    "correlation_residus": 0.011
+   },
+   "meme_championnat": {
+    "n": 8471,
+    "observe_sur_attendu": 1.0538,
+    "ic95": [
+     1.0056,
+     1.1007
+    ],
+    "correlation_residus": 0.019
+   },
+   "championnats_differents": {
+    "n": 14815,
+    "observe_sur_attendu": 0.9972,
+    "ic95": [
+     0.9616,
+     1.0344
+    ],
+    "correlation_residus": 0.0063
+   },
+   "meme_jour": {
+    "n": 10855,
+    "observe_sur_attendu": 1.0189,
+    "ic95": [
+     0.9796,
+     1.0598
+    ],
+    "correlation_residus": 0.01
+   },
+   "jours_differents": {
+    "n": 12431,
+    "observe_sur_attendu": 1.0166,
+    "ic95": [
+     0.976,
+     1.0548
+    ],
+    "correlation_residus": 0.012
+   },
+   "deux_favoris": {
+    "n": 2051,
+    "observe_sur_attendu": 1.0261,
+    "ic95": [
+     0.9335,
+     1.121
+    ],
+    "correlation_residus": -0.0002
+   },
+   "marches 1N2+1N2": {
+    "n": 8269,
+    "observe_sur_attendu": 0.96,
+    "ic95": [
+     0.8977,
+     1.0141
+    ],
+    "correlation_residus": 0.0032
+   },
+   "marches 1N2+OU": {
+    "n": 11171,
+    "observe_sur_attendu": 1.0336,
+    "ic95": [
+     0.9995,
+     1.0634
+    ],
+    "correlation_residus": 0.0139
+   },
+   "marches OU+OU": {
+    "n": 3846,
+    "observe_sur_attendu": 1.0422,
+    "ic95": [
+     0.987,
+     1.0957
+    ],
+    "correlation_residus": 0.0165
+   },
+   "championnat BL1": {
+    "n": 647,
+    "observe_sur_attendu": 1.055,
+    "ic95": [
+     0.9036,
+     1.175
+    ],
+    "correlation_residus": -0.0169
+   },
+   "championnat DED": {
+    "n": 356,
+    "observe_sur_attendu": 1.0776,
+    "ic95": [
+     0.8768,
+     1.332
+    ],
+    "correlation_residus": 0.0282
+   },
+   "championnat ELC": {
+    "n": 4202,
+    "observe_sur_attendu": 1.0269,
+    "ic95": [
+     0.9801,
+     1.0686
+    ],
+    "correlation_residus": 0.0209
+   },
+   "championnat FL1": {
+    "n": 353,
+    "observe_sur_attendu": 0.9612,
+    "ic95": [
+     0.7491,
+     1.1111
+    ],
+    "correlation_residus": -0.0127
+   },
+   "championnat PD": {
+    "n": 956,
+    "observe_sur_attendu": 1.1173,
+    "ic95": [
+     0.8977,
+     1.2165
+    ],
+    "correlation_residus": 0.0249
+   },
+   "championnat PL": {
+    "n": 1381,
+    "observe_sur_attendu": 1.1061,
+    "ic95": [
+     0.9412,
+     1.2666
+    ],
+    "correlation_residus": 0.0159
+   },
+   "championnat SA": {
+    "n": 576,
+    "observe_sur_attendu": 1.0561,
+    "ic95": [
+     0.9598,
+     1.1833
+    ],
+    "correlation_residus": 0.0586
+   },
+   "année 2025": {
+    "n": 10462,
+    "observe_sur_attendu": 1.0235,
+    "ic95": [
+     0.9806,
+     1.0678
+    ],
+    "correlation_residus": 0.0171
+   },
+   "année 2026": {
+    "n": 12824,
+    "observe_sur_attendu": 1.013,
+    "ic95": [
+     0.9809,
+     1.0435
+    ],
+    "correlation_residus": 0.0062
+   }
+  },
+  "calibration": {
+   "1": [
+    {
+     "tranche": "0.0-0.1",
+     "n": 157,
+     "annonce": 0.0776,
+     "observe": 0.051
+    },
+    {
+     "tranche": "0.1-0.2",
+     "n": 966,
+     "annonce": 0.1591,
+     "observe": 0.1387
+    },
+    {
+     "tranche": "0.2-0.3",
+     "n": 3030,
+     "annonce": 0.2568,
+     "observe": 0.2591
+    },
+    {
+     "tranche": "0.3-0.4",
+     "n": 1942,
+     "annonce": 0.3493,
+     "observe": 0.3481
+    },
+    {
+     "tranche": "0.4-0.5",
+     "n": 2630,
+     "annonce": 0.4514,
+     "observe": 0.4627
+    },
+    {
+     "tranche": "0.5-0.6",
+     "n": 2379,
+     "annonce": 0.5453,
+     "observe": 0.5343
+    },
+    {
+     "tranche": "0.6-0.7",
+     "n": 926,
+     "annonce": 0.6402,
+     "observe": 0.6447
+    },
+    {
+     "tranche": "0.7-0.8",
+     "n": 272,
+     "annonce": 0.7381,
+     "observe": 0.7684
+    }
+   ],
+   "ece_1": 0.0082,
+   "2": [
+    {
+     "tranche": "0.0-0.1",
+     "n": 6745,
+     "annonce": 0.0662,
+     "observe": 0.0624
+    },
+    {
+     "tranche": "0.1-0.2",
+     "n": 9539,
+     "annonce": 0.1446,
+     "observe": 0.1547
+    },
+    {
+     "tranche": "0.2-0.3",
+     "n": 5028,
+     "annonce": 0.2448,
+     "observe": 0.245
+    },
+    {
+     "tranche": "0.3-0.4",
+     "n": 1671,
+     "annonce": 0.3378,
+     "observe": 0.3333
+    },
+    {
+     "tranche": "0.4-0.5",
+     "n": 266,
+     "annonce": 0.4342,
+     "observe": 0.4737
+    }
+   ],
+   "ece_2": 0.0061
+  },
+  "groupes": {
+   "A_p": {
+    "nom": "A — exactement 1 sélection, chance maximale",
+    "decisions": 534,
+    "abstentions": 382,
+    "tickets": 152,
+    "gagnes": 68,
+    "perdus": 84,
+    "neutralises": 0,
+    "taux": 0.4474,
+    "taux_attendu_reference": 0.4645,
+    "taux_attendu_modele": 0.4669,
+    "cote_moy": 2.07,
+    "cote_med": 2.03,
+    "selections_moy": 1.0,
+    "ev_cloture": -0.0412,
+    "ev_cloture_ic95": [
+     -0.0535,
+     -0.0306
+    ],
+    "n_ev": 152,
+    "ev_avant_match_pinnacle": -0.0351,
+    "rendement_moyen_par_ticket": -0.0697,
+    "rendement_ic95": [
+     -0.2347,
+     0.078
+    ],
+    "immobilisation_moy_h": 19.5,
+    "selections": {
+     "1": 152
+    },
+    "parcours": {
+     "tickets": 152,
+     "parcours": 85,
+     "parcours_censures": 1,
+     "coffres_partiels": 32,
+     "coffres_pleins": 4,
+     "coffres_total": 6672.5,
+     "injecte": 8500.0,
+     "capital_disponible": 100.0,
+     "capital_max": 531.19,
+     "bilan_net": -1727.5,
+     "rendement_global": -0.2032,
+     "mises_totales": 17020.49,
+     "rendement_pondere": -0.1015,
+     "duree_parcours_moy_j": 3.4,
+     "duree_parcours_med_j": 2.0,
+     "victoires_consecutives_max": 6,
+     "paliers_observes": {
+      "500": 1,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    },
+    "taille_effective": {
+     "n": 152,
+     "n_effectif": 121.7,
+     "ecart_type": 0.0641,
+     "effet_detectable_80": 0.0163
+    },
+    "pertes": {
+     "median": 100.0,
+     "p90": 497.6,
+     "max": 7515.7
+    },
+    "extremes": {
+     "gains_cote_5_plus": 0,
+     "series_5_gains": 1
+    }
+   },
+   "B_p": {
+    "nom": "B — exactement 2 sélections, chance maximale",
+    "decisions": 516,
+    "abstentions": 395,
+    "tickets": 121,
+    "gagnes": 51,
+    "perdus": 70,
+    "neutralises": 0,
+    "taux": 0.4215,
+    "taux_attendu_reference": 0.4204,
+    "taux_attendu_modele": 0.4206,
+    "cote_moy": 2.238,
+    "cote_med": 2.057,
+    "selections_moy": 2.0,
+    "ev_cloture": -0.0755,
+    "ev_cloture_ic95": [
+     -0.0862,
+     -0.0669
+    ],
+    "n_ev": 121,
+    "ev_avant_match_pinnacle": -0.0693,
+    "rendement_moyen_par_ticket": -0.086,
+    "rendement_ic95": [
+     -0.2126,
+     0.0586
+    ],
+    "immobilisation_moy_h": 25.3,
+    "selections": {
+     "2": 121
+    },
+    "parcours": {
+     "tickets": 121,
+     "parcours": 71,
+     "parcours_censures": 1,
+     "coffres_partiels": 29,
+     "coffres_pleins": 2,
+     "coffres_total": 5162.42,
+     "injecte": 7100.0,
+     "capital_disponible": 100.5,
+     "capital_max": 4458.63,
+     "bilan_net": -1837.08,
+     "rendement_global": -0.2587,
+     "mises_totales": 20480.08,
+     "rendement_pondere": -0.0897,
+     "duree_parcours_moy_j": 4.1,
+     "duree_parcours_med_j": 2.8,
+     "victoires_consecutives_max": 7,
+     "paliers_observes": {
+      "500": 1,
+      "1000": 1,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    },
+    "taille_effective": {
+     "n": 121,
+     "n_effectif": 84.8,
+     "ecart_type": 0.0527,
+     "effet_detectable_80": 0.016
+    },
+    "pertes": {
+     "median": 100.0,
+     "p90": 411.3,
+     "max": 34302.4
+    },
+    "extremes": {
+     "gains_cote_5_plus": 0,
+     "series_5_gains": 1
+    }
+   },
+   "C_p": {
+    "nom": "C — 1 ou 2 sélections, chance maximale",
+    "decisions": 536,
+    "abstentions": 382,
+    "tickets": 154,
+    "gagnes": 69,
+    "perdus": 85,
+    "neutralises": 0,
+    "taux": 0.4481,
+    "taux_attendu_reference": 0.4656,
+    "taux_attendu_modele": 0.4675,
+    "cote_moy": 2.066,
+    "cote_med": 2.03,
+    "selections_moy": 1.03,
+    "ev_cloture": -0.0408,
+    "ev_cloture_ic95": [
+     -0.0535,
+     -0.0301
+    ],
+    "n_ev": 154,
+    "ev_avant_match_pinnacle": -0.0357,
+    "rendement_moyen_par_ticket": -0.0697,
+    "rendement_ic95": [
+     -0.2473,
+     0.0843
+    ],
+    "immobilisation_moy_h": 19.2,
+    "selections": {
+     "1": 149,
+     "2": 5
+    },
+    "parcours": {
+     "tickets": 154,
+     "parcours": 86,
+     "parcours_censures": 1,
+     "coffres_partiels": 32,
+     "coffres_pleins": 4,
+     "coffres_total": 6663.75,
+     "injecte": 8600.0,
+     "capital_disponible": 100.0,
+     "capital_max": 615.63,
+     "bilan_net": -1836.25,
+     "rendement_global": -0.2135,
+     "mises_totales": 17681.96,
+     "rendement_pondere": -0.1038,
+     "duree_parcours_moy_j": 3.4,
+     "duree_parcours_med_j": 2.0,
+     "victoires_consecutives_max": 6,
+     "paliers_observes": {
+      "500": 2,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    },
+    "taille_effective": {
+     "n": 154,
+     "n_effectif": 119.2,
+     "ecart_type": 0.0635,
+     "effet_detectable_80": 0.0163
+    },
+    "pertes": {
+     "median": 100.0,
+     "p90": 490.9,
+     "max": 7899.4
+    },
+    "extremes": {
+     "gains_cote_5_plus": 0,
+     "series_5_gains": 1
+    }
+   },
+   "A_ev": {
+    "nom": "A — exactement 1 sélection, espérance maximale",
+    "decisions": 522,
+    "abstentions": 382,
+    "tickets": 140,
+    "gagnes": 55,
+    "perdus": 85,
+    "neutralises": 0,
+    "taux": 0.3929,
+    "taux_attendu_reference": 0.389,
+    "taux_attendu_modele": 0.3903,
+    "cote_moy": 2.603,
+    "cote_med": 2.45,
+    "selections_moy": 1.0,
+    "ev_cloture": -0.0163,
+    "ev_cloture_ic95": [
+     -0.0278,
+     -0.0034
+    ],
+    "n_ev": 140,
+    "ev_avant_match_pinnacle": -0.0112,
+    "rendement_moyen_par_ticket": -0.0051,
+    "rendement_ic95": [
+     -0.1937,
+     0.1655
+    ],
+    "immobilisation_moy_h": 21.9,
+    "selections": {
+     "1": 140
+    },
+    "parcours": {
+     "tickets": 140,
+     "parcours": 86,
+     "parcours_censures": 1,
+     "coffres_partiels": 25,
+     "coffres_pleins": 5,
+     "coffres_total": 6886.08,
+     "injecte": 8600.0,
+     "capital_disponible": 100.0,
+     "capital_max": 641.56,
+     "bilan_net": -1613.92,
+     "rendement_global": -0.1877,
+     "mises_totales": 18076.95,
+     "rendement_pondere": -0.0893,
+     "duree_parcours_moy_j": 3.4,
+     "duree_parcours_med_j": 2.1,
+     "victoires_consecutives_max": 5,
+     "paliers_observes": {
+      "500": 3,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    },
+    "taille_effective": {
+     "n": 140,
+     "n_effectif": 126.3,
+     "ecart_type": 0.068,
+     "effet_detectable_80": 0.0169
+    },
+    "pertes": {
+     "median": 100.0,
+     "p90": 668.5,
+     "max": 6249.8
+    },
+    "extremes": {
+     "gains_cote_5_plus": 0,
+     "series_5_gains": 1
+    }
+   },
+   "B_ev": {
+    "nom": "B — exactement 2 sélections, espérance maximale",
+    "decisions": 512,
+    "abstentions": 398,
+    "tickets": 114,
+    "gagnes": 31,
+    "perdus": 83,
+    "neutralises": 0,
+    "taux": 0.2719,
+    "taux_attendu_reference": 0.2739,
+    "taux_attendu_modele": 0.2832,
+    "cote_moy": 4.162,
+    "cote_med": 3.599,
+    "selections_moy": 2.0,
+    "ev_cloture": -0.0427,
+    "ev_cloture_ic95": [
+     -0.0564,
+     -0.0283
+    ],
+    "n_ev": 114,
+    "ev_avant_match_pinnacle": -0.0247,
+    "rendement_moyen_par_ticket": -0.1107,
+    "rendement_ic95": [
+     -0.3083,
+     0.0818
+    ],
+    "immobilisation_moy_h": 27.0,
+    "selections": {
+     "2": 114
+    },
+    "parcours": {
+     "tickets": 114,
+     "parcours": 84,
+     "parcours_censures": 1,
+     "coffres_partiels": 15,
+     "coffres_pleins": 6,
+     "coffres_total": 4913.36,
+     "injecte": 8400.0,
+     "capital_disponible": 100.0,
+     "capital_max": 1493.1,
+     "bilan_net": -3386.64,
+     "rendement_global": -0.4032,
+     "mises_totales": 17059.6,
+     "rendement_pondere": -0.1985,
+     "duree_parcours_moy_j": 3.5,
+     "duree_parcours_med_j": 2.2,
+     "victoires_consecutives_max": 3,
+     "paliers_observes": {
+      "500": 3,
+      "1000": 2,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    },
+    "taille_effective": {
+     "n": 114,
+     "n_effectif": 89.0,
+     "ecart_type": 0.0808,
+     "effet_detectable_80": 0.024
+    },
+    "pertes": {
+     "median": 100.0,
+     "p90": 452.2,
+     "max": 4482.3
+    },
+    "extremes": {
+     "gains_cote_5_plus": 2,
+     "series_5_gains": 0
+    }
+   },
+   "C_ev": {
+    "nom": "C — 1 ou 2 sélections, espérance maximale",
+    "decisions": 516,
+    "abstentions": 381,
+    "tickets": 135,
+    "gagnes": 52,
+    "perdus": 83,
+    "neutralises": 0,
+    "taux": 0.3852,
+    "taux_attendu_reference": 0.3803,
+    "taux_attendu_modele": 0.386,
+    "cote_moy": 2.663,
+    "cote_med": 2.485,
+    "selections_moy": 1.23,
+    "ev_cloture": -0.0249,
+    "ev_cloture_ic95": [
+     -0.0364,
+     -0.0141
+    ],
+    "n_ev": 135,
+    "ev_avant_match_pinnacle": -0.0144,
+    "rendement_moyen_par_ticket": -0.0322,
+    "rendement_ic95": [
+     -0.1661,
+     0.1144
+    ],
+    "immobilisation_moy_h": 23.1,
+    "selections": {
+     "1": 104,
+     "2": 31
+    },
+    "parcours": {
+     "tickets": 135,
+     "parcours": 84,
+     "parcours_censures": 1,
+     "coffres_partiels": 27,
+     "coffres_pleins": 4,
+     "coffres_total": 6513.94,
+     "injecte": 8400.0,
+     "capital_disponible": 100.0,
+     "capital_max": 509.15,
+     "bilan_net": -1786.06,
+     "rendement_global": -0.2126,
+     "mises_totales": 16441.34,
+     "rendement_pondere": -0.1086,
+     "duree_parcours_moy_j": 3.5,
+     "duree_parcours_med_j": 2.7,
+     "victoires_consecutives_max": 4,
+     "paliers_observes": {
+      "500": 1,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    },
+    "taille_effective": {
+     "n": 135,
+     "n_effectif": 96.9,
+     "ecart_type": 0.0728,
+     "effet_detectable_80": 0.0207
+    },
+    "pertes": {
+     "median": 100.0,
+     "p90": 637.0,
+     "max": 3102.9
+    },
+    "extremes": {
+     "gains_cote_5_plus": 0,
+     "series_5_gains": 0
+    }
+   }
+  },
+  "apparie": {
+   "A_p vs B_p": {
+    "creneaux": 327,
+    "ev_premier": -0.04,
+    "ev_second": -0.0795,
+    "difference": -0.0395,
+    "ic95": [
+     -0.0597,
+     -0.0213
+    ],
+    "p_second_meilleur": 1.0,
+    "cote_moy": [
+     2.029,
+     2.193
+    ],
+    "holm": {
+     "p": 1.0,
+     "seuil_holm": 0.008333333333333333,
+     "rejet": false
+    }
+   },
+   "A_ev vs B_ev": {
+    "creneaux": 327,
+    "ev_premier": -0.0066,
+    "ev_second": -0.0399,
+    "difference": -0.0333,
+    "ic95": [
+     -0.045,
+     -0.0212
+    ],
+    "p_second_meilleur": 1.0,
+    "cote_moy": [
+     2.656,
+     4.083
+    ],
+    "holm": {
+     "p": 1.0,
+     "seuil_holm": 0.01,
+     "rejet": false
+    }
+   },
+   "A_p vs C_p": {
+    "creneaux": 348,
+    "ev_premier": -0.0407,
+    "ev_second": -0.0396,
+    "difference": 0.0012,
+    "ic95": [
+     -0.0002,
+     0.0028
+    ],
+    "p_second_meilleur": 0.048,
+    "cote_moy": [
+     2.041,
+     2.039
+    ],
+    "holm": {
+     "p": 0.048,
+     "seuil_holm": 0.005555555555555556,
+     "rejet": false
+    }
+   },
+   "A_ev vs C_ev": {
+    "creneaux": 348,
+    "ev_premier": -0.0101,
+    "ev_second": -0.0178,
+    "difference": -0.0078,
+    "ic95": [
+     -0.0135,
+     -0.0026
+    ],
+    "p_second_meilleur": 0.999,
+    "cote_moy": [
+     2.648,
+     2.687
+    ],
+    "holm": {
+     "p": 0.999,
+     "seuil_holm": 0.00625,
+     "rejet": false
+    }
+   },
+   "C_p vs B_p": {
+    "creneaux": 327,
+    "ev_premier": -0.0388,
+    "ev_second": -0.0795,
+    "difference": -0.0407,
+    "ic95": [
+     -0.0605,
+     -0.0224
+    ],
+    "p_second_meilleur": 1.0,
+    "cote_moy": [
+     2.026,
+     2.193
+    ],
+    "holm": {
+     "p": 1.0,
+     "seuil_holm": 0.0125,
+     "rejet": false
+    }
+   },
+   "C_ev vs B_ev": {
+    "creneaux": 327,
+    "ev_premier": -0.0149,
+    "ev_second": -0.0399,
+    "difference": -0.025,
+    "ic95": [
+     -0.0343,
+     -0.0149
+    ],
+    "p_second_meilleur": 1.0,
+    "cote_moy": [
+     2.697,
+     4.083
+    ],
+    "holm": {
+     "p": 1.0,
+     "seuil_holm": 0.016666666666666666,
+     "rejet": false
+    }
+   },
+   "A vs B, cote 2.0–2.3, chance maximale": {
+    "creneaux": 249,
+    "ev_premier": -0.0345,
+    "ev_second": -0.076,
+    "difference": -0.0415,
+    "ic95": [
+     -0.0638,
+     -0.0199
+    ],
+    "p_second_meilleur": 1.0,
+    "cote_moy": [
+     2.017,
+     2.05
+    ],
+    "holm": {
+     "p": 1.0,
+     "seuil_holm": 0.025,
+     "rejet": false
+    }
+   },
+   "A vs B, cote 2.3–3.0, chance maximale": {
+    "creneaux": 307,
+    "ev_premier": -0.0417,
+    "ev_second": -0.0696,
+    "difference": -0.0279,
+    "ic95": [
+     -0.0419,
+     -0.0137
+    ],
+    "p_second_meilleur": 1.0,
+    "cote_moy": [
+     2.34,
+     2.383
+    ],
+    "holm": {
+     "p": 1.0,
+     "seuil_holm": 0.05,
+     "rejet": false
+    }
+   },
+   "A vs B, cote 3.0–5.0, chance maximale": {
+    "creneaux": 275,
+    "ev_premier": -0.0311,
+    "ev_second": -0.0657,
+    "difference": -0.0346,
+    "ic95": [
+     -0.0548,
+     -0.0127
+    ],
+    "p_second_meilleur": 0.9995,
+    "cote_moy": [
+     3.047,
+     3.044
+    ],
+    "holm": {
+     "p": 0.9995,
+     "seuil_holm": 0.0071428571428571435,
+     "rejet": false
+    }
+   }
+  },
+  "contre_tests": {
+   "A_ev": {
+    "cotes −3 %": {
+     "tickets": 144,
+     "taux": 0.375,
+     "ev_cloture": -0.0472,
+     "ev_cloture_ic95": [
+      -0.0581,
+      -0.0343
+     ],
+     "rendement_moyen_par_ticket": -0.0553
+    },
+    "cotes −5 %": {
+     "tickets": 135,
+     "taux": 0.3778,
+     "ev_cloture": -0.0666,
+     "ev_cloture_ic95": [
+      -0.0793,
+      -0.0529
+     ],
+     "rendement_moyen_par_ticket": -0.0507
+    },
+    "probabilités +5 %": {
+     "tickets": 141,
+     "taux": 0.4043,
+     "ev_cloture": -0.0156,
+     "ev_cloture_ic95": [
+      -0.0265,
+      -0.0038
+     ],
+     "rendement_moyen_par_ticket": 0.0483
+    },
+    "stress combiné (−3 %, +5 %)": {
+     "tickets": 145,
+     "taux": 0.3793,
+     "ev_cloture": -0.0436,
+     "ev_cloture_ic95": [
+      -0.0533,
+      -0.0326
+     ],
+     "rendement_moyen_par_ticket": -0.0209
+    },
+    "conditions cumulées (−3 %, +5 %, 24 h de retard, 10 % de matchs en moins)": {
+     "tickets": 92,
+     "taux": 0.3913,
+     "ev_cloture": -0.0407,
+     "ev_cloture_ic95": [
+      -0.052,
+      -0.0265
+     ],
+     "rendement_moyen_par_ticket": -0.0034
+    },
+    "couverture réduite (20 % de matchs en moins)": {
+     "tickets": 133,
+     "taux": 0.391,
+     "ev_cloture": -0.0172,
+     "ev_cloture_ic95": [
+      -0.0265,
+      -0.0053
+     ],
+     "rendement_moyen_par_ticket": -0.008
+    },
+    "retard de 24 h": {
+     "tickets": 93,
+     "taux": 0.4086,
+     "ev_cloture": -0.0171,
+     "ev_cloture_ic95": [
+      -0.031,
+      -0.0007
+     ],
+     "rendement_moyen_par_ticket": 0.0466
+    },
+    "retrait de marge prop": {
+     "tickets": 144,
+     "taux": 0.4028,
+     "ev_cloture": -0.022,
+     "ev_cloture_ic95": [
+      -0.0339,
+      -0.0089
+     ],
+     "rendement_moyen_par_ticket": 0.0863
+    },
+    "retrait de marge add": {
+     "tickets": 141,
+     "taux": 0.3901,
+     "ev_cloture": -0.0161,
+     "ev_cloture_ic95": [
+      -0.0275,
+      -0.0046
+     ],
+     "rendement_moyen_par_ticket": -0.0182
+    },
+    "retrait de marge power": {
+     "tickets": 140,
+     "taux": 0.3929,
+     "ev_cloture": -0.0168,
+     "ev_cloture_ic95": [
+      -0.0279,
+      -0.0053
+     ],
+     "rendement_moyen_par_ticket": -0.0114
+    },
+    "retrait de marge median": {
+     "tickets": 141,
+     "taux": 0.4043,
+     "ev_cloture": -0.0372,
+     "ev_cloture_ic95": [
+      -0.0479,
+      -0.0281
+     ],
+     "rendement_moyen_par_ticket": 0.0817
+    },
+    "sans BL1": {
+     "tickets": 139,
+     "taux": 0.4029,
+     "ev_cloture": -0.0175,
+     "ev_cloture_ic95": [
+      -0.0261,
+      -0.0071
+     ],
+     "rendement_moyen_par_ticket": 0.0291
+    },
+    "sans DED": {
+     "tickets": 139,
+     "taux": 0.3957,
+     "ev_cloture": -0.0169,
+     "ev_cloture_ic95": [
+      -0.0295,
+      -0.0022
+     ],
+     "rendement_moyen_par_ticket": 0.0154
+    },
+    "sans ELC": {
+     "tickets": 112,
+     "taux": 0.375,
+     "ev_cloture": -0.0165,
+     "ev_cloture_ic95": [
+      -0.0322,
+      -0.0021
+     ],
+     "rendement_moyen_par_ticket": -0.0363
+    },
+    "sans FL1": {
+     "tickets": 138,
+     "taux": 0.3841,
+     "ev_cloture": -0.0176,
+     "ev_cloture_ic95": [
+      -0.0294,
+      -0.0036
+     ],
+     "rendement_moyen_par_ticket": -0.0222
+    },
+    "sans PD": {
+     "tickets": 142,
+     "taux": 0.4296,
+     "ev_cloture": -0.0174,
+     "ev_cloture_ic95": [
+      -0.0304,
+      -0.005
+     ],
+     "rendement_moyen_par_ticket": 0.0749
+    },
+    "sans PL": {
+     "tickets": 136,
+     "taux": 0.375,
+     "ev_cloture": -0.0178,
+     "ev_cloture_ic95": [
+      -0.0288,
+      -0.0052
+     ],
+     "rendement_moyen_par_ticket": -0.0613
+    },
+    "sans SA": {
+     "tickets": 145,
+     "taux": 0.3793,
+     "ev_cloture": -0.0215,
+     "ev_cloture_ic95": [
+      -0.034,
+      -0.0083
+     ],
+     "rendement_moyen_par_ticket": -0.0718
+    },
+    "1re moitié": {
+     "tickets": 68,
+     "taux": 0.3971,
+     "ev_cloture": -0.0104,
+     "ev_cloture_ic95": [
+      -0.0234,
+      0.0047
+     ],
+     "rendement_moyen_par_ticket": -0.0021
+    },
+    "2e moitié": {
+     "tickets": 72,
+     "taux": 0.3889,
+     "ev_cloture": -0.022,
+     "ev_cloture_ic95": [
+      -0.0375,
+      -0.0029
+     ],
+     "rendement_moyen_par_ticket": -0.0079
+    },
+    "T1": {
+     "tickets": 22,
+     "taux": 0.5,
+     "ev_cloture": -0.003,
+     "ev_cloture_ic95": [
+      -0.0323,
+      0.0215
+     ],
+     "rendement_moyen_par_ticket": 0.2832
+    },
+    "T2": {
+     "tickets": 46,
+     "taux": 0.3478,
+     "ev_cloture": -0.0139,
+     "ev_cloture_ic95": [
+      -0.0227,
+      -0.0076
+     ],
+     "rendement_moyen_par_ticket": -0.1385
+    },
+    "T3": {
+     "tickets": 48,
+     "taux": 0.4792,
+     "ev_cloture": -0.0258,
+     "ev_cloture_ic95": [
+      -0.0416,
+      -0.0158
+     ],
+     "rendement_moyen_par_ticket": 0.2142
+    },
+    "T4": {
+     "tickets": 24,
+     "taux": 0.2083,
+     "ev_cloture": -0.0145,
+     "ev_cloture_ic95": [
+      -0.0411,
+      0.0227
+     ],
+     "rendement_moyen_par_ticket": -0.4521
+    },
+    "sans les 1 plus gros gains": {
+     "tickets": 139,
+     "taux": 0.3885,
+     "ev_cloture": -0.0162,
+     "ev_cloture_ic95": [
+      -0.0278,
+      -0.0032
+     ],
+     "rendement_moyen_par_ticket": -0.0217,
+     "bilan_net": -1733.43
+    },
+    "sans les 3 plus gros gains": {
+     "tickets": 137,
+     "taux": 0.3796,
+     "ev_cloture": -0.0161,
+     "ev_cloture_ic95": [
+      -0.0276,
+      -0.0027
+     ],
+     "rendement_moyen_par_ticket": -0.0548,
+     "bilan_net": -1978.93
+    },
+    "sans les 5 plus gros gains": {
+     "tickets": 135,
+     "taux": 0.3704,
+     "ev_cloture": -0.0186,
+     "ev_cloture_ic95": [
+      -0.0323,
+      -0.005
+     ],
+     "rendement_moyen_par_ticket": -0.089,
+     "bilan_net": -2340.49
+    },
+    "sans les 1 meilleurs parcours": {
+     "tickets": 134,
+     "taux": 0.3731,
+     "ev_cloture": -0.016,
+     "ev_cloture_ic95": [
+      -0.0281,
+      -0.0024
+     ],
+     "rendement_moyen_par_ticket": -0.0462,
+     "bilan_net": -1913.93
+    },
+    "sans les 3 meilleurs parcours": {
+     "tickets": 126,
+     "taux": 0.3492,
+     "ev_cloture": -0.0155,
+     "ev_cloture_ic95": [
+      -0.0283,
+      -0.0013
+     ],
+     "rendement_moyen_par_ticket": -0.1245,
+     "bilan_net": -2513.93
+    }
+   },
+   "B_ev": {
+    "cotes −3 %": {
+     "tickets": 114,
+     "taux": 0.2281,
+     "ev_cloture": -0.1008,
+     "ev_cloture_ic95": [
+      -0.1133,
+      -0.0861
+     ],
+     "rendement_moyen_par_ticket": -0.2252
+    },
+    "cotes −5 %": {
+     "tickets": 113,
+     "taux": 0.2212,
+     "ev_cloture": -0.1394,
+     "ev_cloture_ic95": [
+      -0.1527,
+      -0.1246
+     ],
+     "rendement_moyen_par_ticket": -0.2921
+    },
+    "probabilités +5 %": {
+     "tickets": 116,
+     "taux": 0.2672,
+     "ev_cloture": -0.0422,
+     "ev_cloture_ic95": [
+      -0.0562,
+      -0.0273
+     ],
+     "rendement_moyen_par_ticket": -0.1503
+    },
+    "stress combiné (−3 %, +5 %)": {
+     "tickets": 115,
+     "taux": 0.2261,
+     "ev_cloture": -0.0989,
+     "ev_cloture_ic95": [
+      -0.1129,
+      -0.0817
+     ],
+     "rendement_moyen_par_ticket": -0.2214
+    },
+    "conditions cumulées (−3 %, +5 %, 24 h de retard, 10 % de matchs en moins)": {
+     "tickets": 80,
+     "taux": 0.2875,
+     "ev_cloture": -0.0996,
+     "ev_cloture_ic95": [
+      -0.1132,
+      -0.0843
+     ],
+     "rendement_moyen_par_ticket": -0.0063
+    },
+    "couverture réduite (20 % de matchs en moins)": {
+     "tickets": 108,
+     "taux": 0.1944,
+     "ev_cloture": -0.0374,
+     "ev_cloture_ic95": [
+      -0.0538,
+      -0.0216
+     ],
+     "rendement_moyen_par_ticket": -0.2216
+    },
+    "retard de 24 h": {
+     "tickets": 81,
+     "taux": 0.2716,
+     "ev_cloture": -0.0417,
+     "ev_cloture_ic95": [
+      -0.0523,
+      -0.0284
+     ],
+     "rendement_moyen_par_ticket": -0.0788
+    },
+    "retrait de marge prop": {
+     "tickets": 118,
+     "taux": 0.161,
+     "ev_cloture": -0.0429,
+     "ev_cloture_ic95": [
+      -0.0598,
+      -0.0218
+     ],
+     "rendement_moyen_par_ticket": -0.2137
+    },
+    "retrait de marge add": {
+     "tickets": 115,
+     "taux": 0.2957,
+     "ev_cloture": -0.0467,
+     "ev_cloture_ic95": [
+      -0.0645,
+      -0.0284
+     ],
+     "rendement_moyen_par_ticket": -0.148
+    },
+    "retrait de marge power": {
+     "tickets": 114,
+     "taux": 0.2895,
+     "ev_cloture": -0.0525,
+     "ev_cloture_ic95": [
+      -0.0689,
+      -0.0365
+     ],
+     "rendement_moyen_par_ticket": -0.2683
+    },
+    "retrait de marge median": {
+     "tickets": 115,
+     "taux": 0.2087,
+     "ev_cloture": -0.0673,
+     "ev_cloture_ic95": [
+      -0.0786,
+      -0.0573
+     ],
+     "rendement_moyen_par_ticket": 0.0052
+    },
+    "dépendance supposée +5 %": {
+     "tickets": 116,
+     "taux": 0.2672,
+     "ev_cloture": -0.0408,
+     "ev_cloture_ic95": [
+      -0.0555,
+      -0.0253
+     ],
+     "rendement_moyen_par_ticket": -0.1788
+    },
+    "dépendance supposée −5 %": {
+     "tickets": 115,
+     "taux": 0.2783,
+     "ev_cloture": -0.0469,
+     "ev_cloture_ic95": [
+      -0.0617,
+      -0.0321
+     ],
+     "rendement_moyen_par_ticket": -0.1522
+    },
+    "sans BL1": {
+     "tickets": 113,
+     "taux": 0.2743,
+     "ev_cloture": -0.0426,
+     "ev_cloture_ic95": [
+      -0.0542,
+      -0.0297
+     ],
+     "rendement_moyen_par_ticket": -0.0527
+    },
+    "sans DED": {
+     "tickets": 115,
+     "taux": 0.2522,
+     "ev_cloture": -0.0397,
+     "ev_cloture_ic95": [
+      -0.0544,
+      -0.024
+     ],
+     "rendement_moyen_par_ticket": -0.1407
+    },
+    "sans ELC": {
+     "tickets": 92,
+     "taux": 0.2609,
+     "ev_cloture": -0.0442,
+     "ev_cloture_ic95": [
+      -0.0662,
+      -0.0201
+     ],
+     "rendement_moyen_par_ticket": -0.1886
+    },
+    "sans FL1": {
+     "tickets": 113,
+     "taux": 0.2743,
+     "ev_cloture": -0.0401,
+     "ev_cloture_ic95": [
+      -0.0561,
+      -0.0245
+     ],
+     "rendement_moyen_par_ticket": -0.1027
+    },
+    "sans PD": {
+     "tickets": 116,
+     "taux": 0.2759,
+     "ev_cloture": -0.0469,
+     "ev_cloture_ic95": [
+      -0.0674,
+      -0.0311
+     ],
+     "rendement_moyen_par_ticket": -0.1048
+    },
+    "sans PL": {
+     "tickets": 110,
+     "taux": 0.2636,
+     "ev_cloture": -0.0385,
+     "ev_cloture_ic95": [
+      -0.0511,
+      -0.0234
+     ],
+     "rendement_moyen_par_ticket": -0.1027
+    },
+    "sans SA": {
+     "tickets": 111,
+     "taux": 0.3153,
+     "ev_cloture": -0.0539,
+     "ev_cloture_ic95": [
+      -0.0709,
+      -0.0379
+     ],
+     "rendement_moyen_par_ticket": 0.0542
+    },
+    "1re moitié": {
+     "tickets": 52,
+     "taux": 0.2308,
+     "ev_cloture": -0.0285,
+     "ev_cloture_ic95": [
+      -0.0498,
+      -0.0082
+     ],
+     "rendement_moyen_par_ticket": -0.2502
+    },
+    "2e moitié": {
+     "tickets": 62,
+     "taux": 0.3065,
+     "ev_cloture": -0.0546,
+     "ev_cloture_ic95": [
+      -0.068,
+      -0.0412
+     ],
+     "rendement_moyen_par_ticket": 0.0063
+    },
+    "T1": {
+     "tickets": 16,
+     "taux": 0.1875,
+     "ev_cloture": -0.0175,
+     "ev_cloture_ic95": [
+      -0.0451,
+      0.004
+     ],
+     "rendement_moyen_par_ticket": -0.4057
+    },
+    "T2": {
+     "tickets": 36,
+     "taux": 0.25,
+     "ev_cloture": -0.0334,
+     "ev_cloture_ic95": [
+      -0.061,
+      -0.0133
+     ],
+     "rendement_moyen_par_ticket": -0.1811
+    },
+    "T3": {
+     "tickets": 42,
+     "taux": 0.2857,
+     "ev_cloture": -0.0475,
+     "ev_cloture_ic95": [
+      -0.0584,
+      -0.0337
+     ],
+     "rendement_moyen_par_ticket": 0.0459
+    },
+    "T4": {
+     "tickets": 20,
+     "taux": 0.35,
+     "ev_cloture": -0.0696,
+     "ev_cloture_ic95": [
+      -0.0744,
+      -0.0636
+     ],
+     "rendement_moyen_par_ticket": -0.077
+    },
+    "sans les 1 plus gros gains": {
+     "tickets": 113,
+     "taux": 0.2655,
+     "ev_cloture": -0.0425,
+     "ev_cloture_ic95": [
+      -0.0563,
+      -0.0282
+     ],
+     "rendement_moyen_par_ticket": -0.1891,
+     "bilan_net": -3786.64
+    },
+    "sans les 3 plus gros gains": {
+     "tickets": 111,
+     "taux": 0.2523,
+     "ev_cloture": -0.0412,
+     "ev_cloture_ic95": [
+      -0.0557,
+      -0.0254
+     ],
+     "rendement_moyen_par_ticket": -0.272,
+     "bilan_net": -4113.59
+    },
+    "sans les 5 plus gros gains": {
+     "tickets": 109,
+     "taux": 0.2385,
+     "ev_cloture": -0.0424,
+     "ev_cloture_ic95": [
+      -0.061,
+      -0.0244
+     ],
+     "rendement_moyen_par_ticket": -0.3411,
+     "bilan_net": -4563.16
+    },
+    "sans les 1 meilleurs parcours": {
+     "tickets": 110,
+     "taux": 0.2545,
+     "ev_cloture": -0.0423,
+     "ev_cloture_ic95": [
+      -0.0565,
+      -0.0278
+     ],
+     "rendement_moyen_par_ticket": -0.1833,
+     "bilan_net": -3686.64
+    },
+    "sans les 3 meilleurs parcours": {
+     "tickets": 104,
+     "taux": 0.2308,
+     "ev_cloture": -0.0426,
+     "ev_cloture_ic95": [
+      -0.057,
+      -0.0277
+     ],
+     "rendement_moyen_par_ticket": -0.3278,
+     "bilan_net": -4286.64
+    }
+   },
+   "C_ev": {
+    "cotes −3 %": {
+     "tickets": 143,
+     "taux": 0.3776,
+     "ev_cloture": -0.0476,
+     "ev_cloture_ic95": [
+      -0.0586,
+      -0.0347
+     ],
+     "rendement_moyen_par_ticket": -0.0487
+    },
+    "cotes −5 %": {
+     "tickets": 139,
+     "taux": 0.3669,
+     "ev_cloture": -0.0686,
+     "ev_cloture_ic95": [
+      -0.081,
+      -0.0545
+     ],
+     "rendement_moyen_par_ticket": -0.0781
+    },
+    "probabilités +5 %": {
+     "tickets": 134,
+     "taux": 0.4104,
+     "ev_cloture": -0.0389,
+     "ev_cloture_ic95": [
+      -0.0499,
+      -0.0281
+     ],
+     "rendement_moyen_par_ticket": 0.2019
+    },
+    "stress combiné (−3 %, +5 %)": {
+     "tickets": 134,
+     "taux": 0.3358,
+     "ev_cloture": -0.0716,
+     "ev_cloture_ic95": [
+      -0.087,
+      -0.0556
+     ],
+     "rendement_moyen_par_ticket": -0.0664
+    },
+    "conditions cumulées (−3 %, +5 %, 24 h de retard, 10 % de matchs en moins)": {
+     "tickets": 92,
+     "taux": 0.3478,
+     "ev_cloture": -0.0645,
+     "ev_cloture_ic95": [
+      -0.0763,
+      -0.0489
+     ],
+     "rendement_moyen_par_ticket": -0.0637
+    },
+    "couverture réduite (20 % de matchs en moins)": {
+     "tickets": 134,
+     "taux": 0.3806,
+     "ev_cloture": -0.02,
+     "ev_cloture_ic95": [
+      -0.0317,
+      -0.0071
+     ],
+     "rendement_moyen_par_ticket": -0.0363
+    },
+    "retard de 24 h": {
+     "tickets": 93,
+     "taux": 0.4194,
+     "ev_cloture": -0.02,
+     "ev_cloture_ic95": [
+      -0.0337,
+      -0.0052
+     ],
+     "rendement_moyen_par_ticket": 0.0521
+    },
+    "retrait de marge prop": {
+     "tickets": 145,
+     "taux": 0.4,
+     "ev_cloture": -0.0201,
+     "ev_cloture_ic95": [
+      -0.0325,
+      -0.0066
+     ],
+     "rendement_moyen_par_ticket": 0.0828
+    },
+    "retrait de marge add": {
+     "tickets": 133,
+     "taux": 0.4135,
+     "ev_cloture": -0.0345,
+     "ev_cloture_ic95": [
+      -0.0473,
+      -0.021
+     ],
+     "rendement_moyen_par_ticket": 0.0341
+    },
+    "retrait de marge power": {
+     "tickets": 128,
+     "taux": 0.4297,
+     "ev_cloture": -0.0408,
+     "ev_cloture_ic95": [
+      -0.0544,
+      -0.0269
+     ],
+     "rendement_moyen_par_ticket": 0.0616
+    },
+    "retrait de marge median": {
+     "tickets": 142,
+     "taux": 0.4085,
+     "ev_cloture": -0.0357,
+     "ev_cloture_ic95": [
+      -0.0468,
+      -0.0269
+     ],
+     "rendement_moyen_par_ticket": 0.1015
+    },
+    "dépendance supposée +5 %": {
+     "tickets": 135,
+     "taux": 0.4222,
+     "ev_cloture": -0.0321,
+     "ev_cloture_ic95": [
+      -0.0443,
+      -0.0202
+     ],
+     "rendement_moyen_par_ticket": 0.155
+    },
+    "dépendance supposée −5 %": {
+     "tickets": 143,
+     "taux": 0.3846,
+     "ev_cloture": -0.0216,
+     "ev_cloture_ic95": [
+      -0.0326,
+      -0.0107
+     ],
+     "rendement_moyen_par_ticket": -0.0382
+    },
+    "sans BL1": {
+     "tickets": 132,
+     "taux": 0.3712,
+     "ev_cloture": -0.0235,
+     "ev_cloture_ic95": [
+      -0.0311,
+      -0.0151
+     ],
+     "rendement_moyen_par_ticket": -0.0586
+    },
+    "sans DED": {
+     "tickets": 135,
+     "taux": 0.3926,
+     "ev_cloture": -0.0228,
+     "ev_cloture_ic95": [
+      -0.0353,
+      -0.0102
+     ],
+     "rendement_moyen_par_ticket": -0.0029
+    },
+    "sans ELC": {
+     "tickets": 111,
+     "taux": 0.4144,
+     "ev_cloture": -0.0264,
+     "ev_cloture_ic95": [
+      -0.0449,
+      -0.0102
+     ],
+     "rendement_moyen_par_ticket": 0.0317
+    },
+    "sans FL1": {
+     "tickets": 135,
+     "taux": 0.3852,
+     "ev_cloture": -0.0273,
+     "ev_cloture_ic95": [
+      -0.0392,
+      -0.0154
+     ],
+     "rendement_moyen_par_ticket": -0.0297
+    },
+    "sans PD": {
+     "tickets": 137,
+     "taux": 0.4015,
+     "ev_cloture": -0.0272,
+     "ev_cloture_ic95": [
+      -0.0412,
+      -0.0145
+     ],
+     "rendement_moyen_par_ticket": -0.002
+    },
+    "sans PL": {
+     "tickets": 132,
+     "taux": 0.3788,
+     "ev_cloture": -0.0224,
+     "ev_cloture_ic95": [
+      -0.0334,
+      -0.0113
+     ],
+     "rendement_moyen_par_ticket": -0.0512
+    },
+    "sans SA": {
+     "tickets": 141,
+     "taux": 0.3901,
+     "ev_cloture": -0.0276,
+     "ev_cloture_ic95": [
+      -0.042,
+      -0.0134
+     ],
+     "rendement_moyen_par_ticket": -0.0473
+    },
+    "1re moitié": {
+     "tickets": 65,
+     "taux": 0.4154,
+     "ev_cloture": -0.0166,
+     "ev_cloture_ic95": [
+      -0.0283,
+      -0.0034
+     ],
+     "rendement_moyen_par_ticket": 0.0485
+    },
+    "2e moitié": {
+     "tickets": 70,
+     "taux": 0.3571,
+     "ev_cloture": -0.0326,
+     "ev_cloture_ic95": [
+      -0.048,
+      -0.018
+     ],
+     "rendement_moyen_par_ticket": -0.1072
+    },
+    "T1": {
+     "tickets": 21,
+     "taux": 0.4762,
+     "ev_cloture": -0.0097,
+     "ev_cloture_ic95": [
+      -0.03,
+      0.0087
+     ],
+     "rendement_moyen_par_ticket": 0.2466
+    },
+    "T2": {
+     "tickets": 44,
+     "taux": 0.3864,
+     "ev_cloture": -0.0199,
+     "ev_cloture_ic95": [
+      -0.0286,
+      -0.0048
+     ],
+     "rendement_moyen_par_ticket": -0.046
+    },
+    "T3": {
+     "tickets": 46,
+     "taux": 0.413,
+     "ev_cloture": -0.0323,
+     "ev_cloture_ic95": [
+      -0.0544,
+      -0.0225
+     ],
+     "rendement_moyen_par_ticket": 0.0175
+    },
+    "T4": {
+     "tickets": 24,
+     "taux": 0.25,
+     "ev_cloture": -0.0333,
+     "ev_cloture_ic95": [
+      -0.0542,
+      -0.0086
+     ],
+     "rendement_moyen_par_ticket": -0.3463
+    },
+    "sans les 1 plus gros gains": {
+     "tickets": 134,
+     "taux": 0.3806,
+     "ev_cloture": -0.0249,
+     "ev_cloture_ic95": [
+      -0.0365,
+      -0.014
+     ],
+     "rendement_moyen_par_ticket": -0.0496,
+     "bilan_net": -1905.56
+    },
+    "sans les 3 plus gros gains": {
+     "tickets": 132,
+     "taux": 0.3712,
+     "ev_cloture": -0.0248,
+     "ev_cloture_ic95": [
+      -0.0365,
+      -0.0136
+     ],
+     "rendement_moyen_par_ticket": -0.0845,
+     "bilan_net": -2235.23
+    },
+    "sans les 5 plus gros gains": {
+     "tickets": 130,
+     "taux": 0.3615,
+     "ev_cloture": -0.0276,
+     "ev_cloture_ic95": [
+      -0.042,
+      -0.0149
+     ],
+     "rendement_moyen_par_ticket": -0.1204,
+     "bilan_net": -2596.79
+    },
+    "sans les 1 meilleurs parcours": {
+     "tickets": 131,
+     "taux": 0.374,
+     "ev_cloture": -0.0243,
+     "ev_cloture_ic95": [
+      -0.0364,
+      -0.0123
+     ],
+     "rendement_moyen_par_ticket": -0.0683,
+     "bilan_net": -2086.06
+    },
+    "sans les 3 meilleurs parcours": {
+     "tickets": 121,
+     "taux": 0.3388,
+     "ev_cloture": -0.0242,
+     "ev_cloture_ic95": [
+      -0.038,
+      -0.0118
+     ],
+     "rendement_moyen_par_ticket": -0.1485,
+     "bilan_net": -2686.06
+    }
+   },
+   "B_p": {
+    "cotes −3 %": {
+     "tickets": 122,
+     "taux": 0.4016,
+     "ev_cloture": -0.1321,
+     "ev_cloture_ic95": [
+      -0.1424,
+      -0.1208
+     ],
+     "rendement_moyen_par_ticket": -0.1333
+    },
+    "cotes −5 %": {
+     "tickets": 114,
+     "taux": 0.3509,
+     "ev_cloture": -0.1659,
+     "ev_cloture_ic95": [
+      -0.1725,
+      -0.1588
+     ],
+     "rendement_moyen_par_ticket": -0.2545
+    },
+    "probabilités +5 %": {
+     "tickets": 121,
+     "taux": 0.4215,
+     "ev_cloture": -0.0755,
+     "ev_cloture_ic95": [
+      -0.0862,
+      -0.067
+     ],
+     "rendement_moyen_par_ticket": -0.086
+    },
+    "stress combiné (−3 %, +5 %)": {
+     "tickets": 120,
+     "taux": 0.3833,
+     "ev_cloture": -0.133,
+     "ev_cloture_ic95": [
+      -0.1439,
+      -0.1214
+     ],
+     "rendement_moyen_par_ticket": -0.1706
+    },
+    "conditions cumulées (−3 %, +5 %, 24 h de retard, 10 % de matchs en moins)": {
+     "tickets": 92,
+     "taux": 0.4239,
+     "ev_cloture": -0.1323,
+     "ev_cloture_ic95": [
+      -0.1392,
+      -0.1249
+     ],
+     "rendement_moyen_par_ticket": -0.0873
+    },
+    "couverture réduite (20 % de matchs en moins)": {
+     "tickets": 113,
+     "taux": 0.3982,
+     "ev_cloture": -0.0777,
+     "ev_cloture_ic95": [
+      -0.0849,
+      -0.068
+     ],
+     "rendement_moyen_par_ticket": -0.1472
+    },
+    "retard de 24 h": {
+     "tickets": 96,
+     "taux": 0.4062,
+     "ev_cloture": -0.0749,
+     "ev_cloture_ic95": [
+      -0.0824,
+      -0.0661
+     ],
+     "rendement_moyen_par_ticket": -0.1224
+    },
+    "retrait de marge shin": {
+     "tickets": 120,
+     "taux": 0.4583,
+     "ev_cloture": -0.0741,
+     "ev_cloture_ic95": [
+      -0.0815,
+      -0.0658
+     ],
+     "rendement_moyen_par_ticket": -0.0197
+    },
+    "retrait de marge add": {
+     "tickets": 119,
+     "taux": 0.4454,
+     "ev_cloture": -0.0741,
+     "ev_cloture_ic95": [
+      -0.0819,
+      -0.0658
+     ],
+     "rendement_moyen_par_ticket": -0.0505
+    },
+    "retrait de marge power": {
+     "tickets": 118,
+     "taux": 0.4407,
+     "ev_cloture": -0.0748,
+     "ev_cloture_ic95": [
+      -0.0822,
+      -0.0682
+     ],
+     "rendement_moyen_par_ticket": -0.0592
+    },
+    "retrait de marge median": {
+     "tickets": 114,
+     "taux": 0.4211,
+     "ev_cloture": -0.0753,
+     "ev_cloture_ic95": [
+      -0.0862,
+      -0.0663
+     ],
+     "rendement_moyen_par_ticket": -0.0884
+    },
+    "dépendance supposée +5 %": {
+     "tickets": 121,
+     "taux": 0.4215,
+     "ev_cloture": -0.0755,
+     "ev_cloture_ic95": [
+      -0.0862,
+      -0.067
+     ],
+     "rendement_moyen_par_ticket": -0.086
+    },
+    "dépendance supposée −5 %": {
+     "tickets": 121,
+     "taux": 0.4215,
+     "ev_cloture": -0.0746,
+     "ev_cloture_ic95": [
+      -0.086,
+      -0.0648
+     ],
+     "rendement_moyen_par_ticket": -0.0855
+    },
+    "sans BL1": {
+     "tickets": 119,
+     "taux": 0.395,
+     "ev_cloture": -0.0806,
+     "ev_cloture_ic95": [
+      -0.0906,
+      -0.0694
+     ],
+     "rendement_moyen_par_ticket": -0.1473
+    },
+    "sans DED": {
+     "tickets": 121,
+     "taux": 0.3967,
+     "ev_cloture": -0.0732,
+     "ev_cloture_ic95": [
+      -0.0868,
+      -0.0639
+     ],
+     "rendement_moyen_par_ticket": -0.126
+    },
+    "sans ELC": {
+     "tickets": 101,
+     "taux": 0.396,
+     "ev_cloture": -0.0724,
+     "ev_cloture_ic95": [
+      -0.0845,
+      -0.061
+     ],
+     "rendement_moyen_par_ticket": -0.1472
+    },
+    "sans FL1": {
+     "tickets": 120,
+     "taux": 0.4,
+     "ev_cloture": -0.0753,
+     "ev_cloture_ic95": [
+      -0.0855,
+      -0.066
+     ],
+     "rendement_moyen_par_ticket": -0.1378
+    },
+    "sans PD": {
+     "tickets": 118,
+     "taux": 0.3644,
+     "ev_cloture": -0.0689,
+     "ev_cloture_ic95": [
+      -0.0816,
+      -0.0575
+     ],
+     "rendement_moyen_par_ticket": -0.1942
+    },
+    "sans PL": {
+     "tickets": 113,
+     "taux": 0.4336,
+     "ev_cloture": -0.0733,
+     "ev_cloture_ic95": [
+      -0.0812,
+      -0.0636
+     ],
+     "rendement_moyen_par_ticket": -0.072
+    },
+    "sans SA": {
+     "tickets": 114,
+     "taux": 0.4123,
+     "ev_cloture": -0.0828,
+     "ev_cloture_ic95": [
+      -0.0951,
+      -0.0721
+     ],
+     "rendement_moyen_par_ticket": -0.087
+    },
+    "1re moitié": {
+     "tickets": 56,
+     "taux": 0.4107,
+     "ev_cloture": -0.0687,
+     "ev_cloture_ic95": [
+      -0.0751,
+      -0.0578
+     ],
+     "rendement_moyen_par_ticket": -0.0887
+    },
+    "2e moitié": {
+     "tickets": 65,
+     "taux": 0.4308,
+     "ev_cloture": -0.0813,
+     "ev_cloture_ic95": [
+      -0.1006,
+      -0.0699
+     ],
+     "rendement_moyen_par_ticket": -0.0838
+    },
+    "T1": {
+     "tickets": 18,
+     "taux": 0.4444,
+     "ev_cloture": -0.0606,
+     "ev_cloture_ic95": [
+      -0.0726,
+      -0.0456
+     ],
+     "rendement_moyen_par_ticket": -0.048
+    },
+    "T2": {
+     "tickets": 38,
+     "taux": 0.3947,
+     "ev_cloture": -0.0725,
+     "ev_cloture_ic95": [
+      -0.0772,
+      -0.064
+     ],
+     "rendement_moyen_par_ticket": -0.108
+    },
+    "T3": {
+     "tickets": 41,
+     "taux": 0.3902,
+     "ev_cloture": -0.0747,
+     "ev_cloture_ic95": [
+      -0.0797,
+      -0.0693
+     ],
+     "rendement_moyen_par_ticket": -0.2015
+    },
+    "T4": {
+     "tickets": 24,
+     "taux": 0.5,
+     "ev_cloture": -0.0925,
+     "ev_cloture_ic95": [
+      -0.1254,
+      -0.069
+     ],
+     "rendement_moyen_par_ticket": 0.1174
+    },
+    "sans les 1 plus gros gains": {
+     "tickets": 120,
+     "taux": 0.4167,
+     "ev_cloture": -0.0756,
+     "ev_cloture_ic95": [
+      -0.0865,
+      -0.067
+     ],
+     "rendement_moyen_par_ticket": -0.1063,
+     "bilan_net": -1837.08
+    },
+    "sans les 3 plus gros gains": {
+     "tickets": 118,
+     "taux": 0.4068,
+     "ev_cloture": -0.0755,
+     "ev_cloture_ic95": [
+      -0.0864,
+      -0.0667
+     ],
+     "rendement_moyen_par_ticket": -0.1385,
+     "bilan_net": -2038.66
+    },
+    "sans les 5 plus gros gains": {
+     "tickets": 116,
+     "taux": 0.3966,
+     "ev_cloture": -0.0759,
+     "ev_cloture_ic95": [
+      -0.087,
+      -0.0669
+     ],
+     "rendement_moyen_par_ticket": -0.1688,
+     "bilan_net": -2394.73
+    },
+    "sans les 1 meilleurs parcours": {
+     "tickets": 113,
+     "taux": 0.3894,
+     "ev_cloture": -0.0755,
+     "ev_cloture_ic95": [
+      -0.087,
+      -0.0661
+     ],
+     "rendement_moyen_par_ticket": -0.1663,
+     "bilan_net": -2137.08
+    },
+    "sans les 3 meilleurs parcours": {
+     "tickets": 106,
+     "taux": 0.3679,
+     "ev_cloture": -0.0754,
+     "ev_cloture_ic95": [
+      -0.0868,
+      -0.0656
+     ],
+     "rendement_moyen_par_ticket": -0.2271,
+     "bilan_net": -2481.53
+    }
+   }
+  },
+  "paliers": {
+   "A_p": {
+    "500": 0.009149610549602862,
+    "1000": 0.004391467340317716,
+    "5000": 0.0007737524147954125,
+    "10000": 0.00037403033949189973,
+    "50000": 6.667877439026066e-05,
+    "100000": 3.215321884005653e-05,
+    "1000000": 2.825716564943967e-06
+   },
+   "A_ev": {
+    "500": 0.022387816388912296,
+    "1000": 0.01090611332959174,
+    "5000": 0.00213153794827278,
+    "10000": 0.001055780411630407,
+    "50000": 0.00020447769698454606,
+    "100000": 0.0001012484223708697,
+    "1000000": 9.719409673538487e-06
+   },
+   "B_p": {
+    "500": 0.0108561751336654,
+    "1000": 0.005043836004532507,
+    "5000": 0.0008579220022748001,
+    "10000": 0.0004006132465634009,
+    "50000": 6.834802592646202e-05,
+    "100000": 3.18965706037507e-05,
+    "1000000": 2.5401166840557305e-06
+   },
+   "B_ev": {
+    "500": 0.033851968322668326,
+    "1000": 0.01661886367072064,
+    "5000": 0.0031146314162546376,
+    "10000": 0.0015242887472124292,
+    "50000": 0.0002886354495156684,
+    "100000": 0.00014127526987076227,
+    "1000000": 1.3114708332143093e-05
+   },
+   "C_ev": {
+    "500": 0.022498796272578094,
+    "1000": 0.011031743217518035,
+    "5000": 0.002108617349303145,
+    "10000": 0.00103751160497564,
+    "50000": 0.00019864465239366342,
+    "100000": 9.76833974480708e-05,
+    "1000000": 9.182146176823316e-06
+   }
+  },
+  "bootstrap": {
+   "A_ev": [
+    {
+     "bloc": 5,
+     "stationnaire": false,
+     "reps": 10000,
+     "bilan_p05": -3653.8,
+     "bilan_median": -1604.7,
+     "bilan_p95": 449.9,
+     "proba_bilan_positif": 0.099,
+     "parcours_median": 86.0,
+     "capital_max_median": 1175.6,
+     "proba_palier_sur_la_periode": {
+      "500": 0.9144,
+      "1000": 0.561,
+      "5000": 0.1057,
+      "10000": 0.0502,
+      "50000": 0.0045,
+      "100000": 0.0022,
+      "1000000": 0.0001
+     }
+    },
+    {
+     "bloc": 10,
+     "stationnaire": false,
+     "reps": 10000,
+     "bilan_p05": -3395.1,
+     "bilan_median": -1597.8,
+     "bilan_p95": 218.5,
+     "proba_bilan_positif": 0.072,
+     "parcours_median": 86.0,
+     "capital_max_median": 641.6,
+     "proba_palier_sur_la_periode": {
+      "500": 0.9424,
+      "1000": 0.3282,
+      "5000": 0.0477,
+      "10000": 0.0215,
+      "50000": 0.0,
+      "100000": 0.0,
+      "1000000": 0.0
+     }
+    },
+    {
+     "bloc": 10,
+     "stationnaire": true,
+     "reps": 10000,
+     "bilan_p05": -3329.3,
+     "bilan_median": -1602.9,
+     "bilan_p95": 129.3,
+     "proba_bilan_positif": 0.0646,
+     "parcours_median": 86.0,
+     "capital_max_median": 641.6,
+     "proba_palier_sur_la_periode": {
+      "500": 0.9629,
+      "1000": 0.2953,
+      "5000": 0.0474,
+      "10000": 0.0215,
+      "50000": 0.0015,
+      "100000": 0.0005,
+      "1000000": 0.0
+     }
+    }
+   ],
+   "B_ev": [
+    {
+     "bloc": 5,
+     "stationnaire": false,
+     "reps": 10000,
+     "bilan_p05": -5362.7,
+     "bilan_median": -3431.5,
+     "bilan_p95": -1329.8,
+     "proba_bilan_positif": 0.0035,
+     "parcours_median": 84.0,
+     "capital_max_median": 1493.1,
+     "proba_palier_sur_la_periode": {
+      "500": 0.9494,
+      "1000": 0.7904,
+      "5000": 0.1121,
+      "10000": 0.0453,
+      "50000": 0.0047,
+      "100000": 0.0,
+      "1000000": 0.0
+     }
+    },
+    {
+     "bloc": 10,
+     "stationnaire": false,
+     "reps": 10000,
+     "bilan_p05": -5052.1,
+     "bilan_median": -3397.2,
+     "bilan_p95": -1574.9,
+     "proba_bilan_positif": 0.0017,
+     "parcours_median": 84.0,
+     "capital_max_median": 1493.1,
+     "proba_palier_sur_la_periode": {
+      "500": 0.9349,
+      "1000": 0.8498,
+      "5000": 0.0564,
+      "10000": 0.0212,
+      "50000": 0.0018,
+      "100000": 0.0,
+      "1000000": 0.0
+     }
+    },
+    {
+     "bloc": 10,
+     "stationnaire": true,
+     "reps": 10000,
+     "bilan_p05": -4959.6,
+     "bilan_median": -3398.5,
+     "bilan_p95": -1740.4,
+     "proba_bilan_positif": 0.0019,
+     "parcours_median": 84.0,
+     "capital_max_median": 1493.1,
+     "proba_palier_sur_la_periode": {
+      "500": 0.945,
+      "1000": 0.8799,
+      "5000": 0.0569,
+      "10000": 0.0222,
+      "50000": 0.0028,
+      "100000": 0.0004,
+      "1000000": 0.0001
+     }
+    }
+   ],
+   "C_ev": [
+    {
+     "bloc": 5,
+     "stationnaire": false,
+     "reps": 10000,
+     "bilan_p05": -3730.5,
+     "bilan_median": -1756.6,
+     "bilan_p95": 156.4,
+     "proba_bilan_positif": 0.065,
+     "parcours_median": 84.0,
+     "capital_max_median": 762.6,
+     "proba_palier_sur_la_periode": {
+      "500": 0.7825,
+      "1000": 0.4113,
+      "5000": 0.045,
+      "10000": 0.0162,
+      "50000": 0.0,
+      "100000": 0.0,
+      "1000000": 0.0
+     }
+    },
+    {
+     "bloc": 10,
+     "stationnaire": false,
+     "reps": 10000,
+     "bilan_p05": -3316.3,
+     "bilan_median": -1780.7,
+     "bilan_p95": -215.2,
+     "proba_bilan_positif": 0.0293,
+     "parcours_median": 84.0,
+     "capital_max_median": 509.2,
+     "proba_palier_sur_la_periode": {
+      "500": 0.7344,
+      "1000": 0.2335,
+      "5000": 0.0231,
+      "10000": 0.0084,
+      "50000": 0.0,
+      "100000": 0.0,
+      "1000000": 0.0
+     }
+    },
+    {
+     "bloc": 10,
+     "stationnaire": true,
+     "reps": 10000,
+     "bilan_p05": -3209.8,
+     "bilan_median": -1778.2,
+     "bilan_p95": -324.2,
+     "proba_bilan_positif": 0.0244,
+     "parcours_median": 84.0,
+     "capital_max_median": 509.2,
+     "proba_palier_sur_la_periode": {
+      "500": 0.7157,
+      "1000": 0.2116,
+      "5000": 0.0226,
+      "10000": 0.0088,
+      "50000": 0.0007,
+      "100000": 0.0003,
+      "1000000": 0.0
+     }
+    }
+   ]
+  }
+ },
+ "nb_configurations": {
+  "groupes": 6,
+  "comparaisons_appariees_par_echantillon": 9,
+  "contre_tests_par_echantillon": "≈ 30 × 4 règles",
+  "echantillons": 4
+ },
+ "secondes": 201
+}

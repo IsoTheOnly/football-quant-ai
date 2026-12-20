@@ -44,3 +44,17 @@ def test_ticket_respecte_cote_minimale_et_un_match_par_ticket():
     legs = [(0, "1N2", 0, 1.5, 0.6, 0, 0.6, True), (0, "1N2", 1, 4.0, 0.25, 0, 0.25, False), (1, "1N2", 0, 1.4, 0.65, 0, 0.65, True)]
     t = sim.best_ticket(legs, r)
     assert np.prod([x[3] for x in t]) >= 2 and len({x[0] for x in t}) == len(t)
+
+
+def test_groupe_B_exactement_deux_selections():
+    r = sim.Rule("B", "B", pmin=0.0, max_legs=2, min_legs=2)
+    legs = [(0, "1N2", 0, 2.5, 0.42, 0, 0.42, True), (1, "1N2", 0, 1.3, 0.75, 0, 0.75, True), (2, "1N2", 0, 1.6, 0.6, 0, 0.6, False)]
+    t = sim.best_ticket(legs, r)
+    assert len(t) == 2 and np.prod([x[3] for x in t]) >= 2
+
+
+def test_groupe_A_un_seul_match():
+    r = sim.Rule("A", "A", pmin=0.0, max_legs=1)
+    legs = [(0, "1N2", 0, 1.5, 0.6, 0, 0.6, True), (1, "1N2", 0, 1.4, 0.65, 0, 0.65, True), (2, "1N2", 2, 2.2, 0.43, 0, 0.43, True)]
+    t = sim.best_ticket(legs, r)
+    assert len(t) == 1 and t[0][3] >= 2

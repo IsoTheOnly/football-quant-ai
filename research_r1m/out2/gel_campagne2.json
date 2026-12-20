@@ -1,0 +1,222 @@
+{
+ "critere": "espérance moyenne à la clôture (Pinnacle sinon consensus hors Pinnacle), comparaisons appariées par créneau, Holm",
+ "date": "2026-12-20T19:43:01",
+ "echantillons_independants": {
+  "I1": "7 championnats, 2021-22 et 2022-23",
+  "I2": "10 autres championnats, 2023-24 à 2025-26"
+ },
+ "exploratoire": "7 championnats 2025-26 (déjà consulté)",
+ "graine": 20261221,
+ "groupes": {
+  "A_ev": {
+   "books": [
+    "B365",
+    "BW",
+    "WH"
+   ],
+   "delay_h": 0.0,
+   "drop_frac": 0.0,
+   "edge_min": null,
+   "ev_min": null,
+   "haircut_post": 0.0,
+   "haircut_pre": 0.0,
+   "hi": 1000000000.0,
+   "id": "A_ev",
+   "k_lcb": 0.0,
+   "leg_hi": 1000000000.0,
+   "leg_lo": 1.01,
+   "lo": 2.0,
+   "markets": [
+    "1N2",
+    "OU"
+   ],
+   "max_legs": 1,
+   "min_legs": 1,
+   "name": "A — exactement 1 sélection, espérance maximale",
+   "objective": "ev",
+   "p_over": 0.0,
+   "pmin": 0.3,
+   "prob": "shin",
+   "random_pick": false,
+   "state_rule": null,
+   "synthetic_dc": false,
+   "use_close_probs": false
+  },
+  "A_p": {
+   "books": [
+    "B365",
+    "BW",
+    "WH"
+   ],
+   "delay_h": 0.0,
+   "drop_frac": 0.0,
+   "edge_min": null,
+   "ev_min": null,
+   "haircut_post": 0.0,
+   "haircut_pre": 0.0,
+   "hi": 1000000000.0,
+   "id": "A_p",
+   "k_lcb": 0.0,
+   "leg_hi": 1000000000.0,
+   "leg_lo": 1.01,
+   "lo": 2.0,
+   "markets": [
+    "1N2",
+    "OU"
+   ],
+   "max_legs": 1,
+   "min_legs": 1,
+   "name": "A — exactement 1 sélection, chance maximale",
+   "objective": "p",
+   "p_over": 0.0,
+   "pmin": 0.3,
+   "prob": "prop",
+   "random_pick": false,
+   "state_rule": null,
+   "synthetic_dc": false,
+   "use_close_probs": false
+  },
+  "B_ev": {
+   "books": [
+    "B365",
+    "BW",
+    "WH"
+   ],
+   "delay_h": 0.0,
+   "drop_frac": 0.0,
+   "edge_min": null,
+   "ev_min": null,
+   "haircut_post": 0.0,
+   "haircut_pre": 0.0,
+   "hi": 1000000000.0,
+   "id": "B_ev",
+   "k_lcb": 0.0,
+   "leg_hi": 1000000000.0,
+   "leg_lo": 1.01,
+   "lo": 2.0,
+   "markets": [
+    "1N2",
+    "OU"
+   ],
+   "max_legs": 2,
+   "min_legs": 2,
+   "name": "B — exactement 2 sélections, espérance maximale",
+   "objective": "ev",
+   "p_over": 0.0,
+   "pmin": 0.3,
+   "prob": "shin",
+   "random_pick": false,
+   "state_rule": null,
+   "synthetic_dc": false,
+   "use_close_probs": false
+  },
+  "B_p": {
+   "books": [
+    "B365",
+    "BW",
+    "WH"
+   ],
+   "delay_h": 0.0,
+   "drop_frac": 0.0,
+   "edge_min": null,
+   "ev_min": null,
+   "haircut_post": 0.0,
+   "haircut_pre": 0.0,
+   "hi": 1000000000.0,
+   "id": "B_p",
+   "k_lcb": 0.0,
+   "leg_hi": 1000000000.0,
+   "leg_lo": 1.01,
+   "lo": 2.0,
+   "markets": [
+    "1N2",
+    "OU"
+   ],
+   "max_legs": 2,
+   "min_legs": 2,
+   "name": "B — exactement 2 sélections, chance maximale",
+   "objective": "p",
+   "p_over": 0.0,
+   "pmin": 0.3,
+   "prob": "prop",
+   "random_pick": false,
+   "state_rule": null,
+   "synthetic_dc": false,
+   "use_close_probs": false
+  },
+  "C_ev": {
+   "books": [
+    "B365",
+    "BW",
+    "WH"
+   ],
+   "delay_h": 0.0,
+   "drop_frac": 0.0,
+   "edge_min": null,
+   "ev_min": null,
+   "haircut_post": 0.0,
+   "haircut_pre": 0.0,
+   "hi": 1000000000.0,
+   "id": "C_ev",
+   "k_lcb": 0.0,
+   "leg_hi": 1000000000.0,
+   "leg_lo": 1.01,
+   "lo": 2.0,
+   "markets": [
+    "1N2",
+    "OU"
+   ],
+   "max_legs": 2,
+   "min_legs": 1,
+   "name": "C — 1 ou 2 sélections, espérance maximale",
+   "objective": "ev",
+   "p_over": 0.0,
+   "pmin": 0.3,
+   "prob": "shin",
+   "random_pick": false,
+   "state_rule": null,
+   "synthetic_dc": false,
+   "use_close_probs": false
+  },
+  "C_p": {
+   "books": [
+    "B365",
+    "BW",
+    "WH"
+   ],
+   "delay_h": 0.0,
+   "drop_frac": 0.0,
+   "edge_min": null,
+   "ev_min": null,
+   "haircut_post": 0.0,
+   "haircut_pre": 0.0,
+   "hi": 1000000000.0,
+   "id": "C_p",
+   "k_lcb": 0.0,
+   "leg_hi": 1000000000.0,
+   "leg_lo": 1.01,
+   "lo": 2.0,
+   "markets": [
+    "1N2",
+    "OU"
+   ],
+   "max_legs": 2,
+   "min_legs": 1,
+   "name": "C — 1 ou 2 sélections, chance maximale",
+   "objective": "p",
+   "p_over": 0.0,
+   "pmin": 0.3,
+   "prob": "prop",
+   "random_pick": false,
+   "state_rule": null,
+   "synthetic_dc": false,
+   "use_close_probs": false
+  }
+ },
+ "hypotheses": {
+  "H1": "À créneau égal, un ticket à 2 sélections a une espérance à la clôture inférieure à un ticket à 1 sélection (comparaison appariée A vs B, chance maximale et espérance maximale).",
+  "H2": "À cote totale et marge cumulée égales, le nombre de sélections n'a pas d'effet propre sur l'espérance (coefficient « deux sélections » nul dans la régression contrôlée).",
+  "H3": "La chance jointe de deux matchs distincts est le produit des chances (rapport observé/attendu = 1).",
+  "H4": "Le groupe C (1 ou 2) choisit presque toujours 1 sélection et ne diffère pas de A."
+ }
+}

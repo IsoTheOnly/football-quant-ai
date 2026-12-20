@@ -1,0 +1,9 @@
+piste,hypothese,methode,resultat,incertitude,decision,justification
+Audit campagne 1,Les résultats publiés sont reproductibles et cohérents,"rejeu, comparaison exports/rapport",identiques,—,validé,voir section 1
+Affirmation cote 2,La cote 2 est la plus défavorable,calcul exact sur grille 2–12,vrai à espérance égale et cote constante ; non monotone,analytique,reformulée,ne vaut pas « systématiquement »
+H1,B moins bon que A à créneau égal,"comparaison appariée, 2 objectifs, 3 bandes de cote, Holm","B moins bon dans 15 cas sur 15 hors développement, 12 significatifs après Holm",IC excluant 0 la plupart du temps,confirmée,
+H2,Pas d'effet propre à cote et marge égales,régression sur l'univers de candidats,coefficient 0 à +1 point,IC serré,confirmée,l'effet est la marge
+H3,Indépendance des matchs distincts,observé/attendu par sous-groupe,≈ 1 partout ; 2 écarts isolés non répliqués,IC contenant 1 sur les échantillons indépendants,conservée,
+H4,C ≈ A,comparaison appariée,différence ≈ 0,non significative,confirmée,l'optimum est presque toujours un simple
+Calibration des doubles,Les erreurs s'amplifient,écart de calibration par tranche,pas d'amplification,—,rejetée,
+Marchés,1N2 et plus/moins diffèrent,marge et espérance des candidats,proches,—,pas de différence utile,double chance et BTTS non disponibles

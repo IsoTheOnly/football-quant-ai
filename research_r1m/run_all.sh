@@ -11,4 +11,6 @@ python3 -m r1m.step_models        # modèles et variables, développement
 python3 -m r1m.campaign           # règles de tickets, gel SHA-256, test unique 2025-26, parcours, bootstrap, contre-tests
 python3 -m r1m.step_models_test   # modèles figés évalués sur 2025-26
 python3 -m r1m.report             # rapport PDF et exports
+python3 -m r1m.campaign2         # campagne complémentaire : une ou deux sélections
+python3 -m r1m.report2
 python3 -m pytest -q tests

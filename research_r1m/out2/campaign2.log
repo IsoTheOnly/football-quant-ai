@@ -1,0 +1,57 @@
+19:42:37 audit de la campagne 1
+/home/claude/football-quant-ai/research_r1m/r1m/campaign2.py:48: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(st, 0)
+/home/claude/football-quant-ai/research_r1m/r1m/campaign2.py:48: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(st, 0)
+19:42:43 univers de tickets candidats (développement)
+19:42:49 dev A_p 302 -0.0353
+19:42:49 dev B_p 232 -0.0629
+19:42:49 dev C_p 300 -0.0351
+19:42:49 dev A_ev 288 -0.013
+19:42:50 dev B_ev 228 -0.0155
+19:42:50 dev C_ev 278 -0.0129
+19:43:01 GEL 54b03808cdbff9fe83830716330bcf08f2c05091ce837da54b1c2d1342aad37e
+/home/claude/football-quant-ai/research_r1m/r1m/data.py:86: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  m[f"o_{b}_{k}_{i}"] = _num(raw[c])
+/home/claude/football-quant-ai/research_r1m/r1m/data.py:93: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  m[f"ou_{b}_{k}_0"], m[f"ou_{b}_{k}_1"] = _num(raw[x]), _num(raw[y])
+/home/claude/football-quant-ai/research_r1m/r1m/data.py:94: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  m["collect"] = pd.to_datetime([collection_time(k.to_pydatetime()) for k in m["ko"]], utc=True)
+/home/claude/football-quant-ai/research_r1m/r1m/data.py:96: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  m["mid"] = np.arange(len(m))
+/home/claude/football-quant-ai/research_r1m/r1m/campaign2.py:48: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(st, 0)
+/home/claude/football-quant-ai/research_r1m/r1m/sim.py:95: RuntimeWarning: invalid value encountered in cast
+  self.res = m.res.to_numpy().astype(int); self.goals = (m.fthg + m.ftag).to_numpy()
+/home/claude/football-quant-ai/research_r1m/r1m/audit.py:47: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  monthly = t.assign(m=t.ko.dt.strftime("%Y-%m"), pre=ps_pre, cl=ps_cl).groupby("m")[["pre", "cl"]].mean().round(3)
+19:43:04 échantillon I1 (7 championnats, 2021-23)
+19:43:08 I1 (7 championnats, 2021-23) A_p 310 -0.029
+19:43:09 I1 (7 championnats, 2021-23) B_p 244 -0.0618
+19:43:09 I1 (7 championnats, 2021-23) C_p 311 -0.0308
+19:43:09 I1 (7 championnats, 2021-23) A_ev 302 -0.0112
+19:43:10 I1 (7 championnats, 2021-23) B_ev 238 -0.0217
+19:43:10 I1 (7 championnats, 2021-23) C_ev 298 -0.0084
+19:44:01 échantillon I2 (10 autres championnats, 2023-26)
+19:44:10 I2 (10 autres championnats, 2023-26) A_p 548 -0.044
+19:44:10 I2 (10 autres championnats, 2023-26) B_p 389 -0.0801
+19:44:11 I2 (10 autres championnats, 2023-26) C_p 544 -0.0438
+19:44:11 I2 (10 autres championnats, 2023-26) A_ev 536 -0.0116
+19:44:12 I2 (10 autres championnats, 2023-26) B_ev 400 -0.0151
+19:44:12 I2 (10 autres championnats, 2023-26) C_ev 525 -0.0112
+19:45:34 échantillon Exploratoire (7 championnats, 2025-26)
+19:45:36 Exploratoire (7 championnats, 2025-26) A_p 152 -0.0412
+19:45:36 Exploratoire (7 championnats, 2025-26) B_p 121 -0.0755
+19:45:36 Exploratoire (7 championnats, 2025-26) C_p 154 -0.0408
+19:45:36 Exploratoire (7 championnats, 2025-26) A_ev 140 -0.0163
+19:45:37 Exploratoire (7 championnats, 2025-26) B_ev 114 -0.0427
+19:45:37 Exploratoire (7 championnats, 2025-26) C_ev 135 -0.0249
+/home/claude/football-quant-ai/research_r1m/r1m/sim.py:325: RuntimeWarning: Mean of empty slice
+  "ev_avant_match_pinnacle": round(float(np.nanmean(df.pfair_pre * o - 1)), 4),
+/home/claude/football-quant-ai/research_r1m/r1m/sim.py:325: RuntimeWarning: Mean of empty slice
+  "ev_avant_match_pinnacle": round(float(np.nanmean(df.pfair_pre * o - 1)), 4),
+/home/claude/football-quant-ai/research_r1m/r1m/sim.py:325: RuntimeWarning: Mean of empty slice
+  "ev_avant_match_pinnacle": round(float(np.nanmean(df.pfair_pre * o - 1)), 4),
+/home/claude/football-quant-ai/research_r1m/r1m/sim.py:325: RuntimeWarning: Mean of empty slice
+  "ev_avant_match_pinnacle": round(float(np.nanmean(df.pfair_pre * o - 1)), 4),
+19:45:58 fin 201 s

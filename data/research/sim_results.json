@@ -1,0 +1,8033 @@
+{
+ "protocole": {
+  "appr": "2023-07 → 2024-06",
+  "valid": "2024-07 → 2025-06",
+  "test": "2025-07 → 2026-06 (ouvert une seule fois, après gel)",
+  "kappa": 0.5,
+  "critere": "fixé avant le test : espérance moyenne des tickets à la cote juste de clôture (Pinnacle, Betfair après janvier 2026), au moins 60 tickets sur les deux années ; départage : rendement réalisé"
+ },
+ "dev": {
+  "B0": {
+   "name": "Baseline actuelle (favoris nets ≥ 60 %, cote ≤ 1,60 par sélection)",
+   "tickets": 190,
+   "gagnes": 92,
+   "attendusModele": 87.479,
+   "attendusMarche": 84.02,
+   "taux": 0.484,
+   "coteMoy": 2.079,
+   "selMoy": 2.163,
+   "roiTicket": 0.008,
+   "roiIC": [
+    -0.117,
+    0.162
+   ],
+   "evAvantMatch": -0.081,
+   "evCloture": -0.069,
+   "evClotureIC": [
+    -0.077,
+    -0.058
+   ],
+   "parcours": {
+    "tickets": 190,
+    "runs": 99,
+    "safesFull": 5,
+    "safe": 9226.67,
+    "injected": 9900,
+    "capitalEnd": 100,
+    "net": -573.33,
+    "roi": -0.06,
+    "peak": 1337.44,
+    "bestStreak": 7,
+    "milestones": {
+     "500": 1,
+     "1000": 1,
+     "5000": 0,
+     "10000": 0,
+     "50000": 0,
+     "100000": 0,
+     "1000000": 0
+    }
+   }
+  },
+  "B1": {
+   "name": "Version des parcours 1 à 3 (chance ≥ 40 %, cote ≤ 50 par sélection)",
+   "tickets": 229,
+   "gagnes": 114,
+   "attendusModele": 108.88,
+   "attendusMarche": 107.362,
+   "taux": 0.498,
+   "coteMoy": 2.067,
+   "selMoy": 1.157,
+   "roiTicket": 0.025,
+   "roiIC": [
+    -0.091,
+    0.165
+   ],
+   "evAvantMatch": -0.032,
+   "evCloture": -0.027,
+   "evClotureIC": [
+    -0.038,
+    -0.019
+   ],
+   "parcours": {
+    "tickets": 229,
+    "runs": 116,
+    "safesFull": 5,
+    "safe": 11108.38,
+    "injected": 11600,
+    "capitalEnd": 103.03,
+    "net": -388.59,
+    "roi": -0.03,
+    "peak": 1204.73,
+    "bestStreak": 7,
+    "milestones": {
+     "500": 3,
+     "1000": 1,
+     "5000": 0,
+     "10000": 0,
+     "50000": 0,
+     "100000": 0,
+     "1000000": 0
+    }
+   }
+  },
+  "M0": {
+   "name": "Baseline, probabilités du marché seul (sans le modèle)",
+   "tickets": 188,
+   "gagnes": 91,
+   "attendusModele": 84.52,
+   "attendusMarche": 84.52,
+   "taux": 0.484,
+   "coteMoy": 2.073,
+   "selMoy": 2.059,
+   "roiTicket": 0.004,
+   "roiIC": [
+    -0.16,
+    0.167
+   ],
+   "evAvantMatch": -0.069,
+   "evCloture": -0.065,
+   "evClotureIC": [
+    -0.072,
+    -0.057
+   ],
+   "parcours": {
+    "tickets": 188,
+    "runs": 98,
+    "safesFull": 5,
+    "safe": 8830.47,
+    "injected": 9800,
+    "capitalEnd": 102.51,
+    "net": -867.02,
+    "roi": -0.09,
+    "peak": 5137.14,
+    "bestStreak": 9,
+    "milestones": {
+     "500": 1,
+     "1000": 1,
+     "5000": 1,
+     "10000": 0,
+     "50000": 0,
+     "100000": 0,
+     "1000000": 0
+    }
+   }
+  },
+  "L1": {
+   "name": "Baseline limitée à 1 sélection(s)",
+   "fam": "L",
+   "tickets": 241,
+   "gagnes": 120,
+   "attendusModele": 114.263,
+   "attendusMarche": 113.376,
+   "taux": 0.498,
+   "coteMoy": 2.069,
+   "selMoy": 1,
+   "roiTicket": 0.025,
+   "roiIC": [
+    -0.123,
+    0.146
+   ],
+   "evAvantMatch": -0.029,
+   "evCloture": -0.025,
+   "evClotureIC": [
+    -0.034,
+    -0.016
+   ],
+   "parcours": {
+    "tickets": 241,
+    "runs": 122,
+    "safesFull": 8,
+    "safe": 11143.2,
+    "injected": 12200,
+    "capitalEnd": 103.03,
+    "net": -953.77,
+    "roi": -0.08,
+    "peak": 1311.76,
+    "bestStreak": 7,
+    "milestones": {
+     "500": 3,
+     "1000": 2,
+     "5000": 0,
+     "10000": 0,
+     "50000": 0,
+     "100000": 0,
+     "1000000": 0
+    }
+   }
+  },
+  "L2": {
+   "name": "Baseline limitée à 2 sélection(s)",
+   "fam": "L",
+   "tickets": 228,
+   "gagnes": 119,
+   "attendusModele": 108.663,
+   "attendusMarche": 107.083,
+   "taux": 0.522,
+   "coteMoy": 2.062,
+   "selMoy": 1.197,
+   "roiTicket": 0.074,
+   "roiIC": [
+    -0.034,
+    0.231
+   ],
+   "evAvantMatch": -0.033,
+   "evCloture": -0.025,
+   "evClotureIC": [
+    -0.034,
+    -0.016
+   ],
+   "parcours": {
+    "tickets": 228,
+    "runs": 110,
+    "safesFull": 9,
+    "safe": 11451.62,
+    "injected": 11000,
+    "capitalEnd": 103.03,
+    "net": 554.65,
+    "roi": 0.05,
+    "peak": 1204.73,
+    "bestStreak": 7,
+    "milestones": {
+     "500": 3,
+     "1000": 1,
+     "5000": 0,
+     "10000": 0,
+     "50000": 0,
+     "100000": 0,
+     "1000000": 0
+    }
+   }
+  },
+  "L3": {
+   "name": "Baseline limitée à 3 sélection(s)",
+   "fam": "L",
+   "tickets": 229,
+   "gagnes": 120,
+   "attendusModele": 109.264,
+   "attendusMarche": 107.753,
+   "taux": 0.524,
+   "coteMoy": 2.058,
+   "selMoy": 1.188,
+   "roiTicket": 0.077,
+   "roiIC": [
+    -0.042,
+    0.191
+   ],
+   "evAvantMatch": -0.033,
+   "evCloture": -0.025,
+   "evClotureIC": [
+    -0.036,
+    -0.017
+   ],
+   "parcours": {
+    "tickets": 229,
+    "runs": 110,
+    "safesFull": 8,
+    "safe": 11564.39,
+    "injected": 11000,
+    "capitalEnd": 103.03,
+    "net": 667.42,
+    "roi": 0.06,
+    "peak": 1204.73,
+    "bestStreak": 7,
+    "milestones": {
+     "500": 3,
+     "1000": 1,
+     "5000": 0,
+     "10000": 0,
+     "50000": 0,
+     "100000": 0,
+     "1000000": 0
+    }
+   }
+  },
+  "E0_1.6_0.3": {
+   "name": "Bons prix : cote ≥ cote juste +0 %, cote ≤ 1.6, chance ≥ 30 %",
+   "fam": "E",
+   "tickets": 0,
+   "gagnes": 0,
+   "attendusModele": 0,
+   "attendusMarche": 0,
+   "taux": null,
+   "coteMoy": null,
+   "selMoy": null,
+   "roiTicket": null,
+   "roiIC": null,
+   "evAvantMatch": null,
+   "evCloture": null,
+   "evClotureIC": null,
+   "parcours": {
+    "tickets": 0,
+    "runs": 1,
+    "safesFull": 0,
+    "safe": 0,
+    "injected": 100,
+    "capitalEnd": 100,
+    "net": 0,
+    "roi": 0,
+    "peak": 100,
+    "bestStreak": 0,
+    "milestones": {
+     "500": 0,
+     "1000": 0,
+     "5000": 0,
+     "10000": 0,
+     "50000": 0,
+     "100000": 0,
+     "1000000": 0
+    }
+   }
+  },
+  "E0_1.6_0.45": {
+   "name": "Bons prix : cote ≥ cote juste +0 %, cote ≤ 1.6, chance ≥ 45 %",
+   "fam": "E",
+   "tickets": 0,
+   "gagnes": 0,
+   "attendusModele": 0,
+   "attendusMarche": 0,
+   "taux": null,
+   "coteMoy": null,
+   "selMoy": null,
+   "roiTicket": null,
+   "roiIC": null,
+   "evAvantMatch": null,
+   "evCloture": null,
+   "evClotureIC": null,
+   "parcours": {
+    "tickets": 0,
+    "runs": 1,
+    "safesFull": 0,
+    "safe": 0,
+    "injected": 100,
+    "capitalEnd": 100,
+    "net": 0,
+    "roi": 0,
+    "peak": 100,
+    "bestStreak": 0,
+    "milestones": {
+     "500": 0,
+     "1000": 0,
+     "5000": 0,
+     "10000": 0,
+     "50000": 0,
+     "100000": 0,
+     "1000000": 0
+    }
+   }
+  },
+  "E0_1.6_0.6": {
+   "name": "Bons prix : cote ≥ cote juste +0 %, cote ≤ 1.6, chance ≥ 60 %",
+   "fam": "E",
+   "tickets": 0,
+   "gagnes": 0,
+   "attendusModele": 0,
+   "attendusMarche": 0,
+   "taux": null,
+   "coteMoy": null,
+   "selMoy": null,
+   "roiTicket": null,
+   "roiIC": null,
+   "evAvantMatch": null,
+   "evCloture": null,
+   "evClotureIC": null,
+   "parcours": {
+    "tickets": 0,
+    "runs": 1,
+    "safesFull": 0,
+    "safe": 0,
+    "injected": 100,
+    "capitalEnd": 100,
+    "net": 0,
+    "roi": 0,
+    "peak": 100,
+    "bestStreak": 0,
+    "milestones": {
+     "500": 0,
+     "1000": 0,
+     "5000": 0,
+     "10000": 0,
+     "50000": 0,
+     "100000": 0,
+     "1000000": 0
+    }
+   }
+  },
+  "E0_2.5_0.3": {
+   "name": "Bons prix : cote ≥ cote juste +0 %, cote ≤ 2.5, chance ≥ 30 %",
+   "fam": "E",
+   "tickets": 18,
+   "gagnes": 8,
+   "attendusModele": 7.888,
+   "attendusMarche": 7.794,
+   "taux": 0.444,
+   "coteMoy": 2.358,
+   "selMoy": 1.111,
+   "roiTicket": 0.018,
+   "roiIC": [
+    -0.497,
+    0.544
+   ],
+   "evAvantMatch": 0.007,
+   "evCloture": 0.008,
+   "evClotureIC": [
+    -0.021,
+    0.038
+   ],
+   "parcours": {
+    "tickets": 18,
+    "runs": 11,
+    "safesFull": 0,
+    "safe": 975.22,
+    "injected": 1100,
+    "capitalEnd": 110,
+    "net": -14.78,
+    "roi": -0.01,
+    "peak": 139.94,
+    "bestStreak": 3,
+    "milestones": {
+     "500": 0,
+     "1000": 0,
+     "5000": 0,
+     "10000": 0,
+     "50000": 0,
+     "100000": 0,
+     "1000000": 0
+    }
+   }
+  },
+  "E0_2.5_0.45": {
+   "name": "Bons prix : cote ≥ cote juste +0 %, cote ≤ 2.5, chance ≥ 45 %",
+   "fam": "E",
+   "tickets": 10,
+   "gagnes": 4,
+   "attendusModele": 4.484,
+   "attendusMarche": 4.413,
+   "taux": 0.4,
+   "coteMoy": 2.335,
+   "selMoy": 1.2,
+   "roiTicket": -0.121,
+   "roiIC": [
+    -0.78,
+    0.549
+   ],
+   "evAvantMatch": 0.007,
+   "evCloture": 0,
+   "evClotureIC": [
+    -0.03,
+    0.03
+   ],
+   "parcours": {
+    "tickets": 10,
+    "runs": 7,
+    "safesFull": 0,
+    "safe": 445.1,
+    "injected": 700,
+    "capitalEnd": 110,
+    "net": -144.9,
+    "roi": -0.21,
+    "peak": 117.6,
+    "bestStreak": 2,
+    "milestones": {
+     "500": 0,
+     "1000": 0,
+     "5000": 0,
+     "10000": 0,
+     "50000": 0,
+     "100000": 0,
+     "1000000": 0
+    }
+   }
+  },
+  "E0_2.5_0.6": {
+   "name": "Bons prix : cote ≥ cote juste +0 %, cote ≤ 2.5, chance ≥ 60 %",
+   "fam": "E",
+   "tickets": 0,
+   "gagnes": 0,
+   "attendusModele": 0,
+   "attendusMarche": 0,
+   "taux": null,
+   "coteMoy": null,
+   "selMoy": null,
+   "roiTicket": null,
+   "roiIC": null,
+   "evAvantMatch": null,
+   "evCloture": null,
+   "evClotureIC": null,
+   "parcours": {
+    "tickets": 0,
+    "runs": 1,
+    "safesFull": 0,
+    "safe": 0,
+    "injected": 100,
+    "capitalEnd": 100,
+    "net": 0,
+    "roi": 0,
+    "peak": 100,
+    "bestStreak": 0,
+    "milestones": {
+     "500": 0,
+     "1000": 0,
+     "5000": 0,
+     "10000": 0,
+     "50000": 0,
+     "100000": 0,
+     "1000000": 0
+    }
+   }
+  },
+  "E0_5_0.3": {
+   "name": "Bons prix : cote ≥ cote juste +0 %, cote ≤ 5, chance ≥ 30 %",
+   "fam": "E",
+   "tickets": 48,
+   "gagnes": 20,
+   "attendusModele": 17.771,
+   "attendusMarche": 17.957,
+   "taux": 0.417,
+   "coteMoy": 2.826,
+   "selMoy": 1.042,
+   "roiTicket": 0.191,
+   "roiIC": [
+    -0.256,
+    0.648
+   ],
+   "evAvantMatch": 0.038,
+   "evCloture": 0.007,
+   "evClotureIC": [
+    -0.015,
+    0.031
+   ],
+   "parcours": {
+    "tickets": 48,
+    "runs": 29,
+    "safesFull": 2,
+    "safe": 2462.65,
+    "injected": 2900,
+    "capitalEnd": 6624,
+    "net": 6186.65,
+    "roi": 2.13,
+    "peak": 6624,
+    "bestStreak": 5,
+    "milestones": {
+     "500": 1,
+     "1000": 1,
+     "5000": 1,
+     "10000": 0,
+     "50000": 0,
+     "100000": 0,
+     "1000000": 0
+    }
+   }
+  },
+  "E0_5_0.45": {
+   "name": "Bons prix : cote ≥ cote juste +0 %, cote ≤ 5, chance ≥ 45 %",
+   "fam": "E",
+   "tickets": 11,
+   "gagnes": 5,
+   "attendusModele": 4.96,
+   "attendusMarche": 4.888,
+   "taux": 0.455,
+   "coteMoy": 2.577,
+   "selMoy": 1.182,
+   "roiTicket": 0.254,
+   "roiIC": [
+    -0.605,
+    1.226
+   ],
+   "evAvantMatch": 0.132,
+   "evCloture": -0.024,
+   "evClotureIC": [
+    -0.086,
+    0.021
+   ],
+   "parcours": {
+    "tickets": 11,
+    "runs": 7,
+    "safesFull": 0,
+    "safe": 720.1,
+    "injected": 700,
+    "capitalEnd": 275,
+    "net": 295.1,
+    "roi": 0.42,
+    "peak": 275,
+    "bestStreak": 2,
+    "milestones": {
+     "500": 0,
+     "1000": 0,
+     "5000": 0,
+     "10000": 0,
+     "50000": 0,
+     "100000": 0,
+     "1000000": 0
+    }
+   }
+  },
+  "E0_5_0.6": {
+   "name": "Bons prix : cote ≥ cote juste +0 %, cote ≤ 5, chance ≥ 60 %",
+   "fam": "E",
+   "tickets": 0,
+   "gagnes": 0,
+   "attendusModele": 0,
+   "attendusMarche": 0,
+   "taux": null,
+   "coteMoy": null,
+   "selMoy": null,
+   "roiTicket": null,
+   "roiIC": null,
+   "evAvantMatch": null,
+   "evCloture": null,
+   "evClotureIC": null,
+   "parcours": {
+    "tickets": 0,
+    "runs": 1,
+    "safesFull": 0,
+    "safe": 0,
+    "injected": 100,
+    "capitalEnd": 100,
+    "net": 0,
+    "roi": 0,
+    "peak": 100,
+    "bestStreak": 0,
+    "milestones": {
+     "500": 0,
+     "1000": 0,
+     "5000": 0,
+     "10000": 0,
+     "50000": 0,
+     "100000": 0,
+     "1000000": 0
+    }
+   }
+  },
+  "E0.01_1.6_0.3": {
+   "name": "Bons prix : cote ≥ cote juste +1 %, cote ≤ 1.6, chance ≥ 30 %",
+   "fam": "E",
+   "tickets": 0,
+   "gagnes": 0,
+   "attendusModele": 0,
+   "attendusMarche": 0,
+   "taux": null,
+   "coteMoy": null,
+   "selMoy": null,
+   "roiTicket": null,
+   "roiIC": null,
+   "evAvantMatch": null,
+   "evCloture": null,
+   "evClotureIC": null,
+   "parcours": {
+    "tickets": 0,
+    "runs": 1,
+    "safesFull": 0,
+    "safe": 0,
+    "injected": 100,
+    "capitalEnd": 100,
+    "net": 0,
+    "roi": 0,
+    "peak": 100,
+    "bestStreak": 0,
+    "milestones": {
+     "500": 0,
+     "1000": 0,
+     "5000": 0,
+     "10000": 0,
+     "50000": 0,
+     "100000": 0,
+     "1000000": 0
+    }
+   }
+  },
+  "E0.01_1.6_0.45": {
+   "name": "Bons prix : cote ≥ cote juste +1 %, cote ≤ 1.6, chance ≥ 45 %",
+   "fam": "E",
+   "tickets": 0,
+   "gagnes": 0,
+   "attendusModele": 0,
+   "attendusMarche": 0,
+   "taux": null,
+   "coteMoy": null,
+   "selMoy": null,
+   "roiTicket": null,
+   "roiIC": null,
+   "evAvantMatch": null,
+   "evCloture": null,
+   "evClotureIC": null,
+   "parcours": {
+    "tickets": 0,
+    "runs": 1,
+    "safesFull": 0,
+    "safe": 0,
+    "injected": 100,
+    "capitalEnd": 100,
+    "net": 0,
+    "roi": 0,
+    "peak": 100,
+    "bestStreak": 0,
+    "milestones": {
+     "500": 0,
+     "1000": 0,
+     "5000": 0,
+     "10000": 0,
+     "50000": 0,
+     "100000": 0,
+     "1000000": 0
+    }
+   }
+  },
+  "E0.01_1.6_0.6": {
+   "name": "Bons prix : cote ≥ cote juste +1 %, cote ≤ 1.6, chance ≥ 60 %",
+   "fam": "E",
+   "tickets": 0,
+   "gagnes": 0,
+   "attendusModele": 0,
+   "attendusMarche": 0,
+   "taux": null,
+   "coteMoy": null,
+   "selMoy": null,
+   "roiTicket": null,
+   "roiIC": null,
+   "evAvantMatch": null,
+   "evCloture": null,
+   "evClotureIC": null,
+   "parcours": {
+    "tickets": 0,
+    "runs": 1,
+    "safesFull": 0,
+    "safe": 0,
+    "injected": 100,
+    "capitalEnd": 100,
+    "net": 0,
+    "roi": 0,
+    "peak": 100,
+    "bestStreak": 0,
+    "milestones": {
+     "500": 0,
+     "1000": 0,
+     "5000": 0,
+     "10000": 0,
+     "50000": 0,
+     "100000": 0,
+     "1000000": 0
+    }
+   }
+  },
+  "E0.01_2.5_0.3": {
+   "name": "Bons prix : cote ≥ cote juste +1 %, cote ≤ 2.5, chance ≥ 30 %",
+   "fam": "E",
+   "tickets": 4,
+   "gagnes": 2,
+   "attendusModele": 1.82,
+   "attendusMarche": 1.803,
+   "taux": 0.5,
+   "coteMoy": 2.265,
+   "selMoy": 1,
+   "roiTicket": 0.088,
+   "roiIC": null,
+   "evAvantMatch": 0.019,
+   "evCloture": 0.038,
+   "evClotureIC": null,
+   "parcours": {
+    "tickets": 4,
+    "runs": 3,
+    "safesFull": 0,
+    "safe": 217.5,
+    "injected": 300,
+    "capitalEnd": 110,
+    "net": 27.5,
+    "roi": 0.09,
+    "peak": 110,
+    "bestStreak": 1,
+    "milestones": {
+     "500": 0,
+     "1000": 0,
+     "5000": 0,
+     "10000": 0,
+     "50000": 0,
+     "100000": 0,
+     "1000000": 0
+    }
+   }
+  },
+  "E0.01_2.5_0.45": {
+   "name": "Bons prix : cote ≥ cote juste +1 %, cote ≤ 2.5, chance ≥ 45 %",
+   "fam": "E",
+   "tickets": 3,
+   "gagnes": 2,
+   "attendusModele": 1.404,
+   "attendusMarche": 1.374,
+   "taux": 0.667,
+   "coteMoy": 2.213,
+   "selMoy": 1,
+   "roiTicket": 0.45,
+   "roiIC": null,
+   "evAvantMatch": 0.013,
+   "evCloture": 0.061,
+   "evClotureIC": null,
+   "parcours": {
+    "tickets": 3,
+    "runs": 2,
+    "safesFull": 0,
+    "safe": 217.5,
+    "injected": 200,
+    "capitalEnd": 110,
+    "net": 127.5,
+    "roi": 0.64,
+    "peak": 110,
+    "bestStreak": 1,
+    "milestones": {
+     "500": 0,
+     "1000": 0,
+     "5000": 0,
+     "10000": 0,
+     "50000": 0,
+     "100000": 0,
+     "1000000": 0
+    }
+   }
+  },
+  "E0.01_2.5_0.6": {
+   "name": "Bons prix : cote ≥ cote juste +1 %, cote ≤ 2.5, chance ≥ 60 %",
+   "fam": "E",
+   "tickets": 0,
+   "gagnes": 0,
+   "attendusModele": 0,
+   "attendusMarche": 0,
+   "taux": null,
+   "coteMoy": null,
+   "selMoy": null,
+   "roiTicket": null,
+   "roiIC": null,
+   "evAvantMatch": null,
+   "evCloture": null,
+   "evClotureIC": null,
+   "parcours": {
+    "tickets": 0,
+    "runs": 1,
+    "safesFull": 0,
+    "safe": 0,
+    "injected": 100,
+    "capitalEnd": 100,
+    "net": 0,
+    "roi": 0,
+    "peak": 100,
+    "bestStreak": 0,
+    "milestones": {
+     "500": 0,
+     "1000": 0,
+     "5000": 0,
+     "10000": 0,
+     "50000": 0,
+     "100000": 0,
+     "1000000": 0
+    }
+   }
+  },
+  "E0.01_5_0.3": {
+   "name": "Bons prix : cote ≥ cote juste +1 %, cote ≤ 5, chance ≥ 30 %",
+   "fam": "E",
+   "tickets": 15,
+   "gagnes": 6,
+   "attendusModele": 5.486,
+   "attendusMarche": 5.489,
+   "taux": 0.4,
+   "coteMoy": 3.077,
+   "selMoy": 1,
+   "roiTicket": 0.277,
+   "roiIC": [
+    -0.5,
+    1.203
+   ],
+   "evAvantMatch": 0.116,
+   "evCloture": -0.023,
+   "evClotureIC": [
+    -0.071,
+    0.016
+   ],
+   "parcours": {
+    "tickets": 15,
+    "runs": 10,
+    "safesFull": 0,
+    "safe": 982.5,
+    "injected": 1000,
+    "capitalEnd": 275,
+    "net": 257.5,
+    "roi": 0.26,
+    "peak": 275,
+    "bestStreak": 2,
+    "milestones": {
+     "500": 0,
+     "1000": 0,
+     "5000": 0,
+     "10000": 0,
+     "50000": 0,
+     "100000": 0,
+     "1000000": 0
+    }
+   }
+  },
+  "E0.01_5_0.45": {
+   "name": "Bons prix : cote ≥ cote juste +1 %, cote ≤ 5, chance ≥ 45 %",
+   "fam": "E",
+   "tickets": 4,
+   "gagnes": 3,
+   "attendusModele": 1.879,
+   "attendusMarche": 1.849,
+   "taux": 0.75,
+   "coteMoy": 2.91,
+   "selMoy": 1,
+   "roiTicket": 1.338,
+   "roiIC": null,
+   "evAvantMatch": 0.354,
+   "evCloture": -0.022,
+   "evClotureIC": null,
+   "parcours": {
+    "tickets": 4,
+    "runs": 2,
+    "safesFull": 0,
+    "safe": 492.5,
+    "injected": 200,
+    "capitalEnd": 275,
+    "net": 567.5,
+    "roi": 2.84,
+    "peak": 275,
+    "bestStreak": 2,
+    "milestones": {
+     "500": 0,
+     "1000": 0,
+     "5000": 0,
+     "10000": 0,
+     "50000": 0,
+     "100000": 0,
+     "1000000": 0
+    }
+   }
+  },
+  "E0.01_5_0.6": {
+   "name": "Bons prix : cote ≥ cote juste +1 %, cote ≤ 5, chance ≥ 60 %",
+   "fam": "E",
+   "tickets": 0,
+   "gagnes": 0,
+   "attendusModele": 0,
+   "attendusMarche": 0,
+   "taux": null,
+   "coteMoy": null,
+   "selMoy": null,
+   "roiTicket": null,
+   "roiIC": null,
+   "evAvantMatch": null,
+   "evCloture": null,
+   "evClotureIC": null,
+   "parcours": {
+    "tickets": 0,
+    "runs": 1,
+    "safesFull": 0,
+    "safe": 0,
+    "injected": 100,
+    "capitalEnd": 100,
+    "net": 0,
+    "roi": 0,
+    "peak": 100,
+    "bestStreak": 0,
+    "milestones": {
+     "500": 0,
+     "1000": 0,
+     "5000": 0,
+     "10000": 0,
+     "50000": 0,
+     "100000": 0,
+     "1000000": 0
+    }
+   }
+  },
+  "E0.02_1.6_0.3": {
+   "name": "Bons prix : cote ≥ cote juste +2 %, cote ≤ 1.6, chance ≥ 30 %",
+   "fam": "E",
+   "tickets": 0,
+   "gagnes": 0,
+   "attendusModele": 0,
+   "attendusMarche": 0,
+   "taux": null,
+   "coteMoy": null,
+   "selMoy": null,
+   "roiTicket": null,
+   "roiIC": null,
+   "evAvantMatch": null,
+   "evCloture": null,
+   "evClotureIC": null,
+   "parcours": {
+    "tickets": 0,
+    "runs": 1,
+    "safesFull": 0,
+    "safe": 0,
+    "injected": 100,
+    "capitalEnd": 100,
+    "net": 0,
+    "roi": 0,
+    "peak": 100,
+    "bestStreak": 0,
+    "milestones": {
+     "500": 0,
+     "1000": 0,
+     "5000": 0,
+     "10000": 0,
+     "50000": 0,
+     "100000": 0,
+     "1000000": 0
+    }
+   }
+  },
+  "E0.02_1.6_0.45": {
+   "name": "Bons prix : cote ≥ cote juste +2 %, cote ≤ 1.6, chance ≥ 45 %",
+   "fam": "E",
+   "tickets": 0,
+   "gagnes": 0,
+   "attendusModele": 0,
+   "attendusMarche": 0,
+   "taux": null,
+   "coteMoy": null,
+   "selMoy": null,
+   "roiTicket": null,
+   "roiIC": null,
+   "evAvantMatch": null,
+   "evCloture": null,
+   "evClotureIC": null,
+   "parcours": {
+    "tickets": 0,
+    "runs": 1,
+    "safesFull": 0,
+    "safe": 0,
+    "injected": 100,
+    "capitalEnd": 100,
+    "net": 0,
+    "roi": 0,
+    "peak": 100,
+    "bestStreak": 0,
+    "milestones": {
+     "500": 0,
+     "1000": 0,
+     "5000": 0,
+     "10000": 0,
+     "50000": 0,
+     "100000": 0,
+     "1000000": 0
+    }
+   }
+  },
+  "E0.02_1.6_0.6": {
+   "name": "Bons prix : cote ≥ cote juste +2 %, cote ≤ 1.6, chance ≥ 60 %",
+   "fam": "E",
+   "tickets": 0,
+   "gagnes": 0,
+   "attendusModele": 0,
+   "attendusMarche": 0,
+   "taux": null,
+   "coteMoy": null,
+   "selMoy": null,
+   "roiTicket": null,
+   "roiIC": null,
+   "evAvantMatch": null,
+   "evCloture": null,
+   "evClotureIC": null,
+   "parcours": {
+    "tickets": 0,
+    "runs": 1,
+    "safesFull": 0,
+    "safe": 0,
+    "injected": 100,
+    "capitalEnd": 100,
+    "net": 0,
+    "roi": 0,
+    "peak": 100,
+    "bestStreak": 0,
+    "milestones": {
+     "500": 0,
+     "1000": 0,
+     "5000": 0,
+     "10000": 0,
+     "50000": 0,
+     "100000": 0,
+     "1000000": 0
+    }
+   }
+  },
+  "E0.02_2.5_0.3": {
+   "name": "Bons prix : cote ≥ cote juste +2 %, cote ≤ 2.5, chance ≥ 30 %",
+   "fam": "E",
+   "tickets": 1,
+   "gagnes": 0,
+   "attendusModele": 0.416,
+   "attendusMarche": 0.429,
+   "taux": 0,
+   "coteMoy": 2.42,
+   "selMoy": 1,
+   "roiTicket": -1,
+   "roiIC": null,
+   "evAvantMatch": 0.038,
+   "evCloture": -0.031,
+   "evClotureIC": null,
+   "parcours": {
+    "tickets": 1,
+    "runs": 2,
+    "safesFull": 0,
+    "safe": 0,
+    "injected": 200,
+    "capitalEnd": 100,
+    "net": -100,
+    "roi": -0.5,
+    "peak": 100,
+    "bestStreak": 0,
+    "milestones": {
+     "500": 0,
+     "1000": 0,
+     "5000": 0,
+     "10000": 0,
+     "50000": 0,
+     "100000": 0,
+     "1000000": 0
+    }
+   }
+  },
+  "E0.02_2.5_0.45": {
+   "name": "Bons prix : cote ≥ cote juste +2 %, cote ≤ 2.5, chance ≥ 45 %",
+   "fam": "E",
+   "tickets": 0,
+   "gagnes": 0,
+   "attendusModele": 0,
+   "attendusMarche": 0,
+   "taux": null,
+   "coteMoy": null,
+   "selMoy": null,
+   "roiTicket": null,
+   "roiIC": null,
+   "evAvantMatch": null,
+   "evCloture": null,
+   "evClotureIC": null,
+   "parcours": {
+    "tickets": 0,
+    "runs": 1,
+    "safesFull": 0,
+    "safe": 0,
+    "injected": 100,
+    "capitalEnd": 100,
+    "net": 0,
+    "roi": 0,
+    "peak": 100,
+    "bestStreak": 0,
+    "milestones": {
+     "500": 0,
+     "1000": 0,
+     "5000": 0,
+     "10000": 0,
+     "50000": 0,
+     "100000": 0,
+     "1000000": 0
+    }
+   }
+  },
+  "E0.02_2.5_0.6": {
+   "name": "Bons prix : cote ≥ cote juste +2 %, cote ≤ 2.5, chance ≥ 60 %",
+   "fam": "E",
+   "tickets": 0,
+   "gagnes": 0,
+   "attendusModele": 0,
+   "attendusMarche": 0,
+   "taux": null,
+   "coteMoy": null,
+   "selMoy": null,
+   "roiTicket": null,
+   "roiIC": null,
+   "evAvantMatch": null,
+   "evCloture": null,
+   "evClotureIC": null,
+   "parcours": {
+    "tickets": 0,
+    "runs": 1,
+    "safesFull": 0,
+    "safe": 0,
+    "injected": 100,
+    "capitalEnd": 100,
+    "net": 0,
+    "roi": 0,
+    "peak": 100,
+    "bestStreak": 0,
+    "milestones": {
+     "500": 0,
+     "1000": 0,
+     "5000": 0,
+     "10000": 0,
+     "50000": 0,
+     "100000": 0,
+     "1000000": 0
+    }
+   }
+  },
+  "E0.02_5_0.3": {
+   "name": "Bons prix : cote ≥ cote juste +2 %, cote ≤ 5, chance ≥ 30 %",
+   "fam": "E",
+   "tickets": 8,
+   "gagnes": 3,
+   "attendusModele": 2.79,
+   "attendusMarche": 2.813,
+   "taux": 0.375,
+   "coteMoy": 3.376,
+   "selMoy": 1,
+   "roiTicket": 0.45,
+   "roiIC": [
+    -0.612,
+    1.888
+   ],
+   "evAvantMatch": 0.204,
+   "evCloture": -0.075,
+   "evClotureIC": [
+    -0.136,
+    -0.031
+   ],
+   "parcours": {
+    "tickets": 8,
+    "runs": 6,
+    "safesFull": 0,
+    "safe": 580,
+    "injected": 600,
+    "capitalEnd": 250,
+    "net": 230,
+    "roi": 0.38,
+    "peak": 250,
+    "bestStreak": 1,
+    "milestones": {
+     "500": 0,
+     "1000": 0,
+     "5000": 0,
+     "10000": 0,
+     "50000": 0,
+     "100000": 0,
+     "1000000": 0
+    }
+   }
+  },
+  "E0.02_5_0.45": {
+   "name": "Bons prix : cote ≥ cote juste +2 %, cote ≤ 5, chance ≥ 45 %",
+   "fam": "E",
+   "tickets": 1,
+   "gagnes": 1,
+   "attendusModele": 0.475,
+   "attendusMarche": 0.475,
+   "taux": 1,
+   "coteMoy": 5,
+   "selMoy": 1,
+   "roiTicket": 4,
+   "roiIC": null,
+   "evAvantMatch": 1.376,
+   "evCloture": -0.271,
+   "evClotureIC": null,
+   "parcours": {
+    "tickets": 1,
+    "runs": 1,
+    "safesFull": 0,
+    "safe": 250,
+    "injected": 100,
+    "capitalEnd": 250,
+    "net": 400,
+    "roi": 4,
+    "peak": 250,
+    "bestStreak": 1,
+    "milestones": {
+     "500": 0,
+     "1000": 0,
+     "5000": 0,
+     "10000": 0,
+     "50000": 0,
+     "100000": 0,
+     "1000000": 0
+    }
+   }
+  },
+  "E0.02_5_0.6": {
+   "name": "Bons prix : cote ≥ cote juste +2 %, cote ≤ 5, chance ≥ 60 %",
+   "fam": "E",
+   "tickets": 0,
+   "gagnes": 0,
+   "attendusModele": 0,
+   "attendusMarche": 0,
+   "taux": null,
+   "coteMoy": null,
+   "selMoy": null,
+   "roiTicket": null,
+   "roiIC": null,
+   "evAvantMatch": null,
+   "evCloture": null,
+   "evClotureIC": null,
+   "parcours": {
+    "tickets": 0,
+    "runs": 1,
+    "safesFull": 0,
+    "safe": 0,
+    "injected": 100,
+    "capitalEnd": 100,
+    "net": 0,
+    "roi": 0,
+    "peak": 100,
+    "bestStreak": 0,
+    "milestones": {
+     "500": 0,
+     "1000": 0,
+     "5000": 0,
+     "10000": 0,
+     "50000": 0,
+     "100000": 0,
+     "1000000": 0
+    }
+   }
+  },
+  "E0.03_1.6_0.3": {
+   "name": "Bons prix : cote ≥ cote juste +3 %, cote ≤ 1.6, chance ≥ 30 %",
+   "fam": "E",
+   "tickets": 0,
+   "gagnes": 0,
+   "attendusModele": 0,
+   "attendusMarche": 0,
+   "taux": null,
+   "coteMoy": null,
+   "selMoy": null,
+   "roiTicket": null,
+   "roiIC": null,
+   "evAvantMatch": null,
+   "evCloture": null,
+   "evClotureIC": null,
+   "parcours": {
+    "tickets": 0,
+    "runs": 1,
+    "safesFull": 0,
+    "safe": 0,
+    "injected": 100,
+    "capitalEnd": 100,
+    "net": 0,
+    "roi": 0,
+    "peak": 100,
+    "bestStreak": 0,
+    "milestones": {
+     "500": 0,
+     "1000": 0,
+     "5000": 0,
+     "10000": 0,
+     "50000": 0,
+     "100000": 0,
+     "1000000": 0
+    }
+   }
+  },
+  "E0.03_1.6_0.45": {
+   "name": "Bons prix : cote ≥ cote juste +3 %, cote ≤ 1.6, chance ≥ 45 %",
+   "fam": "E",
+   "tickets": 0,
+   "gagnes": 0,
+   "attendusModele": 0,
+   "attendusMarche": 0,
+   "taux": null,
+   "coteMoy": null,
+   "selMoy": null,
+   "roiTicket": null,
+   "roiIC": null,
+   "evAvantMatch": null,
+   "evCloture": null,
+   "evClotureIC": null,
+   "parcours": {
+    "tickets": 0,
+    "runs": 1,
+    "safesFull": 0,
+    "safe": 0,
+    "injected": 100,
+    "capitalEnd": 100,
+    "net": 0,
+    "roi": 0,
+    "peak": 100,
+    "bestStreak": 0,
+    "milestones": {
+     "500": 0,
+     "1000": 0,
+     "5000": 0,
+     "10000": 0,
+     "50000": 0,
+     "100000": 0,
+     "1000000": 0
+    }
+   }
+  },
+  "E0.03_1.6_0.6": {
+   "name": "Bons prix : cote ≥ cote juste +3 %, cote ≤ 1.6, chance ≥ 60 %",
+   "fam": "E",
+   "tickets": 0,
+   "gagnes": 0,
+   "attendusModele": 0,
+   "attendusMarche": 0,
+   "taux": null,
+   "coteMoy": null,
+   "selMoy": null,
+   "roiTicket": null,
+   "roiIC": null,
+   "evAvantMatch": null,
+   "evCloture": null,
+   "evClotureIC": null,
+   "parcours": {
+    "tickets": 0,
+    "runs": 1,
+    "safesFull": 0,
+    "safe": 0,
+    "injected": 100,
+    "capitalEnd": 100,
+    "net": 0,
+    "roi": 0,
+    "peak": 100,
+    "bestStreak": 0,
+    "milestones": {
+     "500": 0,
+     "1000": 0,
+     "5000": 0,
+     "10000": 0,
+     "50000": 0,
+     "100000": 0,
+     "1000000": 0
+    }
+   }
+  },
+  "E0.03_2.5_0.3": {
+   "name": "Bons prix : cote ≥ cote juste +3 %, cote ≤ 2.5, chance ≥ 30 %",
+   "fam": "E",
+   "tickets": 1,
+   "gagnes": 0,
+   "attendusModele": 0.416,
+   "attendusMarche": 0.429,
+   "taux": 0,
+   "coteMoy": 2.42,
+   "selMoy": 1,
+   "roiTicket": -1,
+   "roiIC": null,
+   "evAvantMatch": 0.038,
+   "evCloture": -0.031,
+   "evClotureIC": null,
+   "parcours": {
+    "tickets": 1,
+    "runs": 2,
+    "safesFull": 0,
+    "safe": 0,
+    "injected": 200,
+    "capitalEnd": 100,
+    "net": -100,
+    "roi": -0.5,
+    "peak": 100,
+    "bestStreak": 0,
+    "milestones": {
+     "500": 0,
+     "1000": 0,
+     "5000": 0,
+     "10000": 0,
+     "50000": 0,
+     "100000": 0,
+     "1000000": 0
+    }
+   }
+  },
+  "E0.03_2.5_0.45": {
+   "name": "Bons prix : cote ≥ cote juste +3 %, cote ≤ 2.5, chance ≥ 45 %",
+   "fam": "E",
+   "tickets": 0,
+   "gagnes": 0,
+   "attendusModele": 0,
+   "attendusMarche": 0,
+   "taux": null,
+   "coteMoy": null,
+   "selMoy": null,
+   "roiTicket": null,
+   "roiIC": null,
+   "evAvantMatch": null,
+   "evCloture": null,
+   "evClotureIC": null,
+   "parcours": {
+    "tickets": 0,
+    "runs": 1,
+    "safesFull": 0,
+    "safe": 0,
+    "injected": 100,
+    "capitalEnd": 100,
+    "net": 0,
+    "roi": 0,
+    "peak": 100,
+    "bestStreak": 0,
+    "milestones": {
+     "500": 0,
+     "1000": 0,
+     "5000": 0,
+     "10000": 0,
+     "50000": 0,
+     "100000": 0,
+     "1000000": 0
+    }
+   }
+  },
+  "E0.03_2.5_0.6": {
+   "name": "Bons prix : cote ≥ cote juste +3 %, cote ≤ 2.5, chance ≥ 60 %",
+   "fam": "E",
+   "tickets": 0,
+   "gagnes": 0,
+   "attendusModele": 0,
+   "attendusMarche": 0,
+   "taux": null,
+   "coteMoy": null,
+   "selMoy": null,
+   "roiTicket": null,
+   "roiIC": null,
+   "evAvantMatch": null,
+   "evCloture": null,
+   "evClotureIC": null,
+   "parcours": {
+    "tickets": 0,
+    "runs": 1,
+    "safesFull": 0,
+    "safe": 0,
+    "injected": 100,
+    "capitalEnd": 100,
+    "net": 0,
+    "roi": 0,
+    "peak": 100,
+    "bestStreak": 0,
+    "milestones": {
+     "500": 0,
+     "1000": 0,
+     "5000": 0,
+     "10000": 0,
+     "50000": 0,
+     "100000": 0,
+     "1000000": 0
+    }
+   }
+  },
+  "E0.03_5_0.3": {
+   "name": "Bons prix : cote ≥ cote juste +3 %, cote ≤ 5, chance ≥ 30 %",
+   "fam": "E",
+   "tickets": 7,
+   "gagnes": 3,
+   "attendusModele": 2.469,
+   "attendusMarche": 2.492,
+   "taux": 0.429,
+   "coteMoy": 3.401,
+   "selMoy": 1,
+   "roiTicket": 0.657,
+   "roiIC": null,
+   "evAvantMatch": 0.229,
+   "evCloture": -0.079,
+   "evClotureIC": null,
+   "parcours": {
+    "tickets": 7,
+    "runs": 5,
+    "safesFull": 0,
+    "safe": 580,
+    "injected": 500,
+    "capitalEnd": 250,
+    "net": 330,
+    "roi": 0.66,
+    "peak": 250,
+    "bestStreak": 1,
+    "milestones": {
+     "500": 0,
+     "1000": 0,
+     "5000": 0,
+     "10000": 0,
+     "50000": 0,
+     "100000": 0,
+     "1000000": 0
+    }
+   }
+  },
+  "E0.03_5_0.45": {
+   "name": "Bons prix : cote ≥ cote juste +3 %, cote ≤ 5, chance ≥ 45 %",
+   "fam": "E",
+   "tickets": 1,
+   "gagnes": 1,
+   "attendusModele": 0.475,
+   "attendusMarche": 0.475,
+   "taux": 1,
+   "coteMoy": 5,
+   "selMoy": 1,
+   "roiTicket": 4,
+   "roiIC": null,
+   "evAvantMatch": 1.376,
+   "evCloture": -0.271,
+   "evClotureIC": null,
+   "parcours": {
+    "tickets": 1,
+    "runs": 1,
+    "safesFull": 0,
+    "safe": 250,
+    "injected": 100,
+    "capitalEnd": 250,
+    "net": 400,
+    "roi": 4,
+    "peak": 250,
+    "bestStreak": 1,
+    "milestones": {
+     "500": 0,
+     "1000": 0,
+     "5000": 0,
+     "10000": 0,
+     "50000": 0,
+     "100000": 0,
+     "1000000": 0
+    }
+   }
+  },
+  "E0.03_5_0.6": {
+   "name": "Bons prix : cote ≥ cote juste +3 %, cote ≤ 5, chance ≥ 60 %",
+   "fam": "E",
+   "tickets": 0,
+   "gagnes": 0,
+   "attendusModele": 0,
+   "attendusMarche": 0,
+   "taux": null,
+   "coteMoy": null,
+   "selMoy": null,
+   "roiTicket": null,
+   "roiIC": null,
+   "evAvantMatch": null,
+   "evCloture": null,
+   "evClotureIC": null,
+   "parcours": {
+    "tickets": 0,
+    "runs": 1,
+    "safesFull": 0,
+    "safe": 0,
+    "injected": 100,
+    "capitalEnd": 100,
+    "net": 0,
+    "roi": 0,
+    "peak": 100,
+    "bestStreak": 0,
+    "milestones": {
+     "500": 0,
+     "1000": 0,
+     "5000": 0,
+     "10000": 0,
+     "50000": 0,
+     "100000": 0,
+     "1000000": 0
+    }
+   }
+  },
+  "X0.45_1.6": {
+   "name": "Espérance maximale (chance ≥ 45 %, cote ≤ 1.6)",
+   "fam": "X",
+   "tickets": 192,
+   "gagnes": 94,
+   "attendusModele": 86.666,
+   "attendusMarche": 83.306,
+   "taux": 0.49,
+   "coteMoy": 2.123,
+   "selMoy": 2.177,
+   "roiTicket": 0.04,
+   "roiIC": [
+    -0.124,
+    0.178
+   ],
+   "evAvantMatch": -0.081,
+   "evCloture": -0.07,
+   "evClotureIC": [
+    -0.079,
+    -0.062
+   ],
+   "parcours": {
+    "tickets": 192,
+    "runs": 99,
+    "safesFull": 7,
+    "safe": 9886.54,
+    "injected": 9900,
+    "capitalEnd": 100,
+    "net": 86.54,
+    "roi": 0.01,
+    "peak": 614.84,
+    "bestStreak": 5,
+    "milestones": {
+     "500": 1,
+     "1000": 0,
+     "5000": 0,
+     "10000": 0,
+     "50000": 0,
+     "100000": 0,
+     "1000000": 0
+    }
+   }
+  },
+  "X0.45_2.5": {
+   "name": "Espérance maximale (chance ≥ 45 %, cote ≤ 2.5)",
+   "fam": "X",
+   "tickets": 234,
+   "gagnes": 120,
+   "attendusModele": 110.858,
+   "attendusMarche": 109.454,
+   "taux": 0.513,
+   "coteMoy": 2.077,
+   "selMoy": 1.188,
+   "roiTicket": 0.066,
+   "roiIC": [
+    -0.095,
+    0.196
+   ],
+   "evAvantMatch": -0.032,
+   "evCloture": -0.026,
+   "evClotureIC": [
+    -0.034,
+    -0.018
+   ],
+   "parcours": {
+    "tickets": 234,
+    "runs": 115,
+    "safesFull": 9,
+    "safe": 11537.41,
+    "injected": 11500,
+    "capitalEnd": 103.03,
+    "net": 140.44,
+    "roi": 0.01,
+    "peak": 1204.73,
+    "bestStreak": 7,
+    "milestones": {
+     "500": 3,
+     "1000": 1,
+     "5000": 0,
+     "10000": 0,
+     "50000": 0,
+     "100000": 0,
+     "1000000": 0
+    }
+   }
+  },
+  "X0.6_1.6": {
+   "name": "Espérance maximale (chance ≥ 60 %, cote ≤ 1.6)",
+   "fam": "X",
+   "tickets": 191,
+   "gagnes": 92,
+   "attendusModele": 86.323,
+   "attendusMarche": 82.912,
+   "taux": 0.482,
+   "coteMoy": 2.122,
+   "selMoy": 2.183,
+   "roiTicket": 0.02,
+   "roiIC": [
+    -0.16,
+    0.193
+   ],
+   "evAvantMatch": -0.081,
+   "evCloture": -0.071,
+   "evClotureIC": [
+    -0.079,
+    -0.061
+   ],
+   "parcours": {
+    "tickets": 191,
+    "runs": 100,
+    "safesFull": 8,
+    "safe": 9597.41,
+    "injected": 10000,
+    "capitalEnd": 100,
+    "net": -302.59,
+    "roi": -0.03,
+    "peak": 614.84,
+    "bestStreak": 5,
+    "milestones": {
+     "500": 1,
+     "1000": 0,
+     "5000": 0,
+     "10000": 0,
+     "50000": 0,
+     "100000": 0,
+     "1000000": 0
+    }
+   }
+  },
+  "X0.6_2.5": {
+   "name": "Espérance maximale (chance ≥ 60 %, cote ≤ 2.5)",
+   "fam": "X",
+   "tickets": 194,
+   "gagnes": 96,
+   "attendusModele": 87.774,
+   "attendusMarche": 84.326,
+   "taux": 0.495,
+   "coteMoy": 2.124,
+   "selMoy": 2.139,
+   "roiTicket": 0.046,
+   "roiIC": [
+    -0.107,
+    0.198
+   ],
+   "evAvantMatch": -0.079,
+   "evCloture": -0.065,
+   "evClotureIC": [
+    -0.072,
+    -0.056
+   ],
+   "parcours": {
+    "tickets": 194,
+    "runs": 99,
+    "safesFull": 8,
+    "safe": 10213.01,
+    "injected": 9900,
+    "capitalEnd": 100,
+    "net": 413.01,
+    "roi": 0.04,
+    "peak": 226.04,
+    "bestStreak": 4,
+    "milestones": {
+     "500": 0,
+     "1000": 0,
+     "5000": 0,
+     "10000": 0,
+     "50000": 0,
+     "100000": 0,
+     "1000000": 0
+    }
+   }
+  },
+  "X0.7_1.6": {
+   "name": "Espérance maximale (chance ≥ 70 %, cote ≤ 1.6)",
+   "fam": "X",
+   "tickets": 182,
+   "gagnes": 76,
+   "attendusModele": 80.48,
+   "attendusMarche": 76.292,
+   "taux": 0.418,
+   "coteMoy": 2.106,
+   "selMoy": 3.027,
+   "roiTicket": -0.122,
+   "roiIC": [
+    -0.295,
+    0.037
+   ],
+   "evAvantMatch": -0.119,
+   "evCloture": -0.108,
+   "evClotureIC": [
+    -0.115,
+    -0.099
+   ],
+   "parcours": {
+    "tickets": 182,
+    "runs": 107,
+    "safesFull": 1,
+    "safe": 7969.1,
+    "injected": 10700,
+    "capitalEnd": 102.41,
+    "net": -2628.49,
+    "roi": -0.25,
+    "peak": 415.6,
+    "bestStreak": 5,
+    "milestones": {
+     "500": 0,
+     "1000": 0,
+     "5000": 0,
+     "10000": 0,
+     "50000": 0,
+     "100000": 0,
+     "1000000": 0
+    }
+   }
+  },
+  "X0.7_2.5": {
+   "name": "Espérance maximale (chance ≥ 70 %, cote ≤ 2.5)",
+   "fam": "X",
+   "tickets": 182,
+   "gagnes": 76,
+   "attendusModele": 80.48,
+   "attendusMarche": 76.292,
+   "taux": 0.418,
+   "coteMoy": 2.106,
+   "selMoy": 3.027,
+   "roiTicket": -0.122,
+   "roiIC": [
+    -0.295,
+    0.037
+   ],
+   "evAvantMatch": -0.119,
+   "evCloture": -0.108,
+   "evClotureIC": [
+    -0.115,
+    -0.099
+   ],
+   "parcours": {
+    "tickets": 182,
+    "runs": 107,
+    "safesFull": 1,
+    "safe": 7969.1,
+    "injected": 10700,
+    "capitalEnd": 102.41,
+    "net": -2628.49,
+    "roi": -0.25,
+    "peak": 415.6,
+    "bestStreak": 5,
+    "milestones": {
+     "500": 0,
+     "1000": 0,
+     "5000": 0,
+     "10000": 0,
+     "50000": 0,
+     "100000": 0,
+     "1000000": 0
+    }
+   }
+  },
+  "K1N2": {
+   "name": "Baseline, marchés 1N2 seulement",
+   "fam": "K",
+   "tickets": 160,
+   "gagnes": 72,
+   "attendusModele": 73.031,
+   "attendusMarche": 69.516,
+   "taux": 0.45,
+   "coteMoy": 2.128,
+   "selMoy": 2.206,
+   "roiTicket": -0.042,
+   "roiIC": [
+    -0.192,
+    0.108
+   ],
+   "evAvantMatch": -0.078,
+   "evCloture": -0.06,
+   "evClotureIC": [
+    -0.071,
+    -0.05
+   ],
+   "parcours": {
+    "tickets": 160,
+    "runs": 89,
+    "safesFull": 5,
+    "safe": 7353.96,
+    "injected": 8900,
+    "capitalEnd": 101.74,
+    "net": -1444.3,
+    "roi": -0.16,
+    "peak": 477.15,
+    "bestStreak": 5,
+    "milestones": {
+     "500": 0,
+     "1000": 0,
+     "5000": 0,
+     "10000": 0,
+     "50000": 0,
+     "100000": 0,
+     "1000000": 0
+    }
+   }
+  },
+  "K1N2+DC": {
+   "name": "Baseline, marchés 1N2 + DC seulement",
+   "fam": "K",
+   "tickets": 188,
+   "gagnes": 90,
+   "attendusModele": 86.641,
+   "attendusMarche": 82.916,
+   "taux": 0.479,
+   "coteMoy": 2.076,
+   "selMoy": 2.229,
+   "roiTicket": -0.007,
+   "roiIC": [
+    -0.139,
+    0.175
+   ],
+   "evAvantMatch": -0.085,
+   "evCloture": -0.072,
+   "evClotureIC": [
+    -0.081,
+    -0.063
+   ],
+   "parcours": {
+    "tickets": 188,
+    "runs": 99,
+    "safesFull": 5,
+    "safe": 8783.72,
+    "injected": 9900,
+    "capitalEnd": 106.38,
+    "net": -1009.9,
+    "roi": -0.1,
+    "peak": 986.87,
+    "bestStreak": 7,
+    "milestones": {
+     "500": 1,
+     "1000": 0,
+     "5000": 0,
+     "10000": 0,
+     "50000": 0,
+     "100000": 0,
+     "1000000": 0
+    }
+   }
+  }
+ },
+ "wf": {
+  "L1": {
+   "appr": {
+    "tickets": 120,
+    "gagnes": 59,
+    "attendusModele": 56.761,
+    "attendusMarche": 56.376,
+    "taux": 0.492,
+    "coteMoy": 2.066,
+    "selMoy": 1,
+    "roiTicket": 0.005,
+    "roiIC": [
+     -0.202,
+     0.156
+    ],
+    "evAvantMatch": -0.031,
+    "evCloture": -0.034,
+    "evClotureIC": [
+     -0.047,
+     -0.023
+    ],
+    "parcours": {
+     "tickets": 120,
+     "runs": 62,
+     "safesFull": 5,
+     "safe": 5182.54,
+     "injected": 6200,
+     "capitalEnd": 100,
+     "net": -917.46,
+     "roi": -0.15,
+     "peak": 1311.76,
+     "bestStreak": 7,
+     "milestones": {
+      "500": 2,
+      "1000": 2,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "valid": {
+    "tickets": 121,
+    "gagnes": 61,
+    "attendusModele": 57.501,
+    "attendusMarche": 56.999,
+    "taux": 0.504,
+    "coteMoy": 2.071,
+    "selMoy": 1,
+    "roiTicket": 0.044,
+    "roiIC": [
+     -0.13,
+     0.217
+    ],
+    "evAvantMatch": -0.027,
+    "evCloture": -0.015,
+    "evClotureIC": [
+     -0.028,
+     -0.004
+    ],
+    "parcours": {
+     "tickets": 121,
+     "runs": 61,
+     "safesFull": 3,
+     "safe": 5960.66,
+     "injected": 6100,
+     "capitalEnd": 103.03,
+     "net": -36.31,
+     "roi": -0.01,
+     "peak": 537.5,
+     "bestStreak": 6,
+     "milestones": {
+      "500": 1,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   }
+  },
+  "L2": {
+   "appr": {
+    "tickets": 110,
+    "gagnes": 60,
+    "attendusModele": 52.291,
+    "attendusMarche": 51.474,
+    "taux": 0.545,
+    "coteMoy": 2.064,
+    "selMoy": 1.255,
+    "roiTicket": 0.12,
+    "roiIC": [
+     -0.064,
+     0.304
+    ],
+    "evAvantMatch": -0.035,
+    "evCloture": -0.029,
+    "evClotureIC": [
+     -0.041,
+     -0.018
+    ],
+    "parcours": {
+     "tickets": 110,
+     "runs": 51,
+     "safesFull": 5,
+     "safe": 5570.28,
+     "injected": 5100,
+     "capitalEnd": 100,
+     "net": 570.28,
+     "roi": 0.11,
+     "peak": 1204.73,
+     "bestStreak": 7,
+     "milestones": {
+      "500": 2,
+      "1000": 1,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "valid": {
+    "tickets": 118,
+    "gagnes": 59,
+    "attendusModele": 56.372,
+    "attendusMarche": 55.608,
+    "taux": 0.5,
+    "coteMoy": 2.06,
+    "selMoy": 1.144,
+    "roiTicket": 0.032,
+    "roiIC": [
+     -0.163,
+     0.209
+    ],
+    "evAvantMatch": -0.03,
+    "evCloture": -0.02,
+    "evClotureIC": [
+     -0.031,
+     -0.007
+    ],
+    "parcours": {
+     "tickets": 118,
+     "runs": 60,
+     "safesFull": 4,
+     "safe": 5881.34,
+     "injected": 6000,
+     "capitalEnd": 103.03,
+     "net": -15.63,
+     "roi": 0,
+     "peak": 783.32,
+     "bestStreak": 6,
+     "milestones": {
+      "500": 1,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   }
+  },
+  "L3": {
+   "appr": {
+    "tickets": 109,
+    "gagnes": 60,
+    "attendusModele": 51.857,
+    "attendusMarche": 51.1,
+    "taux": 0.55,
+    "coteMoy": 2.061,
+    "selMoy": 1.239,
+    "roiTicket": 0.128,
+    "roiIC": [
+     -0.072,
+     0.301
+    ],
+    "evAvantMatch": -0.035,
+    "evCloture": -0.029,
+    "evClotureIC": [
+     -0.041,
+     -0.017
+    ],
+    "parcours": {
+     "tickets": 109,
+     "runs": 50,
+     "safesFull": 5,
+     "safe": 5550.38,
+     "injected": 5000,
+     "capitalEnd": 100,
+     "net": 650.38,
+     "roi": 0.13,
+     "peak": 1204.73,
+     "bestStreak": 7,
+     "milestones": {
+      "500": 2,
+      "1000": 1,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "valid": {
+    "tickets": 120,
+    "gagnes": 60,
+    "attendusModele": 57.407,
+    "attendusMarche": 56.653,
+    "taux": 0.5,
+    "coteMoy": 2.056,
+    "selMoy": 1.142,
+    "roiTicket": 0.03,
+    "roiIC": [
+     -0.145,
+     0.224
+    ],
+    "evAvantMatch": -0.03,
+    "evCloture": -0.022,
+    "evClotureIC": [
+     -0.031,
+     -0.01
+    ],
+    "parcours": {
+     "tickets": 120,
+     "runs": 61,
+     "safesFull": 3,
+     "safe": 6014.01,
+     "injected": 6100,
+     "capitalEnd": 103.03,
+     "net": 17.04,
+     "roi": 0,
+     "peak": 783.32,
+     "bestStreak": 6,
+     "milestones": {
+      "500": 1,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   }
+  },
+  "E0_1.6_0.3": {
+   "appr": {
+    "tickets": 0,
+    "gagnes": 0,
+    "attendusModele": 0,
+    "attendusMarche": 0,
+    "taux": null,
+    "coteMoy": null,
+    "selMoy": null,
+    "roiTicket": null,
+    "roiIC": null,
+    "evAvantMatch": null,
+    "evCloture": null,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 0,
+     "runs": 1,
+     "safesFull": 0,
+     "safe": 0,
+     "injected": 100,
+     "capitalEnd": 100,
+     "net": 0,
+     "roi": 0,
+     "peak": 100,
+     "bestStreak": 0,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "valid": {
+    "tickets": 0,
+    "gagnes": 0,
+    "attendusModele": 0,
+    "attendusMarche": 0,
+    "taux": null,
+    "coteMoy": null,
+    "selMoy": null,
+    "roiTicket": null,
+    "roiIC": null,
+    "evAvantMatch": null,
+    "evCloture": null,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 0,
+     "runs": 1,
+     "safesFull": 0,
+     "safe": 0,
+     "injected": 100,
+     "capitalEnd": 100,
+     "net": 0,
+     "roi": 0,
+     "peak": 100,
+     "bestStreak": 0,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   }
+  },
+  "E0_1.6_0.45": {
+   "appr": {
+    "tickets": 0,
+    "gagnes": 0,
+    "attendusModele": 0,
+    "attendusMarche": 0,
+    "taux": null,
+    "coteMoy": null,
+    "selMoy": null,
+    "roiTicket": null,
+    "roiIC": null,
+    "evAvantMatch": null,
+    "evCloture": null,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 0,
+     "runs": 1,
+     "safesFull": 0,
+     "safe": 0,
+     "injected": 100,
+     "capitalEnd": 100,
+     "net": 0,
+     "roi": 0,
+     "peak": 100,
+     "bestStreak": 0,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "valid": {
+    "tickets": 0,
+    "gagnes": 0,
+    "attendusModele": 0,
+    "attendusMarche": 0,
+    "taux": null,
+    "coteMoy": null,
+    "selMoy": null,
+    "roiTicket": null,
+    "roiIC": null,
+    "evAvantMatch": null,
+    "evCloture": null,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 0,
+     "runs": 1,
+     "safesFull": 0,
+     "safe": 0,
+     "injected": 100,
+     "capitalEnd": 100,
+     "net": 0,
+     "roi": 0,
+     "peak": 100,
+     "bestStreak": 0,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   }
+  },
+  "E0_1.6_0.6": {
+   "appr": {
+    "tickets": 0,
+    "gagnes": 0,
+    "attendusModele": 0,
+    "attendusMarche": 0,
+    "taux": null,
+    "coteMoy": null,
+    "selMoy": null,
+    "roiTicket": null,
+    "roiIC": null,
+    "evAvantMatch": null,
+    "evCloture": null,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 0,
+     "runs": 1,
+     "safesFull": 0,
+     "safe": 0,
+     "injected": 100,
+     "capitalEnd": 100,
+     "net": 0,
+     "roi": 0,
+     "peak": 100,
+     "bestStreak": 0,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "valid": {
+    "tickets": 0,
+    "gagnes": 0,
+    "attendusModele": 0,
+    "attendusMarche": 0,
+    "taux": null,
+    "coteMoy": null,
+    "selMoy": null,
+    "roiTicket": null,
+    "roiIC": null,
+    "evAvantMatch": null,
+    "evCloture": null,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 0,
+     "runs": 1,
+     "safesFull": 0,
+     "safe": 0,
+     "injected": 100,
+     "capitalEnd": 100,
+     "net": 0,
+     "roi": 0,
+     "peak": 100,
+     "bestStreak": 0,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   }
+  },
+  "E0_2.5_0.3": {
+   "appr": {
+    "tickets": 5,
+    "gagnes": 2,
+    "attendusModele": 2.298,
+    "attendusMarche": 2.31,
+    "taux": 0.4,
+    "coteMoy": 2.202,
+    "selMoy": 1,
+    "roiTicket": -0.14,
+    "roiIC": null,
+    "evAvantMatch": 0.014,
+    "evCloture": 0.01,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 5,
+     "runs": 4,
+     "safesFull": 0,
+     "safe": 215,
+     "injected": 400,
+     "capitalEnd": 105,
+     "net": -80,
+     "roi": -0.2,
+     "peak": 110,
+     "bestStreak": 1,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "valid": {
+    "tickets": 13,
+    "gagnes": 6,
+    "attendusModele": 5.59,
+    "attendusMarche": 5.484,
+    "taux": 0.462,
+    "coteMoy": 2.417,
+    "selMoy": 1.154,
+    "roiTicket": 0.078,
+    "roiIC": [
+     -0.485,
+     0.757
+    ],
+    "evAvantMatch": 0.005,
+    "evCloture": 0.007,
+    "evClotureIC": [
+     -0.022,
+     0.036
+    ],
+    "parcours": {
+     "tickets": 13,
+     "runs": 8,
+     "safesFull": 0,
+     "safe": 747.6,
+     "injected": 800,
+     "capitalEnd": 110,
+     "net": 57.6,
+     "roi": 0.07,
+     "peak": 137.81,
+     "bestStreak": 2,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   }
+  },
+  "E0_2.5_0.45": {
+   "appr": {
+    "tickets": 3,
+    "gagnes": 1,
+    "attendusModele": 1.434,
+    "attendusMarche": 1.425,
+    "taux": 0.333,
+    "coteMoy": 2.13,
+    "selMoy": 1,
+    "roiTicket": -0.3,
+    "roiIC": null,
+    "evAvantMatch": 0.009,
+    "evCloture": -0.014,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 3,
+     "runs": 3,
+     "safesFull": 0,
+     "safe": 105,
+     "injected": 300,
+     "capitalEnd": 105,
+     "net": -90,
+     "roi": -0.3,
+     "peak": 105,
+     "bestStreak": 1,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "valid": {
+    "tickets": 7,
+    "gagnes": 3,
+    "attendusModele": 3.05,
+    "attendusMarche": 2.988,
+    "taux": 0.429,
+    "coteMoy": 2.422,
+    "selMoy": 1.286,
+    "roiTicket": -0.044,
+    "roiIC": null,
+    "evAvantMatch": 0.006,
+    "evCloture": 0.006,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 7,
+     "runs": 5,
+     "safesFull": 0,
+     "safe": 334.5,
+     "injected": 500,
+     "capitalEnd": 110,
+     "net": -55.5,
+     "roi": -0.11,
+     "peak": 112.5,
+     "bestStreak": 1,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   }
+  },
+  "E0_2.5_0.6": {
+   "appr": {
+    "tickets": 0,
+    "gagnes": 0,
+    "attendusModele": 0,
+    "attendusMarche": 0,
+    "taux": null,
+    "coteMoy": null,
+    "selMoy": null,
+    "roiTicket": null,
+    "roiIC": null,
+    "evAvantMatch": null,
+    "evCloture": null,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 0,
+     "runs": 1,
+     "safesFull": 0,
+     "safe": 0,
+     "injected": 100,
+     "capitalEnd": 100,
+     "net": 0,
+     "roi": 0,
+     "peak": 100,
+     "bestStreak": 0,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "valid": {
+    "tickets": 0,
+    "gagnes": 0,
+    "attendusModele": 0,
+    "attendusMarche": 0,
+    "taux": null,
+    "coteMoy": null,
+    "selMoy": null,
+    "roiTicket": null,
+    "roiIC": null,
+    "evAvantMatch": null,
+    "evCloture": null,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 0,
+     "runs": 1,
+     "safesFull": 0,
+     "safe": 0,
+     "injected": 100,
+     "capitalEnd": 100,
+     "net": 0,
+     "roi": 0,
+     "peak": 100,
+     "bestStreak": 0,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   }
+  },
+  "E0_5_0.3": {
+   "appr": {
+    "tickets": 26,
+    "gagnes": 9,
+    "attendusModele": 9.046,
+    "attendusMarche": 9.297,
+    "taux": 0.346,
+    "coteMoy": 2.894,
+    "selMoy": 1,
+    "roiTicket": -0.005,
+    "roiIC": [
+     -0.533,
+     0.573
+    ],
+    "evAvantMatch": 0.013,
+    "evCloture": 0.009,
+    "evClotureIC": [
+     -0.02,
+     0.038
+    ],
+    "parcours": {
+     "tickets": 26,
+     "runs": 18,
+     "safesFull": 0,
+     "safe": 1382.33,
+     "injected": 1800,
+     "capitalEnd": 105,
+     "net": -312.67,
+     "roi": -0.17,
+     "peak": 203.82,
+     "bestStreak": 2,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "valid": {
+    "tickets": 22,
+    "gagnes": 11,
+    "attendusModele": 8.725,
+    "attendusMarche": 8.659,
+    "taux": 0.5,
+    "coteMoy": 2.746,
+    "selMoy": 1.091,
+    "roiTicket": 0.423,
+    "roiIC": [
+     -0.206,
+     1.083
+    ],
+    "evAvantMatch": 0.068,
+    "evCloture": 0.006,
+    "evClotureIC": [
+     -0.03,
+     0.039
+    ],
+    "parcours": {
+     "tickets": 22,
+     "runs": 12,
+     "safesFull": 2,
+     "safe": 1185.32,
+     "injected": 1200,
+     "capitalEnd": 6624,
+     "net": 6609.32,
+     "roi": 5.51,
+     "peak": 6624,
+     "bestStreak": 5,
+     "milestones": {
+      "500": 1,
+      "1000": 1,
+      "5000": 1,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   }
+  },
+  "E0_5_0.45": {
+   "appr": {
+    "tickets": 3,
+    "gagnes": 1,
+    "attendusModele": 1.434,
+    "attendusMarche": 1.425,
+    "taux": 0.333,
+    "coteMoy": 2.13,
+    "selMoy": 1,
+    "roiTicket": -0.3,
+    "roiIC": null,
+    "evAvantMatch": 0.009,
+    "evCloture": -0.014,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 3,
+     "runs": 3,
+     "safesFull": 0,
+     "safe": 105,
+     "injected": 300,
+     "capitalEnd": 105,
+     "net": -90,
+     "roi": -0.3,
+     "peak": 105,
+     "bestStreak": 1,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "valid": {
+    "tickets": 8,
+    "gagnes": 4,
+    "attendusModele": 3.525,
+    "attendusMarche": 3.463,
+    "taux": 0.5,
+    "coteMoy": 2.744,
+    "selMoy": 1.25,
+    "roiTicket": 0.461,
+    "roiIC": [
+     -0.45,
+     1.711
+    ],
+    "evAvantMatch": 0.178,
+    "evCloture": -0.028,
+    "evClotureIC": [
+     -0.106,
+     0.026
+    ],
+    "parcours": {
+     "tickets": 8,
+     "runs": 5,
+     "safesFull": 0,
+     "safe": 609.5,
+     "injected": 500,
+     "capitalEnd": 275,
+     "net": 384.5,
+     "roi": 0.77,
+     "peak": 275,
+     "bestStreak": 2,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   }
+  },
+  "E0_5_0.6": {
+   "appr": {
+    "tickets": 0,
+    "gagnes": 0,
+    "attendusModele": 0,
+    "attendusMarche": 0,
+    "taux": null,
+    "coteMoy": null,
+    "selMoy": null,
+    "roiTicket": null,
+    "roiIC": null,
+    "evAvantMatch": null,
+    "evCloture": null,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 0,
+     "runs": 1,
+     "safesFull": 0,
+     "safe": 0,
+     "injected": 100,
+     "capitalEnd": 100,
+     "net": 0,
+     "roi": 0,
+     "peak": 100,
+     "bestStreak": 0,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "valid": {
+    "tickets": 0,
+    "gagnes": 0,
+    "attendusModele": 0,
+    "attendusMarche": 0,
+    "taux": null,
+    "coteMoy": null,
+    "selMoy": null,
+    "roiTicket": null,
+    "roiIC": null,
+    "evAvantMatch": null,
+    "evCloture": null,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 0,
+     "runs": 1,
+     "safesFull": 0,
+     "safe": 0,
+     "injected": 100,
+     "capitalEnd": 100,
+     "net": 0,
+     "roi": 0,
+     "peak": 100,
+     "bestStreak": 0,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   }
+  },
+  "E0.01_1.6_0.3": {
+   "appr": {
+    "tickets": 0,
+    "gagnes": 0,
+    "attendusModele": 0,
+    "attendusMarche": 0,
+    "taux": null,
+    "coteMoy": null,
+    "selMoy": null,
+    "roiTicket": null,
+    "roiIC": null,
+    "evAvantMatch": null,
+    "evCloture": null,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 0,
+     "runs": 1,
+     "safesFull": 0,
+     "safe": 0,
+     "injected": 100,
+     "capitalEnd": 100,
+     "net": 0,
+     "roi": 0,
+     "peak": 100,
+     "bestStreak": 0,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "valid": {
+    "tickets": 0,
+    "gagnes": 0,
+    "attendusModele": 0,
+    "attendusMarche": 0,
+    "taux": null,
+    "coteMoy": null,
+    "selMoy": null,
+    "roiTicket": null,
+    "roiIC": null,
+    "evAvantMatch": null,
+    "evCloture": null,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 0,
+     "runs": 1,
+     "safesFull": 0,
+     "safe": 0,
+     "injected": 100,
+     "capitalEnd": 100,
+     "net": 0,
+     "roi": 0,
+     "peak": 100,
+     "bestStreak": 0,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   }
+  },
+  "E0.01_1.6_0.45": {
+   "appr": {
+    "tickets": 0,
+    "gagnes": 0,
+    "attendusModele": 0,
+    "attendusMarche": 0,
+    "taux": null,
+    "coteMoy": null,
+    "selMoy": null,
+    "roiTicket": null,
+    "roiIC": null,
+    "evAvantMatch": null,
+    "evCloture": null,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 0,
+     "runs": 1,
+     "safesFull": 0,
+     "safe": 0,
+     "injected": 100,
+     "capitalEnd": 100,
+     "net": 0,
+     "roi": 0,
+     "peak": 100,
+     "bestStreak": 0,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "valid": {
+    "tickets": 0,
+    "gagnes": 0,
+    "attendusModele": 0,
+    "attendusMarche": 0,
+    "taux": null,
+    "coteMoy": null,
+    "selMoy": null,
+    "roiTicket": null,
+    "roiIC": null,
+    "evAvantMatch": null,
+    "evCloture": null,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 0,
+     "runs": 1,
+     "safesFull": 0,
+     "safe": 0,
+     "injected": 100,
+     "capitalEnd": 100,
+     "net": 0,
+     "roi": 0,
+     "peak": 100,
+     "bestStreak": 0,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   }
+  },
+  "E0.01_1.6_0.6": {
+   "appr": {
+    "tickets": 0,
+    "gagnes": 0,
+    "attendusModele": 0,
+    "attendusMarche": 0,
+    "taux": null,
+    "coteMoy": null,
+    "selMoy": null,
+    "roiTicket": null,
+    "roiIC": null,
+    "evAvantMatch": null,
+    "evCloture": null,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 0,
+     "runs": 1,
+     "safesFull": 0,
+     "safe": 0,
+     "injected": 100,
+     "capitalEnd": 100,
+     "net": 0,
+     "roi": 0,
+     "peak": 100,
+     "bestStreak": 0,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "valid": {
+    "tickets": 0,
+    "gagnes": 0,
+    "attendusModele": 0,
+    "attendusMarche": 0,
+    "taux": null,
+    "coteMoy": null,
+    "selMoy": null,
+    "roiTicket": null,
+    "roiIC": null,
+    "evAvantMatch": null,
+    "evCloture": null,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 0,
+     "runs": 1,
+     "safesFull": 0,
+     "safe": 0,
+     "injected": 100,
+     "capitalEnd": 100,
+     "net": 0,
+     "roi": 0,
+     "peak": 100,
+     "bestStreak": 0,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   }
+  },
+  "E0.01_2.5_0.3": {
+   "appr": {
+    "tickets": 3,
+    "gagnes": 1,
+    "attendusModele": 1.33,
+    "attendusMarche": 1.343,
+    "taux": 0.333,
+    "coteMoy": 2.287,
+    "selMoy": 1,
+    "roiTicket": -0.283,
+    "roiIC": null,
+    "evAvantMatch": 0.022,
+    "evCloture": 0.034,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 3,
+     "runs": 3,
+     "safesFull": 0,
+     "safe": 107.5,
+     "injected": 300,
+     "capitalEnd": 100,
+     "net": -92.5,
+     "roi": -0.31,
+     "peak": 107.5,
+     "bestStreak": 1,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "valid": {
+    "tickets": 1,
+    "gagnes": 1,
+    "attendusModele": 0.49,
+    "attendusMarche": 0.46,
+    "taux": 1,
+    "coteMoy": 2.2,
+    "selMoy": 1,
+    "roiTicket": 1.2,
+    "roiIC": null,
+    "evAvantMatch": 0.012,
+    "evCloture": 0.053,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 1,
+     "runs": 1,
+     "safesFull": 0,
+     "safe": 110,
+     "injected": 100,
+     "capitalEnd": 110,
+     "net": 120,
+     "roi": 1.2,
+     "peak": 110,
+     "bestStreak": 1,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   }
+  },
+  "E0.01_2.5_0.45": {
+   "appr": {
+    "tickets": 2,
+    "gagnes": 1,
+    "attendusModele": 0.914,
+    "attendusMarche": 0.914,
+    "taux": 0.5,
+    "coteMoy": 2.22,
+    "selMoy": 1,
+    "roiTicket": 0.075,
+    "roiIC": null,
+    "evAvantMatch": 0.014,
+    "evCloture": 0.066,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 2,
+     "runs": 2,
+     "safesFull": 0,
+     "safe": 107.5,
+     "injected": 200,
+     "capitalEnd": 100,
+     "net": 7.5,
+     "roi": 0.04,
+     "peak": 107.5,
+     "bestStreak": 1,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "valid": {
+    "tickets": 1,
+    "gagnes": 1,
+    "attendusModele": 0.49,
+    "attendusMarche": 0.46,
+    "taux": 1,
+    "coteMoy": 2.2,
+    "selMoy": 1,
+    "roiTicket": 1.2,
+    "roiIC": null,
+    "evAvantMatch": 0.012,
+    "evCloture": 0.053,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 1,
+     "runs": 1,
+     "safesFull": 0,
+     "safe": 110,
+     "injected": 100,
+     "capitalEnd": 110,
+     "net": 120,
+     "roi": 1.2,
+     "peak": 110,
+     "bestStreak": 1,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   }
+  },
+  "E0.01_2.5_0.6": {
+   "appr": {
+    "tickets": 0,
+    "gagnes": 0,
+    "attendusModele": 0,
+    "attendusMarche": 0,
+    "taux": null,
+    "coteMoy": null,
+    "selMoy": null,
+    "roiTicket": null,
+    "roiIC": null,
+    "evAvantMatch": null,
+    "evCloture": null,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 0,
+     "runs": 1,
+     "safesFull": 0,
+     "safe": 0,
+     "injected": 100,
+     "capitalEnd": 100,
+     "net": 0,
+     "roi": 0,
+     "peak": 100,
+     "bestStreak": 0,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "valid": {
+    "tickets": 0,
+    "gagnes": 0,
+    "attendusModele": 0,
+    "attendusMarche": 0,
+    "taux": null,
+    "coteMoy": null,
+    "selMoy": null,
+    "roiTicket": null,
+    "roiIC": null,
+    "evAvantMatch": null,
+    "evCloture": null,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 0,
+     "runs": 1,
+     "safesFull": 0,
+     "safe": 0,
+     "injected": 100,
+     "capitalEnd": 100,
+     "net": 0,
+     "roi": 0,
+     "peak": 100,
+     "bestStreak": 0,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   }
+  },
+  "E0.01_5_0.3": {
+   "appr": {
+    "tickets": 11,
+    "gagnes": 4,
+    "attendusModele": 3.865,
+    "attendusMarche": 3.898,
+    "taux": 0.364,
+    "coteMoy": 2.977,
+    "selMoy": 1,
+    "roiTicket": 0.086,
+    "roiIC": [
+     -0.718,
+     1
+    ],
+    "evAvantMatch": 0.028,
+    "evCloture": -0.023,
+    "evClotureIC": [
+     -0.056,
+     0.013
+    ],
+    "parcours": {
+     "tickets": 11,
+     "runs": 8,
+     "safesFull": 0,
+     "safe": 597.5,
+     "injected": 800,
+     "capitalEnd": 100,
+     "net": -102.5,
+     "roi": -0.13,
+     "peak": 175,
+     "bestStreak": 1,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "valid": {
+    "tickets": 4,
+    "gagnes": 2,
+    "attendusModele": 1.622,
+    "attendusMarche": 1.591,
+    "taux": 0.5,
+    "coteMoy": 3.35,
+    "selMoy": 1,
+    "roiTicket": 0.8,
+    "roiIC": null,
+    "evAvantMatch": 0.355,
+    "evCloture": -0.023,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 4,
+     "runs": 3,
+     "safesFull": 0,
+     "safe": 385,
+     "injected": 300,
+     "capitalEnd": 275,
+     "net": 360,
+     "roi": 1.2,
+     "peak": 275,
+     "bestStreak": 2,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   }
+  },
+  "E0.01_5_0.45": {
+   "appr": {
+    "tickets": 2,
+    "gagnes": 1,
+    "attendusModele": 0.914,
+    "attendusMarche": 0.914,
+    "taux": 0.5,
+    "coteMoy": 2.22,
+    "selMoy": 1,
+    "roiTicket": 0.075,
+    "roiIC": null,
+    "evAvantMatch": 0.014,
+    "evCloture": 0.066,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 2,
+     "runs": 2,
+     "safesFull": 0,
+     "safe": 107.5,
+     "injected": 200,
+     "capitalEnd": 100,
+     "net": 7.5,
+     "roi": 0.04,
+     "peak": 107.5,
+     "bestStreak": 1,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "valid": {
+    "tickets": 2,
+    "gagnes": 2,
+    "attendusModele": 0.965,
+    "attendusMarche": 0.935,
+    "taux": 1,
+    "coteMoy": 3.6,
+    "selMoy": 1,
+    "roiTicket": 2.6,
+    "roiIC": null,
+    "evAvantMatch": 0.694,
+    "evCloture": -0.109,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 2,
+     "runs": 1,
+     "safesFull": 0,
+     "safe": 385,
+     "injected": 100,
+     "capitalEnd": 275,
+     "net": 560,
+     "roi": 5.6,
+     "peak": 275,
+     "bestStreak": 2,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   }
+  },
+  "E0.01_5_0.6": {
+   "appr": {
+    "tickets": 0,
+    "gagnes": 0,
+    "attendusModele": 0,
+    "attendusMarche": 0,
+    "taux": null,
+    "coteMoy": null,
+    "selMoy": null,
+    "roiTicket": null,
+    "roiIC": null,
+    "evAvantMatch": null,
+    "evCloture": null,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 0,
+     "runs": 1,
+     "safesFull": 0,
+     "safe": 0,
+     "injected": 100,
+     "capitalEnd": 100,
+     "net": 0,
+     "roi": 0,
+     "peak": 100,
+     "bestStreak": 0,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "valid": {
+    "tickets": 0,
+    "gagnes": 0,
+    "attendusModele": 0,
+    "attendusMarche": 0,
+    "taux": null,
+    "coteMoy": null,
+    "selMoy": null,
+    "roiTicket": null,
+    "roiIC": null,
+    "evAvantMatch": null,
+    "evCloture": null,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 0,
+     "runs": 1,
+     "safesFull": 0,
+     "safe": 0,
+     "injected": 100,
+     "capitalEnd": 100,
+     "net": 0,
+     "roi": 0,
+     "peak": 100,
+     "bestStreak": 0,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   }
+  },
+  "E0.02_1.6_0.3": {
+   "appr": {
+    "tickets": 0,
+    "gagnes": 0,
+    "attendusModele": 0,
+    "attendusMarche": 0,
+    "taux": null,
+    "coteMoy": null,
+    "selMoy": null,
+    "roiTicket": null,
+    "roiIC": null,
+    "evAvantMatch": null,
+    "evCloture": null,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 0,
+     "runs": 1,
+     "safesFull": 0,
+     "safe": 0,
+     "injected": 100,
+     "capitalEnd": 100,
+     "net": 0,
+     "roi": 0,
+     "peak": 100,
+     "bestStreak": 0,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "valid": {
+    "tickets": 0,
+    "gagnes": 0,
+    "attendusModele": 0,
+    "attendusMarche": 0,
+    "taux": null,
+    "coteMoy": null,
+    "selMoy": null,
+    "roiTicket": null,
+    "roiIC": null,
+    "evAvantMatch": null,
+    "evCloture": null,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 0,
+     "runs": 1,
+     "safesFull": 0,
+     "safe": 0,
+     "injected": 100,
+     "capitalEnd": 100,
+     "net": 0,
+     "roi": 0,
+     "peak": 100,
+     "bestStreak": 0,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   }
+  },
+  "E0.02_1.6_0.45": {
+   "appr": {
+    "tickets": 0,
+    "gagnes": 0,
+    "attendusModele": 0,
+    "attendusMarche": 0,
+    "taux": null,
+    "coteMoy": null,
+    "selMoy": null,
+    "roiTicket": null,
+    "roiIC": null,
+    "evAvantMatch": null,
+    "evCloture": null,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 0,
+     "runs": 1,
+     "safesFull": 0,
+     "safe": 0,
+     "injected": 100,
+     "capitalEnd": 100,
+     "net": 0,
+     "roi": 0,
+     "peak": 100,
+     "bestStreak": 0,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "valid": {
+    "tickets": 0,
+    "gagnes": 0,
+    "attendusModele": 0,
+    "attendusMarche": 0,
+    "taux": null,
+    "coteMoy": null,
+    "selMoy": null,
+    "roiTicket": null,
+    "roiIC": null,
+    "evAvantMatch": null,
+    "evCloture": null,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 0,
+     "runs": 1,
+     "safesFull": 0,
+     "safe": 0,
+     "injected": 100,
+     "capitalEnd": 100,
+     "net": 0,
+     "roi": 0,
+     "peak": 100,
+     "bestStreak": 0,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   }
+  },
+  "E0.02_1.6_0.6": {
+   "appr": {
+    "tickets": 0,
+    "gagnes": 0,
+    "attendusModele": 0,
+    "attendusMarche": 0,
+    "taux": null,
+    "coteMoy": null,
+    "selMoy": null,
+    "roiTicket": null,
+    "roiIC": null,
+    "evAvantMatch": null,
+    "evCloture": null,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 0,
+     "runs": 1,
+     "safesFull": 0,
+     "safe": 0,
+     "injected": 100,
+     "capitalEnd": 100,
+     "net": 0,
+     "roi": 0,
+     "peak": 100,
+     "bestStreak": 0,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "valid": {
+    "tickets": 0,
+    "gagnes": 0,
+    "attendusModele": 0,
+    "attendusMarche": 0,
+    "taux": null,
+    "coteMoy": null,
+    "selMoy": null,
+    "roiTicket": null,
+    "roiIC": null,
+    "evAvantMatch": null,
+    "evCloture": null,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 0,
+     "runs": 1,
+     "safesFull": 0,
+     "safe": 0,
+     "injected": 100,
+     "capitalEnd": 100,
+     "net": 0,
+     "roi": 0,
+     "peak": 100,
+     "bestStreak": 0,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   }
+  },
+  "E0.02_2.5_0.3": {
+   "appr": {
+    "tickets": 1,
+    "gagnes": 0,
+    "attendusModele": 0.416,
+    "attendusMarche": 0.429,
+    "taux": 0,
+    "coteMoy": 2.42,
+    "selMoy": 1,
+    "roiTicket": -1,
+    "roiIC": null,
+    "evAvantMatch": 0.038,
+    "evCloture": -0.031,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 1,
+     "runs": 2,
+     "safesFull": 0,
+     "safe": 0,
+     "injected": 200,
+     "capitalEnd": 100,
+     "net": -100,
+     "roi": -0.5,
+     "peak": 100,
+     "bestStreak": 0,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "valid": {
+    "tickets": 0,
+    "gagnes": 0,
+    "attendusModele": 0,
+    "attendusMarche": 0,
+    "taux": null,
+    "coteMoy": null,
+    "selMoy": null,
+    "roiTicket": null,
+    "roiIC": null,
+    "evAvantMatch": null,
+    "evCloture": null,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 0,
+     "runs": 1,
+     "safesFull": 0,
+     "safe": 0,
+     "injected": 100,
+     "capitalEnd": 100,
+     "net": 0,
+     "roi": 0,
+     "peak": 100,
+     "bestStreak": 0,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   }
+  },
+  "E0.02_2.5_0.45": {
+   "appr": {
+    "tickets": 0,
+    "gagnes": 0,
+    "attendusModele": 0,
+    "attendusMarche": 0,
+    "taux": null,
+    "coteMoy": null,
+    "selMoy": null,
+    "roiTicket": null,
+    "roiIC": null,
+    "evAvantMatch": null,
+    "evCloture": null,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 0,
+     "runs": 1,
+     "safesFull": 0,
+     "safe": 0,
+     "injected": 100,
+     "capitalEnd": 100,
+     "net": 0,
+     "roi": 0,
+     "peak": 100,
+     "bestStreak": 0,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "valid": {
+    "tickets": 0,
+    "gagnes": 0,
+    "attendusModele": 0,
+    "attendusMarche": 0,
+    "taux": null,
+    "coteMoy": null,
+    "selMoy": null,
+    "roiTicket": null,
+    "roiIC": null,
+    "evAvantMatch": null,
+    "evCloture": null,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 0,
+     "runs": 1,
+     "safesFull": 0,
+     "safe": 0,
+     "injected": 100,
+     "capitalEnd": 100,
+     "net": 0,
+     "roi": 0,
+     "peak": 100,
+     "bestStreak": 0,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   }
+  },
+  "E0.02_2.5_0.6": {
+   "appr": {
+    "tickets": 0,
+    "gagnes": 0,
+    "attendusModele": 0,
+    "attendusMarche": 0,
+    "taux": null,
+    "coteMoy": null,
+    "selMoy": null,
+    "roiTicket": null,
+    "roiIC": null,
+    "evAvantMatch": null,
+    "evCloture": null,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 0,
+     "runs": 1,
+     "safesFull": 0,
+     "safe": 0,
+     "injected": 100,
+     "capitalEnd": 100,
+     "net": 0,
+     "roi": 0,
+     "peak": 100,
+     "bestStreak": 0,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "valid": {
+    "tickets": 0,
+    "gagnes": 0,
+    "attendusModele": 0,
+    "attendusMarche": 0,
+    "taux": null,
+    "coteMoy": null,
+    "selMoy": null,
+    "roiTicket": null,
+    "roiIC": null,
+    "evAvantMatch": null,
+    "evCloture": null,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 0,
+     "runs": 1,
+     "safesFull": 0,
+     "safe": 0,
+     "injected": 100,
+     "capitalEnd": 100,
+     "net": 0,
+     "roi": 0,
+     "peak": 100,
+     "bestStreak": 0,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   }
+  },
+  "E0.02_5_0.3": {
+   "appr": {
+    "tickets": 7,
+    "gagnes": 2,
+    "attendusModele": 2.315,
+    "attendusMarche": 2.338,
+    "taux": 0.286,
+    "coteMoy": 3.144,
+    "selMoy": 1,
+    "roiTicket": -0.057,
+    "roiIC": null,
+    "evAvantMatch": 0.036,
+    "evCloture": -0.046,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 7,
+     "runs": 6,
+     "safesFull": 0,
+     "safe": 330,
+     "injected": 600,
+     "capitalEnd": 100,
+     "net": -170,
+     "roi": -0.28,
+     "peak": 175,
+     "bestStreak": 1,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "valid": {
+    "tickets": 1,
+    "gagnes": 1,
+    "attendusModele": 0.475,
+    "attendusMarche": 0.475,
+    "taux": 1,
+    "coteMoy": 5,
+    "selMoy": 1,
+    "roiTicket": 4,
+    "roiIC": null,
+    "evAvantMatch": 1.376,
+    "evCloture": -0.271,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 1,
+     "runs": 1,
+     "safesFull": 0,
+     "safe": 250,
+     "injected": 100,
+     "capitalEnd": 250,
+     "net": 400,
+     "roi": 4,
+     "peak": 250,
+     "bestStreak": 1,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   }
+  },
+  "E0.02_5_0.45": {
+   "appr": {
+    "tickets": 0,
+    "gagnes": 0,
+    "attendusModele": 0,
+    "attendusMarche": 0,
+    "taux": null,
+    "coteMoy": null,
+    "selMoy": null,
+    "roiTicket": null,
+    "roiIC": null,
+    "evAvantMatch": null,
+    "evCloture": null,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 0,
+     "runs": 1,
+     "safesFull": 0,
+     "safe": 0,
+     "injected": 100,
+     "capitalEnd": 100,
+     "net": 0,
+     "roi": 0,
+     "peak": 100,
+     "bestStreak": 0,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "valid": {
+    "tickets": 1,
+    "gagnes": 1,
+    "attendusModele": 0.475,
+    "attendusMarche": 0.475,
+    "taux": 1,
+    "coteMoy": 5,
+    "selMoy": 1,
+    "roiTicket": 4,
+    "roiIC": null,
+    "evAvantMatch": 1.376,
+    "evCloture": -0.271,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 1,
+     "runs": 1,
+     "safesFull": 0,
+     "safe": 250,
+     "injected": 100,
+     "capitalEnd": 250,
+     "net": 400,
+     "roi": 4,
+     "peak": 250,
+     "bestStreak": 1,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   }
+  },
+  "E0.02_5_0.6": {
+   "appr": {
+    "tickets": 0,
+    "gagnes": 0,
+    "attendusModele": 0,
+    "attendusMarche": 0,
+    "taux": null,
+    "coteMoy": null,
+    "selMoy": null,
+    "roiTicket": null,
+    "roiIC": null,
+    "evAvantMatch": null,
+    "evCloture": null,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 0,
+     "runs": 1,
+     "safesFull": 0,
+     "safe": 0,
+     "injected": 100,
+     "capitalEnd": 100,
+     "net": 0,
+     "roi": 0,
+     "peak": 100,
+     "bestStreak": 0,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "valid": {
+    "tickets": 0,
+    "gagnes": 0,
+    "attendusModele": 0,
+    "attendusMarche": 0,
+    "taux": null,
+    "coteMoy": null,
+    "selMoy": null,
+    "roiTicket": null,
+    "roiIC": null,
+    "evAvantMatch": null,
+    "evCloture": null,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 0,
+     "runs": 1,
+     "safesFull": 0,
+     "safe": 0,
+     "injected": 100,
+     "capitalEnd": 100,
+     "net": 0,
+     "roi": 0,
+     "peak": 100,
+     "bestStreak": 0,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   }
+  },
+  "E0.03_1.6_0.3": {
+   "appr": {
+    "tickets": 0,
+    "gagnes": 0,
+    "attendusModele": 0,
+    "attendusMarche": 0,
+    "taux": null,
+    "coteMoy": null,
+    "selMoy": null,
+    "roiTicket": null,
+    "roiIC": null,
+    "evAvantMatch": null,
+    "evCloture": null,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 0,
+     "runs": 1,
+     "safesFull": 0,
+     "safe": 0,
+     "injected": 100,
+     "capitalEnd": 100,
+     "net": 0,
+     "roi": 0,
+     "peak": 100,
+     "bestStreak": 0,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "valid": {
+    "tickets": 0,
+    "gagnes": 0,
+    "attendusModele": 0,
+    "attendusMarche": 0,
+    "taux": null,
+    "coteMoy": null,
+    "selMoy": null,
+    "roiTicket": null,
+    "roiIC": null,
+    "evAvantMatch": null,
+    "evCloture": null,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 0,
+     "runs": 1,
+     "safesFull": 0,
+     "safe": 0,
+     "injected": 100,
+     "capitalEnd": 100,
+     "net": 0,
+     "roi": 0,
+     "peak": 100,
+     "bestStreak": 0,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   }
+  },
+  "E0.03_1.6_0.45": {
+   "appr": {
+    "tickets": 0,
+    "gagnes": 0,
+    "attendusModele": 0,
+    "attendusMarche": 0,
+    "taux": null,
+    "coteMoy": null,
+    "selMoy": null,
+    "roiTicket": null,
+    "roiIC": null,
+    "evAvantMatch": null,
+    "evCloture": null,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 0,
+     "runs": 1,
+     "safesFull": 0,
+     "safe": 0,
+     "injected": 100,
+     "capitalEnd": 100,
+     "net": 0,
+     "roi": 0,
+     "peak": 100,
+     "bestStreak": 0,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "valid": {
+    "tickets": 0,
+    "gagnes": 0,
+    "attendusModele": 0,
+    "attendusMarche": 0,
+    "taux": null,
+    "coteMoy": null,
+    "selMoy": null,
+    "roiTicket": null,
+    "roiIC": null,
+    "evAvantMatch": null,
+    "evCloture": null,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 0,
+     "runs": 1,
+     "safesFull": 0,
+     "safe": 0,
+     "injected": 100,
+     "capitalEnd": 100,
+     "net": 0,
+     "roi": 0,
+     "peak": 100,
+     "bestStreak": 0,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   }
+  },
+  "E0.03_1.6_0.6": {
+   "appr": {
+    "tickets": 0,
+    "gagnes": 0,
+    "attendusModele": 0,
+    "attendusMarche": 0,
+    "taux": null,
+    "coteMoy": null,
+    "selMoy": null,
+    "roiTicket": null,
+    "roiIC": null,
+    "evAvantMatch": null,
+    "evCloture": null,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 0,
+     "runs": 1,
+     "safesFull": 0,
+     "safe": 0,
+     "injected": 100,
+     "capitalEnd": 100,
+     "net": 0,
+     "roi": 0,
+     "peak": 100,
+     "bestStreak": 0,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "valid": {
+    "tickets": 0,
+    "gagnes": 0,
+    "attendusModele": 0,
+    "attendusMarche": 0,
+    "taux": null,
+    "coteMoy": null,
+    "selMoy": null,
+    "roiTicket": null,
+    "roiIC": null,
+    "evAvantMatch": null,
+    "evCloture": null,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 0,
+     "runs": 1,
+     "safesFull": 0,
+     "safe": 0,
+     "injected": 100,
+     "capitalEnd": 100,
+     "net": 0,
+     "roi": 0,
+     "peak": 100,
+     "bestStreak": 0,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   }
+  },
+  "E0.03_2.5_0.3": {
+   "appr": {
+    "tickets": 1,
+    "gagnes": 0,
+    "attendusModele": 0.416,
+    "attendusMarche": 0.429,
+    "taux": 0,
+    "coteMoy": 2.42,
+    "selMoy": 1,
+    "roiTicket": -1,
+    "roiIC": null,
+    "evAvantMatch": 0.038,
+    "evCloture": -0.031,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 1,
+     "runs": 2,
+     "safesFull": 0,
+     "safe": 0,
+     "injected": 200,
+     "capitalEnd": 100,
+     "net": -100,
+     "roi": -0.5,
+     "peak": 100,
+     "bestStreak": 0,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "valid": {
+    "tickets": 0,
+    "gagnes": 0,
+    "attendusModele": 0,
+    "attendusMarche": 0,
+    "taux": null,
+    "coteMoy": null,
+    "selMoy": null,
+    "roiTicket": null,
+    "roiIC": null,
+    "evAvantMatch": null,
+    "evCloture": null,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 0,
+     "runs": 1,
+     "safesFull": 0,
+     "safe": 0,
+     "injected": 100,
+     "capitalEnd": 100,
+     "net": 0,
+     "roi": 0,
+     "peak": 100,
+     "bestStreak": 0,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   }
+  },
+  "E0.03_2.5_0.45": {
+   "appr": {
+    "tickets": 0,
+    "gagnes": 0,
+    "attendusModele": 0,
+    "attendusMarche": 0,
+    "taux": null,
+    "coteMoy": null,
+    "selMoy": null,
+    "roiTicket": null,
+    "roiIC": null,
+    "evAvantMatch": null,
+    "evCloture": null,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 0,
+     "runs": 1,
+     "safesFull": 0,
+     "safe": 0,
+     "injected": 100,
+     "capitalEnd": 100,
+     "net": 0,
+     "roi": 0,
+     "peak": 100,
+     "bestStreak": 0,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "valid": {
+    "tickets": 0,
+    "gagnes": 0,
+    "attendusModele": 0,
+    "attendusMarche": 0,
+    "taux": null,
+    "coteMoy": null,
+    "selMoy": null,
+    "roiTicket": null,
+    "roiIC": null,
+    "evAvantMatch": null,
+    "evCloture": null,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 0,
+     "runs": 1,
+     "safesFull": 0,
+     "safe": 0,
+     "injected": 100,
+     "capitalEnd": 100,
+     "net": 0,
+     "roi": 0,
+     "peak": 100,
+     "bestStreak": 0,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   }
+  },
+  "E0.03_2.5_0.6": {
+   "appr": {
+    "tickets": 0,
+    "gagnes": 0,
+    "attendusModele": 0,
+    "attendusMarche": 0,
+    "taux": null,
+    "coteMoy": null,
+    "selMoy": null,
+    "roiTicket": null,
+    "roiIC": null,
+    "evAvantMatch": null,
+    "evCloture": null,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 0,
+     "runs": 1,
+     "safesFull": 0,
+     "safe": 0,
+     "injected": 100,
+     "capitalEnd": 100,
+     "net": 0,
+     "roi": 0,
+     "peak": 100,
+     "bestStreak": 0,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "valid": {
+    "tickets": 0,
+    "gagnes": 0,
+    "attendusModele": 0,
+    "attendusMarche": 0,
+    "taux": null,
+    "coteMoy": null,
+    "selMoy": null,
+    "roiTicket": null,
+    "roiIC": null,
+    "evAvantMatch": null,
+    "evCloture": null,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 0,
+     "runs": 1,
+     "safesFull": 0,
+     "safe": 0,
+     "injected": 100,
+     "capitalEnd": 100,
+     "net": 0,
+     "roi": 0,
+     "peak": 100,
+     "bestStreak": 0,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   }
+  },
+  "E0.03_5_0.3": {
+   "appr": {
+    "tickets": 6,
+    "gagnes": 2,
+    "attendusModele": 1.994,
+    "attendusMarche": 2.017,
+    "taux": 0.333,
+    "coteMoy": 3.135,
+    "selMoy": 1,
+    "roiTicket": 0.1,
+    "roiIC": null,
+    "evAvantMatch": 0.038,
+    "evCloture": -0.048,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 6,
+     "runs": 5,
+     "safesFull": 0,
+     "safe": 330,
+     "injected": 500,
+     "capitalEnd": 100,
+     "net": -70,
+     "roi": -0.14,
+     "peak": 175,
+     "bestStreak": 1,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "valid": {
+    "tickets": 1,
+    "gagnes": 1,
+    "attendusModele": 0.475,
+    "attendusMarche": 0.475,
+    "taux": 1,
+    "coteMoy": 5,
+    "selMoy": 1,
+    "roiTicket": 4,
+    "roiIC": null,
+    "evAvantMatch": 1.376,
+    "evCloture": -0.271,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 1,
+     "runs": 1,
+     "safesFull": 0,
+     "safe": 250,
+     "injected": 100,
+     "capitalEnd": 250,
+     "net": 400,
+     "roi": 4,
+     "peak": 250,
+     "bestStreak": 1,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   }
+  },
+  "E0.03_5_0.45": {
+   "appr": {
+    "tickets": 0,
+    "gagnes": 0,
+    "attendusModele": 0,
+    "attendusMarche": 0,
+    "taux": null,
+    "coteMoy": null,
+    "selMoy": null,
+    "roiTicket": null,
+    "roiIC": null,
+    "evAvantMatch": null,
+    "evCloture": null,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 0,
+     "runs": 1,
+     "safesFull": 0,
+     "safe": 0,
+     "injected": 100,
+     "capitalEnd": 100,
+     "net": 0,
+     "roi": 0,
+     "peak": 100,
+     "bestStreak": 0,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "valid": {
+    "tickets": 1,
+    "gagnes": 1,
+    "attendusModele": 0.475,
+    "attendusMarche": 0.475,
+    "taux": 1,
+    "coteMoy": 5,
+    "selMoy": 1,
+    "roiTicket": 4,
+    "roiIC": null,
+    "evAvantMatch": 1.376,
+    "evCloture": -0.271,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 1,
+     "runs": 1,
+     "safesFull": 0,
+     "safe": 250,
+     "injected": 100,
+     "capitalEnd": 250,
+     "net": 400,
+     "roi": 4,
+     "peak": 250,
+     "bestStreak": 1,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   }
+  },
+  "E0.03_5_0.6": {
+   "appr": {
+    "tickets": 0,
+    "gagnes": 0,
+    "attendusModele": 0,
+    "attendusMarche": 0,
+    "taux": null,
+    "coteMoy": null,
+    "selMoy": null,
+    "roiTicket": null,
+    "roiIC": null,
+    "evAvantMatch": null,
+    "evCloture": null,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 0,
+     "runs": 1,
+     "safesFull": 0,
+     "safe": 0,
+     "injected": 100,
+     "capitalEnd": 100,
+     "net": 0,
+     "roi": 0,
+     "peak": 100,
+     "bestStreak": 0,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "valid": {
+    "tickets": 0,
+    "gagnes": 0,
+    "attendusModele": 0,
+    "attendusMarche": 0,
+    "taux": null,
+    "coteMoy": null,
+    "selMoy": null,
+    "roiTicket": null,
+    "roiIC": null,
+    "evAvantMatch": null,
+    "evCloture": null,
+    "evClotureIC": null,
+    "parcours": {
+     "tickets": 0,
+     "runs": 1,
+     "safesFull": 0,
+     "safe": 0,
+     "injected": 100,
+     "capitalEnd": 100,
+     "net": 0,
+     "roi": 0,
+     "peak": 100,
+     "bestStreak": 0,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   }
+  },
+  "X0.45_1.6": {
+   "appr": {
+    "tickets": 96,
+    "gagnes": 52,
+    "attendusModele": 43.412,
+    "attendusMarche": 41.753,
+    "taux": 0.542,
+    "coteMoy": 2.118,
+    "selMoy": 2.208,
+    "roiTicket": 0.155,
+    "roiIC": [
+     -0.053,
+     0.325
+    ],
+    "evAvantMatch": -0.08,
+    "evCloture": -0.073,
+    "evClotureIC": [
+     -0.088,
+     -0.061
+    ],
+    "parcours": {
+     "tickets": 96,
+     "runs": 45,
+     "safesFull": 5,
+     "safe": 5517.49,
+     "injected": 4500,
+     "capitalEnd": 100,
+     "net": 1117.49,
+     "roi": 0.25,
+     "peak": 258.67,
+     "bestStreak": 4,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "valid": {
+    "tickets": 96,
+    "gagnes": 42,
+    "attendusModele": 43.254,
+    "attendusMarche": 41.554,
+    "taux": 0.438,
+    "coteMoy": 2.129,
+    "selMoy": 2.146,
+    "roiTicket": -0.075,
+    "roiIC": [
+     -0.231,
+     0.146
+    ],
+    "evAvantMatch": -0.081,
+    "evCloture": -0.068,
+    "evClotureIC": [
+     -0.08,
+     -0.057
+    ],
+    "parcours": {
+     "tickets": 96,
+     "runs": 55,
+     "safesFull": 2,
+     "safe": 4369.05,
+     "injected": 5500,
+     "capitalEnd": 100,
+     "net": -1030.95,
+     "roi": -0.19,
+     "peak": 614.84,
+     "bestStreak": 5,
+     "milestones": {
+      "500": 1,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   }
+  },
+  "X0.45_2.5": {
+   "appr": {
+    "tickets": 115,
+    "gagnes": 60,
+    "attendusModele": 54.422,
+    "attendusMarche": 53.755,
+    "taux": 0.522,
+    "coteMoy": 2.07,
+    "selMoy": 1.2,
+    "roiTicket": 0.072,
+    "roiIC": [
+     -0.112,
+     0.268
+    ],
+    "evAvantMatch": -0.035,
+    "evCloture": -0.034,
+    "evClotureIC": [
+     -0.045,
+     -0.024
+    ],
+    "parcours": {
+     "tickets": 115,
+     "runs": 56,
+     "safesFull": 5,
+     "safe": 5448.49,
+     "injected": 5600,
+     "capitalEnd": 100,
+     "net": -51.51,
+     "roi": -0.01,
+     "peak": 1204.73,
+     "bestStreak": 7,
+     "milestones": {
+      "500": 2,
+      "1000": 1,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "valid": {
+    "tickets": 119,
+    "gagnes": 60,
+    "attendusModele": 56.436,
+    "attendusMarche": 55.699,
+    "taux": 0.504,
+    "coteMoy": 2.084,
+    "selMoy": 1.176,
+    "roiTicket": 0.06,
+    "roiIC": [
+     -0.126,
+     0.257
+    ],
+    "evAvantMatch": -0.029,
+    "evCloture": -0.018,
+    "evClotureIC": [
+     -0.028,
+     -0.003
+    ],
+    "parcours": {
+     "tickets": 119,
+     "runs": 60,
+     "safesFull": 4,
+     "safe": 6088.92,
+     "injected": 6000,
+     "capitalEnd": 103.03,
+     "net": 191.95,
+     "roi": 0.03,
+     "peak": 783.32,
+     "bestStreak": 6,
+     "milestones": {
+      "500": 1,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   }
+  },
+  "X0.6_1.6": {
+   "appr": {
+    "tickets": 96,
+    "gagnes": 51,
+    "attendusModele": 43.555,
+    "attendusMarche": 41.88,
+    "taux": 0.531,
+    "coteMoy": 2.111,
+    "selMoy": 2.208,
+    "roiTicket": 0.127,
+    "roiIC": [
+     -0.091,
+     0.298
+    ],
+    "evAvantMatch": -0.081,
+    "evCloture": -0.072,
+    "evClotureIC": [
+     -0.087,
+     -0.06
+    ],
+    "parcours": {
+     "tickets": 96,
+     "runs": 46,
+     "safesFull": 5,
+     "safe": 5367.39,
+     "injected": 4600,
+     "capitalEnd": 100,
+     "net": 867.39,
+     "roi": 0.19,
+     "peak": 258.67,
+     "bestStreak": 4,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "valid": {
+    "tickets": 95,
+    "gagnes": 41,
+    "attendusModele": 42.768,
+    "attendusMarche": 41.032,
+    "taux": 0.432,
+    "coteMoy": 2.133,
+    "selMoy": 2.158,
+    "roiTicket": -0.088,
+    "roiIC": [
+     -0.269,
+     0.15
+    ],
+    "evAvantMatch": -0.081,
+    "evCloture": -0.069,
+    "evClotureIC": [
+     -0.082,
+     -0.058
+    ],
+    "parcours": {
+     "tickets": 95,
+     "runs": 55,
+     "safesFull": 3,
+     "safe": 4230.02,
+     "injected": 5500,
+     "capitalEnd": 100,
+     "net": -1169.98,
+     "roi": -0.21,
+     "peak": 614.84,
+     "bestStreak": 5,
+     "milestones": {
+      "500": 1,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   }
+  },
+  "X0.6_2.5": {
+   "appr": {
+    "tickets": 97,
+    "gagnes": 55,
+    "attendusModele": 44.099,
+    "attendusMarche": 42.433,
+    "taux": 0.567,
+    "coteMoy": 2.109,
+    "selMoy": 2.165,
+    "roiTicket": 0.2,
+    "roiIC": [
+     0.019,
+     0.376
+    ],
+    "evAvantMatch": -0.079,
+    "evCloture": -0.064,
+    "evClotureIC": [
+     -0.077,
+     -0.052
+    ],
+    "parcours": {
+     "tickets": 97,
+     "runs": 43,
+     "safesFull": 7,
+     "safe": 5759.57,
+     "injected": 4300,
+     "capitalEnd": 100,
+     "net": 1559.57,
+     "roi": 0.36,
+     "peak": 226.04,
+     "bestStreak": 4,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "valid": {
+    "tickets": 97,
+    "gagnes": 41,
+    "attendusModele": 43.675,
+    "attendusMarche": 41.893,
+    "taux": 0.423,
+    "coteMoy": 2.14,
+    "selMoy": 2.113,
+    "roiTicket": -0.107,
+    "roiIC": [
+     -0.292,
+     0.117
+    ],
+    "evAvantMatch": -0.078,
+    "evCloture": -0.066,
+    "evClotureIC": [
+     -0.078,
+     -0.054
+    ],
+    "parcours": {
+     "tickets": 97,
+     "runs": 57,
+     "safesFull": 1,
+     "safe": 4453.44,
+     "injected": 5700,
+     "capitalEnd": 100,
+     "net": -1146.56,
+     "roi": -0.2,
+     "peak": 152.59,
+     "bestStreak": 4,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   }
+  },
+  "X0.7_1.6": {
+   "appr": {
+    "tickets": 92,
+    "gagnes": 34,
+    "attendusModele": 41.121,
+    "attendusMarche": 39.048,
+    "taux": 0.37,
+    "coteMoy": 2.082,
+    "selMoy": 3.033,
+    "roiTicket": -0.234,
+    "roiIC": [
+     -0.44,
+     -0.003
+    ],
+    "evAvantMatch": -0.117,
+    "evCloture": -0.102,
+    "evClotureIC": [
+     -0.114,
+     -0.09
+    ],
+    "parcours": {
+     "tickets": 92,
+     "runs": 59,
+     "safesFull": 0,
+     "safe": 3570.16,
+     "injected": 5900,
+     "capitalEnd": 100,
+     "net": -2229.84,
+     "roi": -0.38,
+     "peak": 127.68,
+     "bestStreak": 3,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "valid": {
+    "tickets": 90,
+    "gagnes": 42,
+    "attendusModele": 39.359,
+    "attendusMarche": 37.243,
+    "taux": 0.467,
+    "coteMoy": 2.13,
+    "selMoy": 3.022,
+    "roiTicket": -0.009,
+    "roiIC": [
+     -0.269,
+     0.218
+    ],
+    "evAvantMatch": -0.121,
+    "evCloture": -0.113,
+    "evClotureIC": [
+     -0.123,
+     -0.104
+    ],
+    "parcours": {
+     "tickets": 90,
+     "runs": 49,
+     "safesFull": 1,
+     "safe": 4398.94,
+     "injected": 4900,
+     "capitalEnd": 102.41,
+     "net": -398.65,
+     "roi": -0.08,
+     "peak": 415.6,
+     "bestStreak": 5,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   }
+  },
+  "X0.7_2.5": {
+   "appr": {
+    "tickets": 92,
+    "gagnes": 34,
+    "attendusModele": 41.121,
+    "attendusMarche": 39.048,
+    "taux": 0.37,
+    "coteMoy": 2.082,
+    "selMoy": 3.033,
+    "roiTicket": -0.234,
+    "roiIC": [
+     -0.44,
+     -0.003
+    ],
+    "evAvantMatch": -0.117,
+    "evCloture": -0.102,
+    "evClotureIC": [
+     -0.114,
+     -0.09
+    ],
+    "parcours": {
+     "tickets": 92,
+     "runs": 59,
+     "safesFull": 0,
+     "safe": 3570.16,
+     "injected": 5900,
+     "capitalEnd": 100,
+     "net": -2229.84,
+     "roi": -0.38,
+     "peak": 127.68,
+     "bestStreak": 3,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "valid": {
+    "tickets": 90,
+    "gagnes": 42,
+    "attendusModele": 39.359,
+    "attendusMarche": 37.243,
+    "taux": 0.467,
+    "coteMoy": 2.13,
+    "selMoy": 3.022,
+    "roiTicket": -0.009,
+    "roiIC": [
+     -0.269,
+     0.218
+    ],
+    "evAvantMatch": -0.121,
+    "evCloture": -0.113,
+    "evClotureIC": [
+     -0.123,
+     -0.104
+    ],
+    "parcours": {
+     "tickets": 90,
+     "runs": 49,
+     "safesFull": 1,
+     "safe": 4398.94,
+     "injected": 4900,
+     "capitalEnd": 102.41,
+     "net": -398.65,
+     "roi": -0.08,
+     "peak": 415.6,
+     "bestStreak": 5,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   }
+  },
+  "K1N2": {
+   "appr": {
+    "tickets": 84,
+    "gagnes": 38,
+    "attendusModele": 37.91,
+    "attendusMarche": 36.196,
+    "taux": 0.452,
+    "coteMoy": 2.15,
+    "selMoy": 2.25,
+    "roiTicket": -0.027,
+    "roiIC": [
+     -0.248,
+     0.216
+    ],
+    "evAvantMatch": -0.077,
+    "evCloture": -0.058,
+    "evClotureIC": [
+     -0.071,
+     -0.044
+    ],
+    "parcours": {
+     "tickets": 84,
+     "runs": 47,
+     "safesFull": 3,
+     "safe": 3978.48,
+     "injected": 4700,
+     "capitalEnd": 100,
+     "net": -621.52,
+     "roi": -0.13,
+     "peak": 477.15,
+     "bestStreak": 5,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "valid": {
+    "tickets": 76,
+    "gagnes": 34,
+    "attendusModele": 35.122,
+    "attendusMarche": 33.32,
+    "taux": 0.447,
+    "coteMoy": 2.104,
+    "selMoy": 2.158,
+    "roiTicket": -0.058,
+    "roiIC": [
+     -0.277,
+     0.188
+    ],
+    "evAvantMatch": -0.079,
+    "evCloture": -0.062,
+    "evClotureIC": [
+     -0.078,
+     -0.046
+    ],
+    "parcours": {
+     "tickets": 76,
+     "runs": 43,
+     "safesFull": 2,
+     "safe": 3375.48,
+     "injected": 4300,
+     "capitalEnd": 101.74,
+     "net": -822.78,
+     "roi": -0.19,
+     "peak": 446.39,
+     "bestStreak": 5,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   }
+  },
+  "K1N2+DC": {
+   "appr": {
+    "tickets": 94,
+    "gagnes": 46,
+    "attendusModele": 43.21,
+    "attendusMarche": 41.398,
+    "taux": 0.489,
+    "coteMoy": 2.084,
+    "selMoy": 2.277,
+    "roiTicket": 0.02,
+    "roiIC": [
+     -0.182,
+     0.209
+    ],
+    "evAvantMatch": -0.083,
+    "evCloture": -0.071,
+    "evClotureIC": [
+     -0.083,
+     -0.058
+    ],
+    "parcours": {
+     "tickets": 94,
+     "runs": 49,
+     "safesFull": 2,
+     "safe": 4634.37,
+     "injected": 4900,
+     "capitalEnd": 100,
+     "net": -165.63,
+     "roi": -0.03,
+     "peak": 306.97,
+     "bestStreak": 5,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "valid": {
+    "tickets": 94,
+    "gagnes": 44,
+    "attendusModele": 43.431,
+    "attendusMarche": 41.518,
+    "taux": 0.468,
+    "coteMoy": 2.067,
+    "selMoy": 2.181,
+    "roiTicket": -0.034,
+    "roiIC": [
+     -0.273,
+     0.166
+    ],
+    "evAvantMatch": -0.087,
+    "evCloture": -0.073,
+    "evClotureIC": [
+     -0.086,
+     -0.061
+    ],
+    "parcours": {
+     "tickets": 94,
+     "runs": 51,
+     "safesFull": 3,
+     "safe": 4149.35,
+     "injected": 5100,
+     "capitalEnd": 106.38,
+     "net": -844.27,
+     "roi": -0.17,
+     "peak": 986.87,
+     "bestStreak": 7,
+     "milestones": {
+      "500": 1,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   }
+  }
+ },
+ "walkForward": {
+  "L": {
+   "choisiSur2023_24": "L2",
+   "appr": -0.029,
+   "valid2024_25": -0.02,
+   "roiValid": 0.032,
+   "ticketsValid": 118
+  },
+  "X": {
+   "choisiSur2023_24": "X0.45_2.5",
+   "appr": -0.034,
+   "valid2024_25": -0.018,
+   "roiValid": 0.06,
+   "ticketsValid": 119
+  },
+  "K": {
+   "choisiSur2023_24": "K1N2",
+   "appr": -0.058,
+   "valid2024_25": -0.062,
+   "roiValid": -0.058,
+   "ticketsValid": 76
+  }
+ },
+ "gel": {
+  "at": "2026-12-20T16:33:34.044Z",
+  "meilleursParFamille": {
+   "L": "L3",
+   "X": "X0.45_2.5",
+   "K": "K1N2"
+  },
+  "champion": "L3",
+  "configChampion": {
+   "fam": "L",
+   "id": "L3",
+   "name": "Baseline limitée à 3 sélection(s)",
+   "sc": {
+    "id": "claude",
+    "label": "Simulation Claude",
+    "lo": 2,
+    "hi": 1000000,
+    "maxLegs": 3,
+    "maxLegOdds": 2.2,
+    "stake": 1,
+    "legPMin": 0.45
+   }
+  }
+ },
+ "test": {
+  "B0": {
+   "name": "Baseline actuelle (favoris nets ≥ 60 %, cote ≤ 1,60 par sélection)",
+   "tickets": 95,
+   "gagnes": 42,
+   "attendusModele": 43.976,
+   "attendusMarche": 42.552,
+   "taux": 0.442,
+   "coteMoy": 2.077,
+   "selMoy": 2.2,
+   "roiTicket": -0.078,
+   "roiIC": [
+    -0.26,
+    0.13
+   ],
+   "evAvantMatch": -0.071,
+   "evCloture": -0.073,
+   "evClotureIC": [
+    -0.085,
+    -0.061
+   ],
+   "parcours": {
+    "tickets": 95,
+    "runs": 54,
+    "safesFull": 1,
+    "safe": 4479.77,
+    "injected": 5400,
+    "capitalEnd": 100.8,
+    "net": -819.43,
+    "roi": -0.15,
+    "peak": 153.93,
+    "bestStreak": 4,
+    "milestones": {
+     "500": 0,
+     "1000": 0,
+     "5000": 0,
+     "10000": 0,
+     "50000": 0,
+     "100000": 0,
+     "1000000": 0
+    }
+   }
+  },
+  "B1": {
+   "name": "Version des parcours 1 à 3 (chance ≥ 40 %, cote ≤ 50 par sélection)",
+   "tickets": 104,
+   "gagnes": 48,
+   "attendusModele": 49.663,
+   "attendusMarche": 48.608,
+   "taux": 0.462,
+   "coteMoy": 2.085,
+   "selMoy": 1.26,
+   "roiTicket": -0.029,
+   "roiIC": [
+    -0.233,
+    0.158
+   ],
+   "evAvantMatch": -0.027,
+   "evCloture": -0.033,
+   "evClotureIC": [
+    -0.045,
+    -0.023
+   ],
+   "parcours": {
+    "tickets": 104,
+    "runs": 57,
+    "safesFull": 1,
+    "safe": 5064.14,
+    "injected": 5700,
+    "capitalEnd": 100,
+    "net": -535.86,
+    "roi": -0.09,
+    "peak": 347.92,
+    "bestStreak": 5,
+    "milestones": {
+     "500": 0,
+     "1000": 0,
+     "5000": 0,
+     "10000": 0,
+     "50000": 0,
+     "100000": 0,
+     "1000000": 0
+    }
+   }
+  },
+  "M0": {
+   "name": "Baseline, probabilités du marché seul (sans le modèle)",
+   "tickets": 95,
+   "gagnes": 45,
+   "attendusModele": 42.843,
+   "attendusMarche": 42.843,
+   "taux": 0.474,
+   "coteMoy": 2.085,
+   "selMoy": 2.116,
+   "roiTicket": -0.009,
+   "roiIC": [
+    -0.203,
+    0.197
+   ],
+   "evAvantMatch": -0.061,
+   "evCloture": -0.071,
+   "evClotureIC": [
+    -0.083,
+    -0.06
+   ],
+   "parcours": {
+    "tickets": 95,
+    "runs": 51,
+    "safesFull": 2,
+    "safe": 4543.17,
+    "injected": 5100,
+    "capitalEnd": 100,
+    "net": -456.83,
+    "roi": -0.09,
+    "peak": 609.67,
+    "bestStreak": 6,
+    "milestones": {
+     "500": 1,
+     "1000": 0,
+     "5000": 0,
+     "10000": 0,
+     "50000": 0,
+     "100000": 0,
+     "1000000": 0
+    }
+   }
+  },
+  "L3": {
+   "name": "Baseline limitée à 3 sélection(s)",
+   "tickets": 104,
+   "gagnes": 48,
+   "attendusModele": 49.789,
+   "attendusMarche": 48.7,
+   "taux": 0.462,
+   "coteMoy": 2.078,
+   "selMoy": 1.288,
+   "roiTicket": -0.036,
+   "roiIC": [
+    -0.223,
+    0.153
+   ],
+   "evAvantMatch": -0.028,
+   "evCloture": -0.037,
+   "evClotureIC": [
+    -0.048,
+    -0.026
+   ],
+   "parcours": {
+    "tickets": 104,
+    "runs": 57,
+    "safesFull": 1,
+    "safe": 5009.77,
+    "injected": 5700,
+    "capitalEnd": 105,
+    "net": -585.23,
+    "roi": -0.1,
+    "peak": 324.76,
+    "bestStreak": 5,
+    "milestones": {
+     "500": 0,
+     "1000": 0,
+     "5000": 0,
+     "10000": 0,
+     "50000": 0,
+     "100000": 0,
+     "1000000": 0
+    }
+   }
+  },
+  "X0.45_2.5": {
+   "name": "Espérance maximale (chance ≥ 45 %, cote ≤ 2.5)",
+   "tickets": 111,
+   "gagnes": 49,
+   "attendusModele": 52.613,
+   "attendusMarche": 51.903,
+   "taux": 0.441,
+   "coteMoy": 2.103,
+   "selMoy": 1.144,
+   "roiTicket": -0.077,
+   "roiIC": [
+    -0.259,
+    0.115
+   ],
+   "evAvantMatch": -0.023,
+   "evCloture": -0.037,
+   "evClotureIC": [
+    -0.048,
+    -0.026
+   ],
+   "parcours": {
+    "tickets": 111,
+    "runs": 63,
+    "safesFull": 2,
+    "safe": 5106.76,
+    "injected": 6300,
+    "capitalEnd": 105,
+    "net": -1088.24,
+    "roi": -0.17,
+    "peak": 369.38,
+    "bestStreak": 5,
+    "milestones": {
+     "500": 0,
+     "1000": 0,
+     "5000": 0,
+     "10000": 0,
+     "50000": 0,
+     "100000": 0,
+     "1000000": 0
+    }
+   }
+  },
+  "K1N2": {
+   "name": "Baseline, marchés 1N2 seulement",
+   "tickets": 71,
+   "gagnes": 31,
+   "attendusModele": 32.622,
+   "attendusMarche": 31.276,
+   "taux": 0.437,
+   "coteMoy": 2.133,
+   "selMoy": 2.254,
+   "roiTicket": -0.061,
+   "roiIC": [
+    -0.273,
+    0.196
+   ],
+   "evAvantMatch": -0.062,
+   "evCloture": -0.06,
+   "evClotureIC": [
+    -0.073,
+    -0.045
+   ],
+   "parcours": {
+    "tickets": 71,
+    "runs": 41,
+    "safesFull": 2,
+    "safe": 3143.76,
+    "injected": 4100,
+    "capitalEnd": 100,
+    "net": -856.24,
+    "roi": -0.21,
+    "peak": 666.66,
+    "bestStreak": 5,
+    "milestones": {
+     "500": 1,
+     "1000": 0,
+     "5000": 0,
+     "10000": 0,
+     "50000": 0,
+     "100000": 0,
+     "1000000": 0
+    }
+   }
+  }
+ },
+ "paliers": {
+  "B0": {
+   "realise": {
+    "chanceTicket": 0.47,
+    "coteGeo": 2.077,
+    "gainsNecessaires": {
+     "500": 6,
+     "1000": 7,
+     "5000": 9,
+     "10000": 10,
+     "50000": 12,
+     "100000": 13,
+     "1000000": 16
+    },
+    "probaParParcours": {
+     "500": 0.0108,
+     "1000": 0.00508,
+     "5000": 0.00112,
+     "10000": 0.000528,
+     "50000": 0.000117,
+     "100000": 0.0000549,
+     "1000000": 0.0000057
+    }
+   },
+   "coteJusteCloture": {
+    "chanceTicket": 0.448,
+    "coteGeo": 2.077,
+    "gainsNecessaires": {
+     "500": 6,
+     "1000": 7,
+     "5000": 9,
+     "10000": 10,
+     "50000": 12,
+     "100000": 13,
+     "1000000": 16
+    },
+    "probaParParcours": {
+     "500": 0.00806,
+     "1000": 0.00361,
+     "5000": 0.000724,
+     "10000": 0.000324,
+     "50000": 0.000065,
+     "100000": 0.0000291,
+     "1000000": 0.00000261
+    }
+   }
+  },
+  "B1": {
+   "realise": {
+    "chanceTicket": 0.486,
+    "coteGeo": 2.071,
+    "gainsNecessaires": {
+     "500": 6,
+     "1000": 7,
+     "5000": 9,
+     "10000": 10,
+     "50000": 12,
+     "100000": 13,
+     "1000000": 17
+    },
+    "probaParParcours": {
+     "500": 0.0133,
+     "1000": 0.00645,
+     "5000": 0.00153,
+     "10000": 0.000743,
+     "50000": 0.000176,
+     "100000": 0.0000855,
+     "1000000": 0.00000479
+    }
+   },
+   "coteJusteCloture": {
+    "chanceTicket": 0.469,
+    "coteGeo": 2.071,
+    "gainsNecessaires": {
+     "500": 6,
+     "1000": 7,
+     "5000": 9,
+     "10000": 10,
+     "50000": 12,
+     "100000": 13,
+     "1000000": 17
+    },
+    "probaParParcours": {
+     "500": 0.0107,
+     "1000": 0.00501,
+     "5000": 0.0011,
+     "10000": 0.000517,
+     "50000": 0.000114,
+     "100000": 0.0000534,
+     "1000000": 0.00000259
+    }
+   }
+  },
+  "M0": {
+   "realise": {
+    "chanceTicket": 0.481,
+    "coteGeo": 2.076,
+    "gainsNecessaires": {
+     "500": 6,
+     "1000": 7,
+     "5000": 9,
+     "10000": 10,
+     "50000": 12,
+     "100000": 13,
+     "1000000": 17
+    },
+    "probaParParcours": {
+     "500": 0.0123,
+     "1000": 0.00592,
+     "5000": 0.00137,
+     "10000": 0.000657,
+     "50000": 0.000152,
+     "100000": 0.0000729,
+     "1000000": 0.00000389
+    }
+   },
+   "coteJusteCloture": {
+    "chanceTicket": 0.45,
+    "coteGeo": 2.076,
+    "gainsNecessaires": {
+     "500": 6,
+     "1000": 7,
+     "5000": 9,
+     "10000": 10,
+     "50000": 12,
+     "100000": 13,
+     "1000000": 17
+    },
+    "probaParParcours": {
+     "500": 0.00826,
+     "1000": 0.00371,
+     "5000": 0.00075,
+     "10000": 0.000337,
+     "50000": 0.0000682,
+     "100000": 0.0000307,
+     "1000000": 0.00000125
+    }
+   }
+  },
+  "L3": {
+   "realise": {
+    "chanceTicket": 0.505,
+    "coteGeo": 2.063,
+    "gainsNecessaires": {
+     "500": 6,
+     "1000": 7,
+     "5000": 9,
+     "10000": 10,
+     "50000": 13,
+     "100000": 14,
+     "1000000": 17
+    },
+    "probaParParcours": {
+     "500": 0.0165,
+     "1000": 0.00832,
+     "5000": 0.00212,
+     "10000": 0.00107,
+     "50000": 0.000137,
+     "100000": 0.0000692,
+     "1000000": 0.00000889
+    }
+   },
+   "coteJusteCloture": {
+    "chanceTicket": 0.471,
+    "coteGeo": 2.063,
+    "gainsNecessaires": {
+     "500": 6,
+     "1000": 7,
+     "5000": 9,
+     "10000": 10,
+     "50000": 13,
+     "100000": 14,
+     "1000000": 17
+    },
+    "probaParParcours": {
+     "500": 0.0109,
+     "1000": 0.00514,
+     "5000": 0.00114,
+     "10000": 0.000537,
+     "50000": 0.0000561,
+     "100000": 0.0000264,
+     "1000000": 0.00000276
+    }
+   }
+  },
+  "X0.45_2.5": {
+   "realise": {
+    "chanceTicket": 0.49,
+    "coteGeo": 2.08,
+    "gainsNecessaires": {
+     "500": 6,
+     "1000": 7,
+     "5000": 9,
+     "10000": 10,
+     "50000": 12,
+     "100000": 13,
+     "1000000": 16
+    },
+    "probaParParcours": {
+     "500": 0.0138,
+     "1000": 0.00677,
+     "5000": 0.00162,
+     "10000": 0.000796,
+     "50000": 0.000191,
+     "100000": 0.0000935,
+     "1000000": 0.000011
+    }
+   },
+   "coteJusteCloture": {
+    "chanceTicket": 0.467,
+    "coteGeo": 2.08,
+    "gainsNecessaires": {
+     "500": 6,
+     "1000": 7,
+     "5000": 9,
+     "10000": 10,
+     "50000": 12,
+     "100000": 13,
+     "1000000": 16
+    },
+    "probaParParcours": {
+     "500": 0.0104,
+     "1000": 0.00488,
+     "5000": 0.00107,
+     "10000": 0.000498,
+     "50000": 0.000109,
+     "100000": 0.0000509,
+     "1000000": 0.0000052
+    }
+   }
+  },
+  "K1N2": {
+   "realise": {
+    "chanceTicket": 0.446,
+    "coteGeo": 2.127,
+    "gainsNecessaires": {
+     "500": 6,
+     "1000": 7,
+     "5000": 9,
+     "10000": 10,
+     "50000": 12,
+     "100000": 13,
+     "1000000": 16
+    },
+    "probaParParcours": {
+     "500": 0.00786,
+     "1000": 0.0035,
+     "5000": 0.000697,
+     "10000": 0.000311,
+     "50000": 0.0000618,
+     "100000": 0.0000275,
+     "1000000": 0.00000244
+    }
+   },
+   "coteJusteCloture": {
+    "chanceTicket": 0.442,
+    "coteGeo": 2.127,
+    "gainsNecessaires": {
+     "500": 6,
+     "1000": 7,
+     "5000": 9,
+     "10000": 10,
+     "50000": 12,
+     "100000": 13,
+     "1000000": 16
+    },
+    "probaParParcours": {
+     "500": 0.00751,
+     "1000": 0.00332,
+     "5000": 0.00065,
+     "10000": 0.000288,
+     "50000": 0.0000563,
+     "100000": 0.0000249,
+     "1000000": 0.00000216
+    }
+   }
+  }
+ },
+ "bootstrap": {
+  "B0": {
+   "tirages": 4000,
+   "bloc": 5,
+   "net": {
+    "p05": -2383.5,
+    "median": -847.17,
+    "p95": 689.52,
+    "probaPositif": 0.175
+   },
+   "parcoursMedian": 54,
+   "coffresPleinsMedian": 1,
+   "capitalMaxMedian": 180.5,
+   "probaSaisonAtteint": {
+    "500": 0.168,
+    "1000": 0.056,
+    "5000": 0,
+    "10000": 0,
+    "50000": 0,
+    "100000": 0,
+    "1000000": 0
+   }
+  },
+  "B1": {
+   "tirages": 4000,
+   "bloc": 5,
+   "net": {
+    "p05": -2002.25,
+    "median": -566.19,
+    "p95": 815.09,
+    "probaPositif": 0.267
+   },
+   "parcoursMedian": 57,
+   "coffresPleinsMedian": 2,
+   "capitalMaxMedian": 266.8,
+   "probaSaisonAtteint": {
+    "500": 0.229,
+    "1000": 0.082,
+    "5000": 0.01,
+    "10000": 0.007,
+    "50000": 0,
+    "100000": 0,
+    "1000000": 0
+   }
+  },
+  "M0": {
+   "tirages": 4000,
+   "bloc": 5,
+   "net": {
+    "p05": -1849.31,
+    "median": -367.44,
+    "p95": 1053.62,
+    "probaPositif": 0.354
+   },
+   "parcoursMedian": 51,
+   "coffresPleinsMedian": 2,
+   "capitalMaxMedian": 309.08,
+   "probaSaisonAtteint": {
+    "500": 0.351,
+    "1000": 0.202,
+    "5000": 0.035,
+    "10000": 0.017,
+    "50000": 0,
+    "100000": 0,
+    "1000000": 0
+   }
+  },
+  "L3": {
+   "tirages": 4000,
+   "bloc": 5,
+   "net": {
+    "p05": -2107.2,
+    "median": -642.43,
+    "p95": 842.41,
+    "probaPositif": 0.249
+   },
+   "parcoursMedian": 57,
+   "coffresPleinsMedian": 2,
+   "capitalMaxMedian": 292.57,
+   "probaSaisonAtteint": {
+    "500": 0.217,
+    "1000": 0.071,
+    "5000": 0.011,
+    "10000": 0.005,
+    "50000": 0,
+    "100000": 0,
+    "1000000": 0
+   }
+  },
+  "X0.45_2.5": {
+   "tirages": 4000,
+   "bloc": 5,
+   "net": {
+    "p05": -2734.53,
+    "median": -1044.47,
+    "p95": 495.6,
+    "probaPositif": 0.133
+   },
+   "parcoursMedian": 63,
+   "coffresPleinsMedian": 2,
+   "capitalMaxMedian": 303.14,
+   "probaSaisonAtteint": {
+    "500": 0.321,
+    "1000": 0.138,
+    "5000": 0.008,
+    "10000": 0.002,
+    "50000": 0,
+    "100000": 0,
+    "1000000": 0
+   }
+  },
+  "K1N2": {
+   "tirages": 4000,
+   "bloc": 5,
+   "net": {
+    "p05": -1928.52,
+    "median": -692.5,
+    "p95": 549.12,
+    "probaPositif": 0.169
+   },
+   "parcoursMedian": 41,
+   "coffresPleinsMedian": 1,
+   "capitalMaxMedian": 320.45,
+   "probaSaisonAtteint": {
+    "500": 0.453,
+    "1000": 0.227,
+    "5000": 0.048,
+    "10000": 0.024,
+    "50000": 0.003,
+    "100000": 0,
+    "1000000": 0
+   }
+  }
+ },
+ "depart": {
+  "B0": {
+   "departs": 48,
+   "netMin": -1605.19,
+   "netMedian": -819.43,
+   "netMax": 11.62,
+   "partPositif": 0.083,
+   "meilleurPalier": 153.93
+  },
+  "B1": {
+   "departs": 48,
+   "netMin": -880.15,
+   "netMedian": -268.76,
+   "netMax": 345.38,
+   "partPositif": 0.271,
+   "meilleurPalier": 347.92
+  },
+  "M0": {
+   "departs": 48,
+   "netMin": -691.25,
+   "netMedian": -133.47,
+   "netMax": 470.01,
+   "partPositif": 0.292,
+   "meilleurPalier": 609.67
+  },
+  "L3": {
+   "departs": 48,
+   "netMin": -679.76,
+   "netMedian": -298.53,
+   "netMax": 335.38,
+   "partPositif": 0.208,
+   "meilleurPalier": 324.76
+  },
+  "X0.45_2.5": {
+   "departs": 48,
+   "netMin": -1515.4,
+   "netMedian": -745.74,
+   "netMax": 335.38,
+   "partPositif": 0.146,
+   "meilleurPalier": 369.38
+  },
+  "K1N2": {
+   "departs": 48,
+   "netMin": -1178.18,
+   "netMedian": -778.18,
+   "netMax": 275.58,
+   "partPositif": 0.271,
+   "meilleurPalier": 666.66
+  }
+ },
+ "contre": {
+  "B0": {
+   "cotes −3 % (marges françaises)": {
+    "tickets": 93,
+    "gagnes": 42,
+    "attendusModele": 40.15,
+    "attendusMarche": 39.037,
+    "taux": 0.452,
+    "coteMoy": 2.089,
+    "selMoy": 2.065,
+    "roiTicket": -0.056,
+    "roiIC": [
+     -0.259,
+     0.161
+    ],
+    "evAvantMatch": -0.124,
+    "evCloture": -0.123,
+    "evClotureIC": [
+     -0.138,
+     -0.11
+    ],
+    "parcours": {
+     "tickets": 93,
+     "runs": 52,
+     "safesFull": 0,
+     "safe": 4450.2,
+     "injected": 5200,
+     "capitalEnd": 122.21,
+     "net": -627.59,
+     "roi": -0.12,
+     "peak": 122.5,
+     "bestStreak": 3,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "cotes −5 % (marges françaises)": {
+    "tickets": 90,
+    "gagnes": 36,
+    "attendusModele": 36.639,
+    "attendusMarche": 35.797,
+    "taux": 0.4,
+    "coteMoy": 2.102,
+    "selMoy": 2.067,
+    "roiTicket": -0.164,
+    "roiIC": [
+     -0.374,
+     0.064
+    ],
+    "evAvantMatch": -0.165,
+    "evCloture": -0.169,
+    "evClotureIC": [
+     -0.183,
+     -0.154
+    ],
+    "parcours": {
+     "tickets": 90,
+     "runs": 55,
+     "safesFull": 1,
+     "safe": 3767.95,
+     "injected": 5500,
+     "capitalEnd": 112.63,
+     "net": -1619.42,
+     "roi": -0.29,
+     "peak": 152.82,
+     "bestStreak": 4,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "probabilités surestimées de 5 %": {
+    "tickets": 92,
+    "gagnes": 45,
+    "attendusModele": 37.545,
+    "attendusMarche": 40.736,
+    "taux": 0.489,
+    "coteMoy": 2.102,
+    "selMoy": 2.13,
+    "roiTicket": 0.034,
+    "roiIC": [
+     -0.17,
+     0.246
+    ],
+    "evAvantMatch": -0.071,
+    "evCloture": -0.071,
+    "evClotureIC": [
+     -0.085,
+     -0.06
+    ],
+    "parcours": {
+     "tickets": 92,
+     "runs": 48,
+     "safesFull": 1,
+     "safe": 4794.87,
+     "injected": 4800,
+     "capitalEnd": 116.64,
+     "net": 111.51,
+     "roi": 0.02,
+     "peak": 263.13,
+     "bestStreak": 4,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "1re moitié de saison": {
+    "tickets": 50,
+    "gagnes": 26,
+    "attendusModele": 22.927,
+    "attendusMarche": 22.01,
+    "taux": 0.52,
+    "coteMoy": 2.081,
+    "selMoy": 2.2,
+    "roiTicket": 0.087,
+    "roiIC": [
+     -0.187,
+     0.375
+    ],
+    "evAvantMatch": -0.086,
+    "evCloture": -0.088,
+    "evClotureIC": [
+     -0.103,
+     -0.075
+    ],
+    "parcours": {
+     "tickets": 50,
+     "runs": 25,
+     "safesFull": 0,
+     "safe": 2828.04,
+     "injected": 2500,
+     "capitalEnd": 100,
+     "net": 428.04,
+     "roi": 0.17,
+     "peak": 136.56,
+     "bestStreak": 3,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "2e moitié de saison": {
+    "tickets": 45,
+    "gagnes": 16,
+    "attendusModele": 21.049,
+    "attendusMarche": 20.542,
+    "taux": 0.356,
+    "coteMoy": 2.072,
+    "selMoy": 2.2,
+    "roiTicket": -0.262,
+    "roiIC": [
+     -0.541,
+     0.019
+    ],
+    "evAvantMatch": -0.055,
+    "evCloture": -0.057,
+    "evClotureIC": [
+     -0.073,
+     -0.04
+    ],
+    "parcours": {
+     "tickets": 45,
+     "runs": 30,
+     "safesFull": 1,
+     "safe": 1651.73,
+     "injected": 3000,
+     "capitalEnd": 100.8,
+     "net": -1247.47,
+     "roi": -0.42,
+     "peak": 153.93,
+     "bestStreak": 4,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "sans les 5 % de gains les plus élevés": {
+    "tickets": 90,
+    "gagnes": 37,
+    "attendusModele": 41.896,
+    "attendusMarche": 40.519,
+    "taux": 0.411,
+    "coteMoy": 2.068,
+    "selMoy": 2.2,
+    "roiTicket": -0.151,
+    "roiIC": [
+     -0.379,
+     0.06
+    ],
+    "evAvantMatch": -0.07,
+    "evCloture": -0.071,
+    "evClotureIC": [
+     -0.082,
+     -0.059
+    ],
+    "parcours": {
+     "tickets": 90,
+     "runs": 54,
+     "safesFull": 1,
+     "safe": 3834.98,
+     "injected": 5400,
+     "capitalEnd": 100.8,
+     "net": -1464.22,
+     "roi": -0.27,
+     "peak": 153.93,
+     "bestStreak": 4,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "sans PL": {
+    "tickets": 93,
+    "taux": 0.441,
+    "roiTicket": -0.083,
+    "evCloture": -0.075
+   },
+   "sans ELC": {
+    "tickets": 97,
+    "taux": 0.402,
+    "roiTicket": -0.158,
+    "evCloture": -0.082
+   },
+   "sans PD": {
+    "tickets": 91,
+    "taux": 0.473,
+    "roiTicket": -0.017,
+    "evCloture": -0.074
+   },
+   "sans SA": {
+    "tickets": 90,
+    "taux": 0.478,
+    "roiTicket": -0.004,
+    "evCloture": -0.082
+   },
+   "sans BL1": {
+    "tickets": 95,
+    "taux": 0.411,
+    "roiTicket": -0.146,
+    "evCloture": -0.071
+   },
+   "sans FL1": {
+    "tickets": 97,
+    "taux": 0.464,
+    "roiTicket": -0.033,
+    "evCloture": -0.07
+   },
+   "sans DED": {
+    "tickets": 90,
+    "taux": 0.467,
+    "roiTicket": -0.033,
+    "evCloture": -0.077
+   }
+  },
+  "B1": {
+   "cotes −3 % (marges françaises)": {
+    "tickets": 114,
+    "gagnes": 49,
+    "attendusModele": 51.499,
+    "attendusMarche": 50.699,
+    "taux": 0.43,
+    "coteMoy": 2.135,
+    "selMoy": 1.018,
+    "roiTicket": -0.076,
+    "roiIC": [
+     -0.326,
+     0.112
+    ],
+    "evAvantMatch": -0.051,
+    "evCloture": -0.071,
+    "evClotureIC": [
+     -0.082,
+     -0.061
+    ],
+    "parcours": {
+     "tickets": 114,
+     "runs": 66,
+     "safesFull": 0,
+     "safe": 5492.87,
+     "injected": 6600,
+     "capitalEnd": 100,
+     "net": -1007.13,
+     "roi": -0.15,
+     "peak": 141.59,
+     "bestStreak": 3,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "cotes −5 % (marges françaises)": {
+    "tickets": 108,
+    "gagnes": 53,
+    "attendusModele": 47.745,
+    "attendusMarche": 46.885,
+    "taux": 0.491,
+    "coteMoy": 2.147,
+    "selMoy": 1.028,
+    "roiTicket": 0.05,
+    "roiIC": [
+     -0.146,
+     0.262
+    ],
+    "evAvantMatch": -0.068,
+    "evCloture": -0.094,
+    "evClotureIC": [
+     -0.104,
+     -0.082
+    ],
+    "parcours": {
+     "tickets": 108,
+     "runs": 56,
+     "safesFull": 2,
+     "safe": 5617.93,
+     "injected": 5600,
+     "capitalEnd": 100,
+     "net": 117.93,
+     "roi": 0.02,
+     "peak": 777.84,
+     "bestStreak": 5,
+     "milestones": {
+      "500": 1,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "probabilités surestimées de 5 %": {
+    "tickets": 112,
+    "gagnes": 50,
+    "attendusModele": 50.471,
+    "attendusMarche": 52.53,
+    "taux": 0.446,
+    "coteMoy": 2.091,
+    "selMoy": 1,
+    "roiTicket": -0.064,
+    "roiIC": [
+     -0.268,
+     0.128
+    ],
+    "evAvantMatch": -0.021,
+    "evCloture": -0.024,
+    "evClotureIC": [
+     -0.036,
+     -0.012
+    ],
+    "parcours": {
+     "tickets": 112,
+     "runs": 63,
+     "safesFull": 3,
+     "safe": 5282.75,
+     "injected": 6300,
+     "capitalEnd": 100,
+     "net": -917.25,
+     "roi": -0.15,
+     "peak": 219.77,
+     "bestStreak": 4,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "1re moitié de saison": {
+    "tickets": 54,
+    "gagnes": 27,
+    "attendusModele": 25.663,
+    "attendusMarche": 25.029,
+    "taux": 0.5,
+    "coteMoy": 2.088,
+    "selMoy": 1.222,
+    "roiTicket": 0.059,
+    "roiIC": [
+     -0.219,
+     0.342
+    ],
+    "evAvantMatch": -0.033,
+    "evCloture": -0.038,
+    "evClotureIC": [
+     -0.053,
+     -0.022
+    ],
+    "parcours": {
+     "tickets": 54,
+     "runs": 28,
+     "safesFull": 1,
+     "safe": 2844.29,
+     "injected": 2800,
+     "capitalEnd": 100,
+     "net": 144.29,
+     "roi": 0.05,
+     "peak": 347.92,
+     "bestStreak": 5,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "2e moitié de saison": {
+    "tickets": 50,
+    "gagnes": 21,
+    "attendusModele": 24,
+    "attendusMarche": 23.579,
+    "taux": 0.42,
+    "coteMoy": 2.082,
+    "selMoy": 1.3,
+    "roiTicket": -0.123,
+    "roiIC": [
+     -0.419,
+     0.209
+    ],
+    "evAvantMatch": -0.019,
+    "evCloture": -0.028,
+    "evClotureIC": [
+     -0.045,
+     -0.009
+    ],
+    "parcours": {
+     "tickets": 50,
+     "runs": 30,
+     "safesFull": 0,
+     "safe": 2219.85,
+     "injected": 3000,
+     "capitalEnd": 100,
+     "net": -680.15,
+     "roi": -0.23,
+     "peak": 115.51,
+     "bestStreak": 3,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "sans les 5 % de gains les plus élevés": {
+    "tickets": 98,
+    "gagnes": 42,
+    "attendusModele": 47.04,
+    "attendusMarche": 46.052,
+    "taux": 0.429,
+    "coteMoy": 2.077,
+    "selMoy": 1.265,
+    "roiTicket": -0.105,
+    "roiIC": [
+     -0.322,
+     0.104
+    ],
+    "evAvantMatch": -0.025,
+    "evCloture": -0.031,
+    "evClotureIC": [
+     -0.044,
+     -0.019
+    ],
+    "parcours": {
+     "tickets": 98,
+     "runs": 57,
+     "safesFull": 1,
+     "safe": 4313.93,
+     "injected": 5700,
+     "capitalEnd": 100,
+     "net": -1286.07,
+     "roi": -0.23,
+     "peak": 347.92,
+     "bestStreak": 5,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "sans PL": {
+    "tickets": 105,
+    "taux": 0.533,
+    "roiTicket": 0.123,
+    "evCloture": -0.03
+   },
+   "sans ELC": {
+    "tickets": 106,
+    "taux": 0.443,
+    "roiTicket": -0.06,
+    "evCloture": -0.042
+   },
+   "sans PD": {
+    "tickets": 102,
+    "taux": 0.353,
+    "roiTicket": -0.258,
+    "evCloture": -0.038
+   },
+   "sans SA": {
+    "tickets": 104,
+    "taux": 0.462,
+    "roiTicket": -0.028,
+    "evCloture": -0.03
+   },
+   "sans BL1": {
+    "tickets": 106,
+    "taux": 0.491,
+    "roiTicket": 0.03,
+    "evCloture": -0.04
+   },
+   "sans FL1": {
+    "tickets": 104,
+    "taux": 0.49,
+    "roiTicket": 0.03,
+    "evCloture": -0.031
+   },
+   "sans DED": {
+    "tickets": 103,
+    "taux": 0.495,
+    "roiTicket": 0.039,
+    "evCloture": -0.028
+   }
+  },
+  "M0": {
+   "cotes −3 % (marges françaises)": {
+    "tickets": 92,
+    "gagnes": 42,
+    "attendusModele": 38.378,
+    "attendusMarche": 38.378,
+    "taux": 0.457,
+    "coteMoy": 2.101,
+    "selMoy": 2.076,
+    "roiTicket": -0.042,
+    "roiIC": [
+     -0.278,
+     0.147
+    ],
+    "evAvantMatch": -0.125,
+    "evCloture": -0.137,
+    "evClotureIC": [
+     -0.149,
+     -0.124
+    ],
+    "parcours": {
+     "tickets": 92,
+     "runs": 51,
+     "safesFull": 3,
+     "safe": 4065.04,
+     "injected": 5100,
+     "capitalEnd": 110.82,
+     "net": -924.14,
+     "roi": -0.18,
+     "peak": 692.52,
+     "bestStreak": 6,
+     "milestones": {
+      "500": 1,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "cotes −5 % (marges françaises)": {
+    "tickets": 90,
+    "gagnes": 32,
+    "attendusModele": 36.103,
+    "attendusMarche": 36.103,
+    "taux": 0.356,
+    "coteMoy": 2.094,
+    "selMoy": 2.044,
+    "roiTicket": -0.259,
+    "roiIC": [
+     -0.47,
+     -0.049
+    ],
+    "evAvantMatch": -0.161,
+    "evCloture": -0.164,
+    "evClotureIC": [
+     -0.178,
+     -0.147
+    ],
+    "parcours": {
+     "tickets": 90,
+     "runs": 59,
+     "safesFull": 0,
+     "safe": 3353.31,
+     "injected": 5900,
+     "capitalEnd": 106.4,
+     "net": -2440.29,
+     "roi": -0.41,
+     "peak": 113.14,
+     "bestStreak": 3,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "probabilités surestimées de 5 %": {
+    "tickets": 92,
+    "gagnes": 40,
+    "attendusModele": 37.184,
+    "attendusMarche": 41.343,
+    "taux": 0.435,
+    "coteMoy": 2.078,
+    "selMoy": 2.076,
+    "roiTicket": -0.095,
+    "roiIC": [
+     -0.325,
+     0.107
+    ],
+    "evAvantMatch": -0.067,
+    "evCloture": -0.067,
+    "evClotureIC": [
+     -0.082,
+     -0.056
+    ],
+    "parcours": {
+     "tickets": 92,
+     "runs": 53,
+     "safesFull": 1,
+     "safe": 4223.56,
+     "injected": 5300,
+     "capitalEnd": 100,
+     "net": -976.44,
+     "roi": -0.18,
+     "peak": 119.11,
+     "bestStreak": 4,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "1re moitié de saison": {
+    "tickets": 49,
+    "gagnes": 24,
+    "attendusModele": 21.647,
+    "attendusMarche": 21.647,
+    "taux": 0.49,
+    "coteMoy": 2.096,
+    "selMoy": 2.082,
+    "roiTicket": 0.027,
+    "roiIC": [
+     -0.236,
+     0.302
+    ],
+    "evAvantMatch": -0.075,
+    "evCloture": -0.083,
+    "evClotureIC": [
+     -0.098,
+     -0.067
+    ],
+    "parcours": {
+     "tickets": 49,
+     "runs": 26,
+     "safesFull": 1,
+     "safe": 2542.32,
+     "injected": 2600,
+     "capitalEnd": 105.84,
+     "net": 48.16,
+     "roi": 0.02,
+     "peak": 158.01,
+     "bestStreak": 4,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "2e moitié de saison": {
+    "tickets": 46,
+    "gagnes": 21,
+    "attendusModele": 21.196,
+    "attendusMarche": 21.196,
+    "taux": 0.457,
+    "coteMoy": 2.073,
+    "selMoy": 2.152,
+    "roiTicket": -0.047,
+    "roiIC": [
+     -0.367,
+     0.266
+    ],
+    "evAvantMatch": -0.046,
+    "evCloture": -0.058,
+    "evClotureIC": [
+     -0.074,
+     -0.041
+    ],
+    "parcours": {
+     "tickets": 46,
+     "runs": 26,
+     "safesFull": 1,
+     "safe": 1994.68,
+     "injected": 2600,
+     "capitalEnd": 100,
+     "net": -505.32,
+     "roi": -0.19,
+     "peak": 609.67,
+     "bestStreak": 6,
+     "milestones": {
+      "500": 1,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "sans les 5 % de gains les plus élevés": {
+    "tickets": 90,
+    "gagnes": 40,
+    "attendusModele": 40.724,
+    "attendusMarche": 40.724,
+    "taux": 0.444,
+    "coteMoy": 2.078,
+    "selMoy": 2.122,
+    "roiTicket": -0.077,
+    "roiIC": [
+     -0.265,
+     0.136
+    ],
+    "evAvantMatch": -0.061,
+    "evCloture": -0.074,
+    "evClotureIC": [
+     -0.087,
+     -0.062
+    ],
+    "parcours": {
+     "tickets": 90,
+     "runs": 51,
+     "safesFull": 2,
+     "safe": 3941.95,
+     "injected": 5100,
+     "capitalEnd": 100,
+     "net": -1058.05,
+     "roi": -0.21,
+     "peak": 609.67,
+     "bestStreak": 6,
+     "milestones": {
+      "500": 1,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "sans PL": {
+    "tickets": 93,
+    "taux": 0.484,
+    "roiTicket": 0.014,
+    "evCloture": -0.074
+   },
+   "sans ELC": {
+    "tickets": 95,
+    "taux": 0.4,
+    "roiTicket": -0.164,
+    "evCloture": -0.074
+   },
+   "sans PD": {
+    "tickets": 92,
+    "taux": 0.489,
+    "roiTicket": 0.017,
+    "evCloture": -0.069
+   },
+   "sans SA": {
+    "tickets": 92,
+    "taux": 0.446,
+    "roiTicket": -0.07,
+    "evCloture": -0.075
+   },
+   "sans BL1": {
+    "tickets": 97,
+    "taux": 0.443,
+    "roiTicket": -0.073,
+    "evCloture": -0.071
+   },
+   "sans FL1": {
+    "tickets": 95,
+    "taux": 0.474,
+    "roiTicket": -0.009,
+    "evCloture": -0.068
+   },
+   "sans DED": {
+    "tickets": 96,
+    "taux": 0.438,
+    "roiTicket": -0.084,
+    "evCloture": -0.071
+   }
+  },
+  "L3": {
+   "cotes −3 % (marges françaises)": {
+    "tickets": 110,
+    "gagnes": 47,
+    "attendusModele": 50.209,
+    "attendusMarche": 49.364,
+    "taux": 0.427,
+    "coteMoy": 2.078,
+    "selMoy": 1.182,
+    "roiTicket": -0.111,
+    "roiIC": [
+     -0.303,
+     0.08
+    ],
+    "evAvantMatch": -0.069,
+    "evCloture": -0.079,
+    "evClotureIC": [
+     -0.092,
+     -0.067
+    ],
+    "parcours": {
+     "tickets": 110,
+     "runs": 64,
+     "safesFull": 1,
+     "safe": 4827.99,
+     "injected": 6400,
+     "capitalEnd": 100,
+     "net": -1472.01,
+     "roi": -0.23,
+     "peak": 285.85,
+     "bestStreak": 5,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "cotes −5 % (marges françaises)": {
+    "tickets": 95,
+    "gagnes": 42,
+    "attendusModele": 41.159,
+    "attendusMarche": 39.816,
+    "taux": 0.442,
+    "coteMoy": 2.107,
+    "selMoy": 1.589,
+    "roiTicket": -0.076,
+    "roiIC": [
+     -0.3,
+     0.166
+    ],
+    "evAvantMatch": -0.118,
+    "evCloture": -0.123,
+    "evClotureIC": [
+     -0.14,
+     -0.106
+    ],
+    "parcours": {
+     "tickets": 95,
+     "runs": 54,
+     "safesFull": 1,
+     "safe": 4114.71,
+     "injected": 5400,
+     "capitalEnd": 112.63,
+     "net": -1172.66,
+     "roi": -0.22,
+     "peak": 1428.36,
+     "bestStreak": 7,
+     "milestones": {
+      "500": 1,
+      "1000": 1,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "probabilités surestimées de 5 %": {
+    "tickets": 103,
+    "gagnes": 47,
+    "attendusModele": 46.614,
+    "attendusMarche": 48.869,
+    "taux": 0.456,
+    "coteMoy": 2.048,
+    "selMoy": 1.194,
+    "roiTicket": -0.066,
+    "roiIC": [
+     -0.266,
+     0.132
+    ],
+    "evAvantMatch": -0.03,
+    "evCloture": -0.038,
+    "evClotureIC": [
+     -0.053,
+     -0.022
+    ],
+    "parcours": {
+     "tickets": 103,
+     "runs": 57,
+     "safesFull": 3,
+     "safe": 4083.56,
+     "injected": 5700,
+     "capitalEnd": 100,
+     "net": -1516.44,
+     "roi": -0.27,
+     "peak": 22883.99,
+     "bestStreak": 11,
+     "milestones": {
+      "500": 1,
+      "1000": 1,
+      "5000": 1,
+      "10000": 1,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "1re moitié de saison": {
+    "tickets": 54,
+    "gagnes": 26,
+    "attendusModele": 25.807,
+    "attendusMarche": 25.113,
+    "taux": 0.481,
+    "coteMoy": 2.075,
+    "selMoy": 1.278,
+    "roiTicket": 0.012,
+    "roiIC": [
+     -0.27,
+     0.286
+    ],
+    "evAvantMatch": -0.036,
+    "evCloture": -0.043,
+    "evClotureIC": [
+     -0.058,
+     -0.028
+    ],
+    "parcours": {
+     "tickets": 54,
+     "runs": 29,
+     "safesFull": 1,
+     "safe": 2694.53,
+     "injected": 2900,
+     "capitalEnd": 100,
+     "net": -105.47,
+     "roi": -0.04,
+     "peak": 324.76,
+     "bestStreak": 5,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "2e moitié de saison": {
+    "tickets": 50,
+    "gagnes": 22,
+    "attendusModele": 23.982,
+    "attendusMarche": 23.587,
+    "taux": 0.44,
+    "coteMoy": 2.081,
+    "selMoy": 1.3,
+    "roiTicket": -0.086,
+    "roiIC": [
+     -0.341,
+     0.203
+    ],
+    "evAvantMatch": -0.02,
+    "evCloture": -0.029,
+    "evClotureIC": [
+     -0.047,
+     -0.008
+    ],
+    "parcours": {
+     "tickets": 50,
+     "runs": 29,
+     "safesFull": 0,
+     "safe": 2315.24,
+     "injected": 2900,
+     "capitalEnd": 105,
+     "net": -479.76,
+     "roi": -0.17,
+     "peak": 120.38,
+     "bestStreak": 3,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "sans les 5 % de gains les plus élevés": {
+    "tickets": 98,
+    "gagnes": 42,
+    "attendusModele": 46.966,
+    "attendusMarche": 46.009,
+    "taux": 0.429,
+    "coteMoy": 2.07,
+    "selMoy": 1.276,
+    "roiTicket": -0.112,
+    "roiIC": [
+     -0.317,
+     0.098
+    ],
+    "evAvantMatch": -0.03,
+    "evCloture": -0.035,
+    "evClotureIC": [
+     -0.047,
+     -0.023
+    ],
+    "parcours": {
+     "tickets": 98,
+     "runs": 57,
+     "safesFull": 1,
+     "safe": 4373.69,
+     "injected": 5700,
+     "capitalEnd": 105,
+     "net": -1221.31,
+     "roi": -0.21,
+     "peak": 135.54,
+     "bestStreak": 4,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "sans PL": {
+    "tickets": 99,
+    "taux": 0.505,
+    "roiTicket": 0.054,
+    "evCloture": -0.033
+   },
+   "sans ELC": {
+    "tickets": 106,
+    "taux": 0.434,
+    "roiTicket": -0.094,
+    "evCloture": -0.048
+   },
+   "sans PD": {
+    "tickets": 100,
+    "taux": 0.41,
+    "roiTicket": -0.142,
+    "evCloture": -0.043
+   },
+   "sans SA": {
+    "tickets": 103,
+    "taux": 0.427,
+    "roiTicket": -0.108,
+    "evCloture": -0.036
+   },
+   "sans BL1": {
+    "tickets": 104,
+    "taux": 0.462,
+    "roiTicket": -0.04,
+    "evCloture": -0.045
+   },
+   "sans FL1": {
+    "tickets": 103,
+    "taux": 0.466,
+    "roiTicket": -0.029,
+    "evCloture": -0.037
+   },
+   "sans DED": {
+    "tickets": 101,
+    "taux": 0.465,
+    "roiTicket": -0.032,
+    "evCloture": -0.032
+   }
+  },
+  "X0.45_2.5": {
+   "cotes −3 % (marges françaises)": {
+    "tickets": 108,
+    "gagnes": 46,
+    "attendusModele": 48.926,
+    "attendusMarche": 48.177,
+    "taux": 0.426,
+    "coteMoy": 2.106,
+    "selMoy": 1.176,
+    "roiTicket": -0.105,
+    "roiIC": [
+     -0.302,
+     0.079
+    ],
+    "evAvantMatch": -0.065,
+    "evCloture": -0.08,
+    "evClotureIC": [
+     -0.094,
+     -0.068
+    ],
+    "parcours": {
+     "tickets": 108,
+     "runs": 63,
+     "safesFull": 1,
+     "safe": 4701.87,
+     "injected": 6300,
+     "capitalEnd": 100,
+     "net": -1498.13,
+     "roi": -0.24,
+     "peak": 580.28,
+     "bestStreak": 6,
+     "milestones": {
+      "500": 1,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "cotes −5 % (marges françaises)": {
+    "tickets": 96,
+    "gagnes": 39,
+    "attendusModele": 40.028,
+    "attendusMarche": 38.674,
+    "taux": 0.406,
+    "coteMoy": 2.221,
+    "selMoy": 1.573,
+    "roiTicket": -0.127,
+    "roiIC": [
+     -0.324,
+     0.058
+    ],
+    "evAvantMatch": -0.116,
+    "evCloture": -0.121,
+    "evClotureIC": [
+     -0.137,
+     -0.109
+    ],
+    "parcours": {
+     "tickets": 96,
+     "runs": 58,
+     "safesFull": 0,
+     "safe": 4275.94,
+     "injected": 5800,
+     "capitalEnd": 134.05,
+     "net": -1390.01,
+     "roi": -0.24,
+     "peak": 134.05,
+     "bestStreak": 3,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "probabilités surestimées de 5 %": {
+    "tickets": 103,
+    "gagnes": 46,
+    "attendusModele": 45.99,
+    "attendusMarche": 48.162,
+    "taux": 0.447,
+    "coteMoy": 2.097,
+    "selMoy": 1.194,
+    "roiTicket": -0.069,
+    "roiIC": [
+     -0.29,
+     0.14
+    ],
+    "evAvantMatch": -0.027,
+    "evCloture": -0.039,
+    "evClotureIC": [
+     -0.056,
+     -0.025
+    ],
+    "parcours": {
+     "tickets": 103,
+     "runs": 58,
+     "safesFull": 3,
+     "safe": 4788.54,
+     "injected": 5800,
+     "capitalEnd": 100,
+     "net": -911.46,
+     "roi": -0.16,
+     "peak": 283.09,
+     "bestStreak": 5,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "1re moitié de saison": {
+    "tickets": 61,
+    "gagnes": 31,
+    "attendusModele": 28.729,
+    "attendusMarche": 28.241,
+    "taux": 0.508,
+    "coteMoy": 2.111,
+    "selMoy": 1.131,
+    "roiTicket": 0.068,
+    "roiIC": [
+     -0.2,
+     0.318
+    ],
+    "evAvantMatch": -0.032,
+    "evCloture": -0.041,
+    "evClotureIC": [
+     -0.057,
+     -0.027
+    ],
+    "parcours": {
+     "tickets": 61,
+     "runs": 31,
+     "safesFull": 2,
+     "safe": 3227.16,
+     "injected": 3100,
+     "capitalEnd": 100,
+     "net": 227.16,
+     "roi": 0.07,
+     "peak": 369.38,
+     "bestStreak": 5,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "2e moitié de saison": {
+    "tickets": 50,
+    "gagnes": 18,
+    "attendusModele": 23.883,
+    "attendusMarche": 23.663,
+    "taux": 0.36,
+    "coteMoy": 2.093,
+    "selMoy": 1.16,
+    "roiTicket": -0.253,
+    "roiIC": [
+     -0.547,
+     -0.007
+    ],
+    "evAvantMatch": -0.012,
+    "evCloture": -0.033,
+    "evClotureIC": [
+     -0.052,
+     -0.015
+    ],
+    "parcours": {
+     "tickets": 50,
+     "runs": 33,
+     "safesFull": 0,
+     "safe": 1879.6,
+     "injected": 3300,
+     "capitalEnd": 105,
+     "net": -1315.4,
+     "roi": -0.4,
+     "peak": 121.6,
+     "bestStreak": 3,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "sans les 5 % de gains les plus élevés": {
+    "tickets": 105,
+    "gagnes": 43,
+    "attendusModele": 49.967,
+    "attendusMarche": 49.381,
+    "taux": 0.41,
+    "coteMoy": 2.084,
+    "selMoy": 1.133,
+    "roiTicket": -0.163,
+    "roiIC": [
+     -0.375,
+     0.032
+    ],
+    "evAvantMatch": -0.024,
+    "evCloture": -0.037,
+    "evClotureIC": [
+     -0.049,
+     -0.025
+    ],
+    "parcours": {
+     "tickets": 105,
+     "runs": 63,
+     "safesFull": 2,
+     "safe": 4396.75,
+     "injected": 6300,
+     "capitalEnd": 105,
+     "net": -1798.25,
+     "roi": -0.29,
+     "peak": 142.12,
+     "bestStreak": 4,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "sans PL": {
+    "tickets": 104,
+    "taux": 0.433,
+    "roiTicket": -0.101,
+    "evCloture": -0.04
+   },
+   "sans ELC": {
+    "tickets": 117,
+    "taux": 0.41,
+    "roiTicket": -0.112,
+    "evCloture": -0.049
+   },
+   "sans PD": {
+    "tickets": 107,
+    "taux": 0.383,
+    "roiTicket": -0.198,
+    "evCloture": -0.041
+   },
+   "sans SA": {
+    "tickets": 109,
+    "taux": 0.44,
+    "roiTicket": -0.064,
+    "evCloture": -0.036
+   },
+   "sans BL1": {
+    "tickets": 110,
+    "taux": 0.418,
+    "roiTicket": -0.135,
+    "evCloture": -0.04
+   },
+   "sans FL1": {
+    "tickets": 106,
+    "taux": 0.434,
+    "roiTicket": -0.1,
+    "evCloture": -0.04
+   },
+   "sans DED": {
+    "tickets": 110,
+    "taux": 0.455,
+    "roiTicket": -0.049,
+    "evCloture": -0.032
+   }
+  },
+  "K1N2": {
+   "cotes −3 % (marges françaises)": {
+    "tickets": 72,
+    "gagnes": 33,
+    "attendusModele": 31.454,
+    "attendusMarche": 30.242,
+    "taux": 0.458,
+    "coteMoy": 2.097,
+    "selMoy": 2.069,
+    "roiTicket": -0.034,
+    "roiIC": [
+     -0.291,
+     0.232
+    ],
+    "evAvantMatch": -0.12,
+    "evCloture": -0.11,
+    "evClotureIC": [
+     -0.126,
+     -0.095
+    ],
+    "parcours": {
+     "tickets": 72,
+     "runs": 40,
+     "safesFull": 0,
+     "safe": 3567.83,
+     "injected": 4000,
+     "capitalEnd": 122.21,
+     "net": -309.96,
+     "roi": -0.08,
+     "peak": 122.21,
+     "bestStreak": 3,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "cotes −5 % (marges françaises)": {
+    "tickets": 74,
+    "gagnes": 30,
+    "attendusModele": 29.876,
+    "attendusMarche": 28.795,
+    "taux": 0.405,
+    "coteMoy": 2.158,
+    "selMoy": 2.162,
+    "roiTicket": -0.129,
+    "roiIC": [
+     -0.385,
+     0.162
+    ],
+    "evAvantMatch": -0.163,
+    "evCloture": -0.155,
+    "evClotureIC": [
+     -0.168,
+     -0.142
+    ],
+    "parcours": {
+     "tickets": 74,
+     "runs": 45,
+     "safesFull": 0,
+     "safe": 3325.91,
+     "injected": 4500,
+     "capitalEnd": 112.63,
+     "net": -1061.46,
+     "roi": -0.24,
+     "peak": 127.74,
+     "bestStreak": 3,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "probabilités surestimées de 5 %": {
+    "tickets": 68,
+    "gagnes": 37,
+    "attendusModele": 28.173,
+    "attendusMarche": 30.323,
+    "taux": 0.544,
+    "coteMoy": 2.129,
+    "selMoy": 2.132,
+    "roiTicket": 0.151,
+    "roiIC": [
+     -0.091,
+     0.401
+    ],
+    "evAvantMatch": -0.053,
+    "evCloture": -0.056,
+    "evClotureIC": [
+     -0.071,
+     -0.042
+    ],
+    "parcours": {
+     "tickets": 68,
+     "runs": 32,
+     "safesFull": 2,
+     "safe": 3929.93,
+     "injected": 3200,
+     "capitalEnd": 100,
+     "net": 829.93,
+     "roi": 0.26,
+     "peak": 232.12,
+     "bestStreak": 4,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "1re moitié de saison": {
+    "tickets": 35,
+    "gagnes": 17,
+    "attendusModele": 16.017,
+    "attendusMarche": 15.099,
+    "taux": 0.486,
+    "coteMoy": 2.137,
+    "selMoy": 2.171,
+    "roiTicket": 0.052,
+    "roiIC": [
+     -0.316,
+     0.425
+    ],
+    "evAvantMatch": -0.08,
+    "evCloture": -0.071,
+    "evClotureIC": [
+     -0.087,
+     -0.057
+    ],
+    "parcours": {
+     "tickets": 35,
+     "runs": 19,
+     "safesFull": 2,
+     "safe": 1637.35,
+     "injected": 1900,
+     "capitalEnd": 100,
+     "net": -162.65,
+     "roi": -0.09,
+     "peak": 666.66,
+     "bestStreak": 5,
+     "milestones": {
+      "500": 1,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "2e moitié de saison": {
+    "tickets": 36,
+    "gagnes": 14,
+    "attendusModele": 16.605,
+    "attendusMarche": 16.177,
+    "taux": 0.389,
+    "coteMoy": 2.128,
+    "selMoy": 2.333,
+    "roiTicket": -0.171,
+    "roiIC": [
+     -0.524,
+     0.134
+    ],
+    "evAvantMatch": -0.045,
+    "evCloture": -0.049,
+    "evClotureIC": [
+     -0.071,
+     -0.03
+    ],
+    "parcours": {
+     "tickets": 36,
+     "runs": 23,
+     "safesFull": 0,
+     "safe": 1506.41,
+     "injected": 2300,
+     "capitalEnd": 100,
+     "net": -693.59,
+     "roi": -0.3,
+     "peak": 121.12,
+     "bestStreak": 2,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "sans les 5 % de gains les plus élevés": {
+    "tickets": 67,
+    "gagnes": 27,
+    "attendusModele": 30.995,
+    "attendusMarche": 29.694,
+    "taux": 0.403,
+    "coteMoy": 2.12,
+    "selMoy": 2.254,
+    "roiTicket": -0.145,
+    "roiIC": [
+     -0.422,
+     0.113
+    ],
+    "evAvantMatch": -0.062,
+    "evCloture": -0.059,
+    "evClotureIC": [
+     -0.073,
+     -0.046
+    ],
+    "parcours": {
+     "tickets": 67,
+     "runs": 41,
+     "safesFull": 1,
+     "safe": 2880.98,
+     "injected": 4100,
+     "capitalEnd": 100,
+     "net": -1119.02,
+     "roi": -0.27,
+     "peak": 240.49,
+     "bestStreak": 4,
+     "milestones": {
+      "500": 0,
+      "1000": 0,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    }
+   },
+   "sans PL": {
+    "tickets": 74,
+    "taux": 0.473,
+    "roiTicket": 0.029,
+    "evCloture": -0.06
+   },
+   "sans ELC": {
+    "tickets": 69,
+    "taux": 0.493,
+    "roiTicket": 0.055,
+    "evCloture": -0.066
+   },
+   "sans PD": {
+    "tickets": 71,
+    "taux": 0.408,
+    "roiTicket": -0.132,
+    "evCloture": -0.059
+   },
+   "sans SA": {
+    "tickets": 72,
+    "taux": 0.5,
+    "roiTicket": 0.071,
+    "evCloture": -0.064
+   },
+   "sans BL1": {
+    "tickets": 71,
+    "taux": 0.423,
+    "roiTicket": -0.094,
+    "evCloture": -0.055
+   },
+   "sans FL1": {
+    "tickets": 73,
+    "taux": 0.479,
+    "roiTicket": 0.028,
+    "evCloture": -0.058
+   },
+   "sans DED": {
+    "tickets": 70,
+    "taux": 0.443,
+    "roiTicket": -0.039,
+    "evCloture": -0.061
+   }
+  }
+ },
+ "nbConfigsTestees": 50,
+ "secondes": 257
+}

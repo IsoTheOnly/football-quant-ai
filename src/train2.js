@@ -313,6 +313,8 @@
       train.push(...trR); val.push(...vaR); test.push(...teR);
       o.onLog(`${comp} : ${trR.length} appr. + ${vaR.length} valid. + ${teR.length} test, paramètres ${accepted ? JSON.stringify(best.g) : "par défaut"} (${Math.round((Date.now() - t0) / 1000)} s)`);
     }
+    // copie avant drivers (recherche : audit des drivers, tools/research) ; sans effet hors keepRows
+    const rawCopy = o.keepRows ? JSON.parse(JSON.stringify({ train, val, test })) : null;
     let applyDrivers = (rows) => rows;
     // drivers : forces tirées des tirs cadrés et des cotes passées, combinées au modèle de buts (poids appris sur l'apprentissage,
     // gardés seulement si la validation s'améliore) ; ils remplacent alors les probabilités du modèle seul pour la suite
@@ -422,7 +424,7 @@
       oddsOf(r) ? { p3: FQ.blend(r.p3, oddsOf(r), wOf(r.comp), M).p3 } : {},
       r.ou && U2.isNum(r.pO) ? { pO: gW * r.pO + (1 - gW) * two(r.ou) } : {}));
     const trainB = blendRows(fitC), valB = blendRows(valC), testB = blendRows(testC);
-    if (o.keepRows) out._rows = { train: trainB, val: valB, test: testB };
+    if (o.keepRows) { out._rows = { train: trainB, val: valB, test: testB }; out._raw = rawCopy; }
     // après le gel du test : même modèle, matchs jamais vus pendant le développement (information, aucun choix n'en dépend)
     if (o.postTo && o.postTo > o.testTo) {
       const post = [];

@@ -1,0 +1,646 @@
+{
+ "poidsAppris": {
+  "goals": 0.1,
+  "sot": 0,
+  "odds": 0.9
+ },
+ "accepteEnProduction": true,
+ "couverture": {
+  "sot": 0.7268465909090909,
+  "odds": 0.9980113636363637
+ },
+ "configs": [
+  {
+   "name": "Marché seul (Pinnacle / cote d'avant-match sans marge)",
+   "appr": {
+    "n": 7040,
+    "ll": 0.9862,
+    "ecartMarche": 0,
+    "ic": [
+     0,
+     0
+    ],
+    "ece": 0.0048,
+    "moities": [
+     0,
+     0
+    ]
+   },
+   "valid": {
+    "n": 3545,
+    "ll": 0.9901,
+    "ecartMarche": 0,
+    "ic": [
+     0,
+     0
+    ],
+    "ece": 0.0058,
+    "moities": [
+     0,
+     0
+    ]
+   },
+   "test": {
+    "n": 3397,
+    "ll": 0.9924,
+    "ecartMarche": 0,
+    "ic": [
+     0,
+     0
+    ],
+    "ece": 0.0106,
+    "moities": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "Modèle de buts seul (Dixon-Coles)",
+   "appr": {
+    "n": 7040,
+    "ll": 1.0073,
+    "ecartMarche": 0.0212,
+    "ic": [
+     0.0201,
+     0.0224
+    ],
+    "ece": 0.0102,
+    "moities": [
+     0.0237,
+     0.0186
+    ]
+   },
+   "valid": {
+    "n": 3545,
+    "ll": 1.0088,
+    "ecartMarche": 0.0187,
+    "ic": [
+     0.0134,
+     0.0183
+    ],
+    "ece": 0.0128,
+    "moities": [
+     0.0246,
+     0.0129
+    ]
+   },
+   "test": {
+    "n": 3397,
+    "ll": 1.0122,
+    "ecartMarche": 0.0197,
+    "ic": [
+     0.0155,
+     0.0229
+    ],
+    "ece": 0.007,
+    "moities": [
+     0.0248,
+     0.0147
+    ]
+   }
+  },
+  {
+   "name": "Tirs cadrés seuls",
+   "appr": {
+    "n": 7040,
+    "ll": 1.0097,
+    "ecartMarche": 0.0235,
+    "ic": [
+     0.0226,
+     0.0253
+    ],
+    "ece": 0.0084,
+    "moities": [
+     0.0269,
+     0.0201
+    ]
+   },
+   "valid": {
+    "n": 3545,
+    "ll": 1.0102,
+    "ecartMarche": 0.0202,
+    "ic": [
+     0.0167,
+     0.0228
+    ],
+    "ece": 0.009,
+    "moities": [
+     0.026,
+     0.0143
+    ]
+   },
+   "test": {
+    "n": 3397,
+    "ll": 1.0121,
+    "ecartMarche": 0.0197,
+    "ic": [
+     0.0143,
+     0.0271
+    ],
+    "ece": 0.0083,
+    "moities": [
+     0.0246,
+     0.0148
+    ]
+   }
+  },
+  {
+   "name": "Buts implicites des cotes passées seuls",
+   "appr": {
+    "n": 7040,
+    "ll": 0.9982,
+    "ecartMarche": 0.012,
+    "ic": [
+     0.0102,
+     0.0127
+    ],
+    "ece": 0.0103,
+    "moities": [
+     0.0124,
+     0.0117
+    ]
+   },
+   "valid": {
+    "n": 3545,
+    "ll": 1.0019,
+    "ecartMarche": 0.0118,
+    "ic": [
+     0.006,
+     0.0139
+    ],
+    "ece": 0.0119,
+    "moities": [
+     0.0133,
+     0.0104
+    ]
+   },
+   "test": {
+    "n": 3397,
+    "ll": 1.0034,
+    "ecartMarche": 0.011,
+    "ic": [
+     0.0076,
+     0.0128
+    ],
+    "ece": 0.0086,
+    "moities": [
+     0.0133,
+     0.0087
+    ]
+   }
+  },
+  {
+   "name": "Buts + tirs cadrés (50/50)",
+   "appr": {
+    "n": 7040,
+    "ll": 1.0054,
+    "ecartMarche": 0.0192,
+    "ic": [
+     0.0184,
+     0.0207
+    ],
+    "ece": 0.0105,
+    "moities": [
+     0.022,
+     0.0164
+    ]
+   },
+   "valid": {
+    "n": 3545,
+    "ll": 1.0066,
+    "ecartMarche": 0.0166,
+    "ic": [
+     0.0123,
+     0.0176
+    ],
+    "ece": 0.0141,
+    "moities": [
+     0.0223,
+     0.0108
+    ]
+   },
+   "test": {
+    "n": 3397,
+    "ll": 1.0093,
+    "ecartMarche": 0.0169,
+    "ic": [
+     0.0122,
+     0.0217
+    ],
+    "ece": 0.0116,
+    "moities": [
+     0.0217,
+     0.012
+    ]
+   }
+  },
+  {
+   "name": "Buts + cotes passées (poids appris)",
+   "appr": {
+    "n": 7040,
+    "ll": 0.998,
+    "ecartMarche": 0.0118,
+    "ic": [
+     0.0102,
+     0.0124
+    ],
+    "ece": 0.0099,
+    "moities": [
+     0.0124,
+     0.0113
+    ]
+   },
+   "valid": {
+    "n": 3545,
+    "ll": 1.0015,
+    "ecartMarche": 0.0115,
+    "ic": [
+     0.0058,
+     0.0132
+    ],
+    "ece": 0.0121,
+    "moities": [
+     0.0134,
+     0.0096
+    ]
+   },
+   "test": {
+    "n": 3397,
+    "ll": 1.0033,
+    "ecartMarche": 0.0109,
+    "ic": [
+     0.0075,
+     0.0127
+    ],
+    "ece": 0.0082,
+    "moities": [
+     0.0133,
+     0.0085
+    ]
+   }
+  },
+  {
+   "name": "Les trois (1/3 chacun)",
+   "appr": {
+    "n": 7040,
+    "ll": 1.0003,
+    "ecartMarche": 0.0141,
+    "ic": [
+     0.0131,
+     0.0148
+    ],
+    "ece": 0.0101,
+    "moities": [
+     0.0159,
+     0.0124
+    ]
+   },
+   "valid": {
+    "n": 3545,
+    "ll": 1.0026,
+    "ecartMarche": 0.0125,
+    "ic": [
+     0.0079,
+     0.0141
+    ],
+    "ece": 0.0121,
+    "moities": [
+     0.0167,
+     0.0083
+    ]
+   },
+   "test": {
+    "n": 3397,
+    "ll": 1.0052,
+    "ecartMarche": 0.0128,
+    "ic": [
+     0.0086,
+     0.0162
+    ],
+    "ece": 0.0121,
+    "moities": [
+     0.0165,
+     0.009
+    ]
+   }
+  },
+  {
+   "name": "Production finale (drivers + calibration + mélange au marché)",
+   "appr": {
+    "n": 7040,
+    "ll": 0.9858,
+    "ecartMarche": -0.0004,
+    "ic": [
+     -0.0005,
+     0.0003
+    ],
+    "ece": 0.006,
+    "moities": [
+     0.0001,
+     -0.0008
+    ]
+   },
+   "valid": {
+    "n": 3545,
+    "ll": 0.9893,
+    "ecartMarche": -0.0008,
+    "ic": [
+     -0.0016,
+     -0.0002
+    ],
+    "ece": 0.0067,
+    "moities": [
+     -0.0005,
+     -0.0011
+    ]
+   },
+   "test": {
+    "n": 3397,
+    "ll": 0.9938,
+    "ecartMarche": 0.0014,
+    "ic": [
+     0.0009,
+     0.0026
+    ],
+    "ece": 0.011,
+    "moities": [
+     0.0011,
+     0.0017
+    ]
+   }
+  }
+ ],
+ "ablation": [
+  {
+   "retire": "goals",
+   "name": "Sans goals",
+   "appr": {
+    "n": 7040,
+    "ll": 0.9982,
+    "ecartMarche": 0.012,
+    "ic": [
+     0.0102,
+     0.0127
+    ],
+    "ece": 0.0103,
+    "moities": [
+     0.0124,
+     0.0117
+    ]
+   },
+   "valid": {
+    "n": 3545,
+    "ll": 1.0019,
+    "ecartMarche": 0.0118,
+    "ic": [
+     0.006,
+     0.0139
+    ],
+    "ece": 0.0119,
+    "moities": [
+     0.0133,
+     0.0104
+    ]
+   },
+   "test": {
+    "n": 3397,
+    "ll": 1.0034,
+    "ecartMarche": 0.011,
+    "ic": [
+     0.0076,
+     0.0128
+    ],
+    "ece": 0.0086,
+    "moities": [
+     0.0133,
+     0.0087
+    ]
+   }
+  },
+  {
+   "retire": "sot",
+   "name": "Sans sot",
+   "appr": {
+    "n": 7040,
+    "ll": 0.998,
+    "ecartMarche": 0.0118,
+    "ic": [
+     0.0102,
+     0.0124
+    ],
+    "ece": 0.0099,
+    "moities": [
+     0.0124,
+     0.0113
+    ]
+   },
+   "valid": {
+    "n": 3545,
+    "ll": 1.0015,
+    "ecartMarche": 0.0115,
+    "ic": [
+     0.0058,
+     0.0132
+    ],
+    "ece": 0.0121,
+    "moities": [
+     0.0134,
+     0.0096
+    ]
+   },
+   "test": {
+    "n": 3397,
+    "ll": 1.0033,
+    "ecartMarche": 0.0109,
+    "ic": [
+     0.0075,
+     0.0127
+    ],
+    "ece": 0.0082,
+    "moities": [
+     0.0133,
+     0.0085
+    ]
+   }
+  },
+  {
+   "retire": "odds",
+   "name": "Sans odds",
+   "appr": {
+    "n": 7040,
+    "ll": 1.0073,
+    "ecartMarche": 0.0212,
+    "ic": [
+     0.0201,
+     0.0224
+    ],
+    "ece": 0.0102,
+    "moities": [
+     0.0237,
+     0.0186
+    ]
+   },
+   "valid": {
+    "n": 3545,
+    "ll": 1.0088,
+    "ecartMarche": 0.0187,
+    "ic": [
+     0.0134,
+     0.0183
+    ],
+    "ece": 0.0128,
+    "moities": [
+     0.0246,
+     0.0129
+    ]
+   },
+   "test": {
+    "n": 3397,
+    "ll": 1.0122,
+    "ecartMarche": 0.0197,
+    "ic": [
+     0.0155,
+     0.0229
+    ],
+    "ece": 0.007,
+    "moities": [
+     0.0248,
+     0.0147
+    ]
+   }
+  }
+ ],
+ "redondance": {
+  "buts~tirs": {
+   "n": 10263,
+   "r": 0.8871
+  },
+  "buts~cotes passées": {
+   "n": 13950,
+   "r": 0.911
+  },
+  "tirs~cotes passées": {
+   "n": 10240,
+   "r": 0.9094
+  },
+  "cotes passées~marché": {
+   "n": 13950,
+   "r": 0.945
+  },
+  "buts~marché": {
+   "n": 13982,
+   "r": 0.9024
+  }
+ },
+ "melangeMarche": [
+  {
+   "driver": "Modèle de buts seul (Dixon-Coles)",
+   "poidsAppris": 0,
+   "valid": {
+    "ecart": 0,
+    "ic": [
+     0,
+     0
+    ]
+   },
+   "test": {
+    "ecart": 0,
+    "ic": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "driver": "Tirs cadrés seuls",
+   "poidsAppris": 0,
+   "valid": {
+    "ecart": 0,
+    "ic": [
+     0,
+     0
+    ]
+   },
+   "test": {
+    "ecart": 0,
+    "ic": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "driver": "Buts implicites des cotes passées seuls",
+   "poidsAppris": 0,
+   "valid": {
+    "ecart": 0,
+    "ic": [
+     0,
+     0
+    ]
+   },
+   "test": {
+    "ecart": 0,
+    "ic": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "driver": "Buts + tirs cadrés (50/50)",
+   "poidsAppris": 0,
+   "valid": {
+    "ecart": 0,
+    "ic": [
+     0,
+     0
+    ]
+   },
+   "test": {
+    "ecart": 0,
+    "ic": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "driver": "Buts + cotes passées (poids appris)",
+   "poidsAppris": 0,
+   "valid": {
+    "ecart": 0,
+    "ic": [
+     0,
+     0
+    ]
+   },
+   "test": {
+    "ecart": 0,
+    "ic": [
+     0,
+     0
+    ]
+   }
+  }
+ ],
+ "nouveauDriverRepos": {
+  "justification": "fatigue / rotation : jours de repos (championnat seulement, coupes absentes des données)",
+  "coef": 0.0082,
+  "valid": {
+   "ecart": 0,
+   "ic": [
+    0,
+    0
+   ]
+  },
+  "test": {
+   "ecart": 0.0001,
+   "ic": [
+    -0.0002,
+    0.0002
+   ]
+  }
+ }
+}

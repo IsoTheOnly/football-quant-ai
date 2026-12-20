@@ -1,0 +1,24 @@
+{
+ "at": "2026-12-20T16:33:34.044Z",
+ "meilleursParFamille": {
+  "L": "L3",
+  "X": "X0.45_2.5",
+  "K": "K1N2"
+ },
+ "champion": "L3",
+ "configChampion": {
+  "fam": "L",
+  "id": "L3",
+  "name": "Baseline limitée à 3 sélection(s)",
+  "sc": {
+   "id": "claude",
+   "label": "Simulation Claude",
+   "lo": 2,
+   "hi": 1000000,
+   "maxLegs": 3,
+   "maxLegOdds": 2.2,
+   "stake": 1,
+   "legPMin": 0.45
+  }
+ }
+}

@@ -1200,14 +1200,21 @@
   function claudeSimPick(ctx, nowMs) {
     const win = { start: ctx.today, to: U.addDays(ctx.today, CLAUDE_SIM.horizonDays) }, sc = CLAUDE_SIM.sc;
     let est = []; try { est = claudeSimEstCands(ctx, win, nowMs); } catch (e) { est = []; }
-    let best = null;
+    let best = null; const all = [], legPool = new Map();
     for (const b of BIG()) {
       let c; try { c = ticketCandidates(ctx, win, b); } catch (e) { continue; }
       c = c.concat(est).filter((x) => CLAUDE_SIM.markets.includes(x.market) && (!x.estOdds || x.simEst) && !x.userOdds && legOk(sc, x) && (!x.kickoff || Date.parse(x.kickoff) > nowMs + 30 * 60e3));
+      for (const x of c) { const k = x.matchId + "|" + x.market + "|" + x.sel; if (!legPool.has(k) || legPool.get(k).odds < x.odds) legPool.set(k, x); }
       const tk = buildTicket(c, sc, { pool: 120, beam: 300 });
       if (!tk) continue;
-      tk.book = b;
+      tk.book = b; all.push(tk);
       if (!best || tk.pRobust > best.pRobust * 1.1 || (tk.pRobust >= best.pRobust * 0.9 && tk.pRobust * tk.totalOdds > best.pRobust * best.totalOdds)) best = tk;
+    }
+    // trace pour l'analyse après coup : les autres tickets envisagés et les sélections les plus sûres du moment
+    if (best) {
+      const short = (l) => ({ m: `${l.home} – ${l.away}`, comp: l.comp, date: l.date, label: l.label, market: l.market, odds: r2(l.odds), p: Math.round(1000 * l.p) / 1000, est: !!l.simEst });
+      best.alts = all.filter((t) => t !== best).map((t) => ({ book: t.book, totalOdds: r2(t.totalOdds), pJoint: Math.round(1000 * t.pJoint) / 1000, legs: t.legs.map(short) }));
+      best.pool = [...legPool.values()].sort((a, b) => b.p - a.p).slice(0, 15).map(short);
     }
     return best;
   }
@@ -1315,7 +1322,7 @@
     if (!tk) { sim.wait = { at: now, reason: claudeSimWaitReason(ctx, nowMs) }; return sim; }
     delete sim.wait;
     const body = { label: C.sc.label, scenario: C.sc.id, run: sim.run, book: tk.book, bookName: tk.book ? FR_NAMES()[tk.book] : null, legs: tk.legs.map(legOfCand), totalOdds: r2(tk.totalOdds),
-      pJoint: tk.pJoint, pRobust: tk.pRobust, ev: tk.ev, stake: sim.capital, byN: (tk.byN || []).map((x) => ({ n: x.n, p: x.pJoint, odds: x.totalOdds })), updatedAt: now };
+      pJoint: tk.pJoint, pRobust: tk.pRobust, ev: tk.ev, stake: sim.capital, byN: (tk.byN || []).map((x) => ({ n: x.n, p: x.pJoint, odds: x.totalOdds })), alts: tk.alts || [], pool: tk.pool || [], updatedAt: now };
     body.why = claudeSimWhy(Object.assign({}, tk, { legs: body.legs }), sim);
     sim.tickets.push(Object.assign({ id: U.uid("cs"), createdAt: now, placedAt: now, status: "EN ATTENTE", frozen: true, frozenAt: now, profit: 0, revisions: 0 }, body)); run().tickets++;
     return sim;
@@ -1566,7 +1573,11 @@
       prixParLivre: Object.fromEntries(Object.entries((s.priceAlerts || []).reduce((acc, a) => { (acc[a.bookName || a.book] = acc[a.bookName || a.book] || []).push(a); return acc; }, {})).map(([k, l]) => [k, (({ n, done, won, roi, clv }) => ({ n, done, won, roi, clv }))(book(l, odd1, one))])),
       bets: { reel: betSummary((s.realBets || []).filter(isRealBet)), test: betSummary((s.realBets || []).filter((b) => !isRealBet(b))) },
       sim: cs ? { run: cs.run, capital: cs.capital, safe: cs.safe, injected: cs.injected, peak: cs.peak, runs: (cs.runs || []).map((r) => ({ n: r.n, tickets: r.tickets, won: r.won, result: r.result })),
-        tickets: book((cs.tickets || []).filter((t) => !t.reconstructed), tOdd, one) } : null };
+        tickets: book((cs.tickets || []).filter((t) => !t.reconstructed), tOdd, one),
+        // derniers tickets en détail, pour l'analyse après coup (sélections, chances, cotes, autres choix envisagés)
+        last: (cs.tickets || []).filter((t) => !t.reconstructed).slice(-4).map((t) => ({ run: t.run, status: t.status, createdAt: t.createdAt, settledAt: t.settledAt || null, book: t.bookName || t.book, totalOdds: t.totalOdds, pJoint: r3(t.pJoint), stake: t.stake,
+          legs: (t.legs || []).map((l) => ({ m: `${l.home} – ${l.away}`, comp: l.comp, date: l.date, label: l.label, market: l.market, sel: l.sel, odds: l.odds, p: r3(l.p), pMkt: r3(l.pMkt), pMod: r3(l.pMod), est: !!(l.simEst || l.estOdds), src: l.oddsSrc ? String(l.oddsSrc).slice(0, 60) : null, status: l.status || null, score: l.score || null })),
+          alts: t.alts || null, pool: t.pool || null })) } : null };
   }
 
   /* ----------------------------------------------- compactage de l'état */

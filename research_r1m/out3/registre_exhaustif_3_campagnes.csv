@@ -1,0 +1,38 @@
+campagne,piste,hypothese,methode,resultat,incertitude,decision,justification
+1,Retrait de marge,Une méthode de retrait de marge décrit mieux les issues,"log loss hors échantillon, 5 méthodes × 3 sources","Shin / additif ≈ −0,0006 vs proportionnel",IC excluant 0 pour Shin (dév. et test),retenu en contre-test,"gain minime, sans effet sur les tickets"
+1,Consensus multibookmaker,Le consensus bat Pinnacle,"moyenne, médiane, pondéré 1/marge²","+0,0004 à +0,0006 (moins bon)",IC excluant 0,rejeté,Pinnacle reste la meilleure référence
+1,Betfair,La bourse est plus juste,commission 5 %,"+0,0011 (moins bon)",IC touchant 0,rejeté,couverture 2024-25+ seulement
+1,Modèles sportifs,Les statistiques prédisent mieux que le marché,"Poisson, Dixon-Coles, bivarié, Elo, multinomiale, L2, GAM, LightGBM","+0,012 à +0,023",IC excluant 0,rejeté,le marché intègre déjà l'information
+1,Hybrides et ML,Le marché a des erreurs résiduelles explicables,"logistique, hiérarchique, LightGBM résiduel, XGBoost, forêt, ensemble","−0,0001 à +0,007",aucun significatif,rejeté,"surapprentissage, pas de gain"
+1,Variables (16 familles),Une famille apporte au-delà du marché,"apport, ablation, redondance, Holm",aucune significative,voir registre_variables.csv,toutes rejetées,"Holm, test 2025-26 confirme"
+1,Combinés,Combiner des favoris augmente la chance,"2 à 5 sélections, chance ≥ 50–60 %","≈ −6,3 % (dév.), −8,3 % (test)",IC excluant la référence,rejeté,la marge est payée à chaque sélection
+1,Plages de cotes,Une plage a une meilleure espérance,"simples 2–2,3 / 2,3–3 / 3–5 / 5–10","3–5 : −2,1 % (dév.), −2,4 % (test)",meilleure que la référence,piste,favorable aux paliers
+1,Espérance estimée,Maximiser p × cote réduit la perte,"Shin et marché recalibré, chance ≥ 30–40 %","champion EV_shin_0.3 : −1,3 % (dév.), −2,5 % (test)","Holm significatif en dév., p = 0,03 en test",retenu (champion),reste négatif
+1,Incertitude,Pénaliser la dispersion entre bookmakers,p − k·σ,"≈ −3,7 %",pas de gain,rejeté,
+1,Abstention,Ne jouer que si l'espérance estimée dépasse un seuil,"−3 %, −1 %, 0 %","−2,1 à −2,9 % avec 47 à 190 tickets",non significatif,rejeté,trop peu de tickets
+1,Bons prix,Cote ≥ cote juste Pinnacle,"seuils 0, 1, 2 %","+1,6 à +1,8 % (dév.)",IC excluant 0 en dév.,"non éligible (< 100 tickets) ; 14 tickets en test : −0,6 %",à suivre en réel
+1,Politique selon l'état,Changer de règle quand le coffre est plein,simple 3–5 ou prudent,"≈ −3,2 %",pas de gain,rejeté,
+1,Marchés et bookmakers,Restreindre au 1N2 ou à Bet 365,,"≈ −3,7 %",pas de gain,rejeté,
+1,Structure du jeu,La cote du ticket change la chance d'atteindre 1 M€,théorie + simulation conditionnelle,cote 2 = la pire ; cote 3–5 ≈ ×4,analytique,retenu comme principe,le coffre neutralise les premiers gains à cote 2
+2,Audit campagne 1,Les résultats publiés sont reproductibles et cohérents,"rejeu, comparaison exports/rapport",identiques,—,validé,voir section 1
+2,Affirmation cote 2,La cote 2 est la plus défavorable,calcul exact sur grille 2–12,vrai à espérance égale et cote constante ; non monotone,analytique,reformulée,ne vaut pas « systématiquement »
+2,H1,B moins bon que A à créneau égal,"comparaison appariée, 2 objectifs, 3 bandes de cote, Holm","B moins bon dans 15 cas sur 15 hors développement, 12 significatifs après Holm",IC excluant 0 la plupart du temps,confirmée,
+2,H2,Pas d'effet propre à cote et marge égales,régression sur l'univers de candidats,coefficient 0 à +1 point,IC serré,confirmée,l'effet est la marge
+2,H3,Indépendance des matchs distincts,observé/attendu par sous-groupe,≈ 1 partout ; 2 écarts isolés non répliqués,IC contenant 1 sur les échantillons indépendants,conservée,
+2,H4,C ≈ A,comparaison appariée,différence ≈ 0,non significative,confirmée,l'optimum est presque toujours un simple
+2,Calibration des doubles,Les erreurs s'amplifient,écart de calibration par tranche,pas d'amplification,—,rejetée,
+2,Marchés,1N2 et plus/moins diffèrent,marge et espérance des candidats,proches,—,pas de différence utile,double chance et BTTS non disponibles
+3,V1,Aucune règle n'a une espérance à la clôture positive.,gelée avant ouverture de I3/I4,"Rejetée sur I3 : « bons prix » +2,5 % [+1,2 % ; +3,9 %] et B_ev +1,7 % [+0,2 % ; +3,1 %]. B_ev n'est positif que contre Pinnacle (-0,5 % contre le consensus).",IC 95 % bootstrap en blocs,rejetée (partiellement),section 5.6
+3,V2,"À créneau égal, B (deux sélections) est moins bon que A (une).",gelée avant ouverture de I3/I4,"Chance maximale : -3,7 % [-4,8 % ; -2,7 %], et dans les trois bandes de cote (Holm : 4 rejets sur 5). Espérance maximale : +0,4 % [-0,4 % ; +1,3 %], non significatif.",IC 95 % bootstrap en blocs,"confirmée pour la chance, non pour l'espérance",section 5.6
+3,V3,L'espérance suit la marge cumulée (coefficient ≈ −1) ; l'effet « deux sélections » disparaît.,gelée avant ouverture de I3/I4,"Coefficient de marge -0,929 [-0,969 ; -0,889] ; effet « deux sélections » à cote et marge égales +0,4 % [+0,0 % ; +0,8 %].",IC 95 % bootstrap en blocs,"confirmée (effet résiduel < 0,5 pt)",section 5.6
+3,V4,La chance jointe de deux matchs distincts est le produit des chances.,gelée avant ouverture de I3/I4,"Observé / attendu 0,991 [0,979 ; 1,004] sur 118 014 doubles ; I4 : 1,042.",IC 95 % bootstrap en blocs,confirmée,section 5.6
+3,V5,"Le modèle d'événements rares prédit les franchissements observés de 500, 1 000 et 5 000 €.",gelée avant ouverture de I3/I4,"500 € : prédit 115,6, observé 136 (intervalle 95–137); 1000 € : prédit 52,6, observé 61 (intervalle 39–67); 5000 € : prédit 10,7, observé 11 (intervalle 5–18).",IC 95 % bootstrap en blocs,confirmée,section 5.6
+3,V6,La règle « bons prix » a une espérance positive.,gelée avant ouverture de I3/I4,"I3 : +2,5 % [+1,2 % ; +3,9 %], positive contre les trois références. Réplication complémentaire (non gelée) hétérogène : méta-analyse +1,2 % [+0,4 % ; +2,0 %], hétérogénéité p = 0,001, intervalle de prédiction pour une nouvelle saison [-1,1 % ; +3,5 %].",IC 95 % bootstrap en blocs,confirmée sur I3 ; instable,section 5.6
+3,Audit et reproduction des campagnes 1-2,—,voir rapport,voir rapport,—,documenté,rapport_campagne_finale.pdf
+3,Recherche en faisceau contre exhaustive,—,voir rapport,voir rapport,—,documenté,rapport_campagne_finale.pdf
+3,Reconstruction du parcours 90 414 €,—,voir rapport,voir rapport,—,documenté,rapport_campagne_finale.pdf
+3,Bornes et lois exactes,—,voir rapport,voir rapport,—,documenté,rapport_campagne_finale.pdf
+3,Comparaison des méthodes d'événements rares,—,voir rapport,voir rapport,—,documenté,rapport_campagne_finale.pdf
+3,Décomposition structurelle du risque,—,voir rapport,voir rapport,—,documenté,rapport_campagne_finale.pdf
+3,Robustesse de l'espérance I3 (après lecture),—,voir rapport,voir rapport,—,documenté,rapport_campagne_finale.pdf
+3,Réplication et méta-analyse « bons prix » (après lecture),—,voir rapport,voir rapport,—,documenté,rapport_campagne_finale.pdf

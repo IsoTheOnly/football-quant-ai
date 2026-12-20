@@ -1,0 +1,23 @@
+{
+ "criteres": "espérance à la clôture (Pinnacle sinon consensus hors Pinnacle), comparaisons appariées par créneau, bootstrap en blocs hebdomadaires, Holm sur V2",
+ "date": "2026-12-20T20:56:16",
+ "echantillons_nouveaux_jamais_consultes": {
+  "I3": "17 championnats européens (7 + 10) en 2019-20 et 2020-21, et les 10 championnats supplémentaires en 2021-22 et 2022-23 — cotes d'avant-match football-data",
+  "I4": "16 championnats hors Europe principale (fichiers football-data « new » : ARG, AUT, BRA, CHN, DNK, FIN, IRL, JPN, MEX, NOR, POL, ROU, RUS, SWE, SWZ, USA), cotes de clôture uniquement : décision supposée au coup d'envoi"
+ },
+ "graine": 20261222,
+ "hypotheses": {
+  "V1": "Aucune règle n'a une espérance à la clôture positive (borne supérieure de l'IC 95 % < 0).",
+  "V2": "À créneau égal, B (deux sélections) est moins bon que A (une sélection), pour les deux objectifs.",
+  "V3": "L'espérance suit la marge cumulée (coefficient de log(1 + marge) proche de −1) et l'effet « deux sélections » disparaît à cote et marge égales.",
+  "V4": "La chance jointe de deux matchs distincts est le produit des chances (rapport observé/attendu dont l'IC contient 1).",
+  "V5": "Le modèle d'événements rares (produit des chances de clôture le long du chemin) prédit correctement le nombre de parcours franchissant 500 €, 1 000 € et 5 000 € dans les rejeux (rapport observé/prédit dont l'IC de Poisson contient 1).",
+  "V6": "La règle « bons prix » (cote ≥ cote juste Pinnacle) a une espérance à la clôture positive (seule piste positive en développement)."
+ },
+ "regles_figees": "groupes A_p, A_ev, B_p, B_ev, C_ev de la campagne 2 (paramètres dans out2/gel_campagne2.json, inchangés) et règle « bons prix » ABST_EDGE_0.0 de la campagne 1 (out/config_gelee.json)",
+ "verdicts_possibles": {
+  "inconclusif": "données insuffisantes ou contradictoires",
+  "non validé": "aucun avantage, conclusions répliquées",
+  "validé scientifiquement": "avantage positif démontré et répliqué"
+ }
+}

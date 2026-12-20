@@ -1,0 +1,4376 @@
+{
+ "gel_sha256": "8a7b47dbbc5fdd8258fe6fd299739174d8d157b93af37b8891a8325011f21664",
+ "reproduction": {
+  "campagne1 REF dev": {
+   "publie": [
+    291,
+    -0.0327,
+    -3131.32
+   ],
+   "rejoue": [
+    291,
+    -0.0327,
+    -3131.32
+   ],
+   "identique": true
+  },
+  "campagne1 REF test": {
+   "publie": [
+    153,
+    -0.0396,
+    -2200.25
+   ],
+   "rejoue": [
+    153,
+    -0.0396,
+    -2200.25
+   ],
+   "identique": true
+  },
+  "campagne1 EV_shin_0.3 dev": {
+   "publie": [
+    278,
+    -0.0129,
+    -4575.49
+   ],
+   "rejoue": [
+    278,
+    -0.0129,
+    -4575.49
+   ],
+   "identique": true
+  },
+  "campagne1 EV_shin_0.3 test": {
+   "publie": [
+    135,
+    -0.0254,
+    -1756.08
+   ],
+   "rejoue": [
+    135,
+    -0.0254,
+    -1756.08
+   ],
+   "identique": true
+  },
+  "campagne2 A_p dev": {
+   "publie": [
+    302,
+    -0.0353,
+    -3291.21
+   ],
+   "rejoue": [
+    302,
+    -0.0353,
+    -3291.21
+   ],
+   "identique": true
+  },
+  "campagne2 B_p dev": {
+   "publie": [
+    232,
+    -0.0629,
+    -1618.94
+   ],
+   "rejoue": [
+    232,
+    -0.0629,
+    -1618.94
+   ],
+   "identique": true
+  },
+  "campagne2 C_p dev": {
+   "publie": [
+    300,
+    -0.0351,
+    -3109.05
+   ],
+   "rejoue": [
+    300,
+    -0.0351,
+    -3109.05
+   ],
+   "identique": true
+  },
+  "campagne2 A_ev dev": {
+   "publie": [
+    288,
+    -0.013,
+    -4081.65
+   ],
+   "rejoue": [
+    288,
+    -0.013,
+    -4081.65
+   ],
+   "identique": true
+  },
+  "campagne2 B_ev dev": {
+   "publie": [
+    228,
+    -0.0155,
+    -7442.33
+   ],
+   "rejoue": [
+    228,
+    -0.0155,
+    -7442.33
+   ],
+   "identique": true
+  },
+  "campagne2 C_ev dev": {
+   "publie": [
+    278,
+    -0.0129,
+    -4575.49
+   ],
+   "rejoue": [
+    278,
+    -0.0129,
+    -4575.49
+   ],
+   "identique": true
+  },
+  "campagne2 A_p I2": {
+   "publie": [
+    548,
+    -0.044,
+    -4518.34
+   ],
+   "rejoue": [
+    548,
+    -0.044,
+    -4518.34
+   ],
+   "identique": true
+  },
+  "campagne2 B_p I2": {
+   "publie": [
+    389,
+    -0.0801,
+    -810.66
+   ],
+   "rejoue": [
+    389,
+    -0.0801,
+    -810.66
+   ],
+   "identique": true
+  },
+  "campagne2 C_p I2": {
+   "publie": [
+    544,
+    -0.0438,
+    -4217.26
+   ],
+   "rejoue": [
+    544,
+    -0.0438,
+    -4217.26
+   ],
+   "identique": true
+  },
+  "campagne2 A_ev I2": {
+   "publie": [
+    536,
+    -0.0116,
+    -8477.88
+   ],
+   "rejoue": [
+    536,
+    -0.0116,
+    -8477.88
+   ],
+   "identique": true
+  },
+  "campagne2 B_ev I2": {
+   "publie": [
+    400,
+    -0.0151,
+    -11788.78
+   ],
+   "rejoue": [
+    400,
+    -0.0151,
+    -11788.78
+   ],
+   "identique": true
+  },
+  "campagne2 C_ev I2": {
+   "publie": [
+    525,
+    -0.0112,
+    -8734.68
+   ],
+   "rejoue": [
+    525,
+    -0.0112,
+    -8734.68
+   ],
+   "identique": true
+  }
+ },
+ "empreintes_sorties_publiees": {
+  "out/audit.json": "a2ba8c410e94a632fda8103b22c95d2df0801c6efc346e031a5e22f6086fafbe",
+  "out/config_gelee.json": "2d6416028c70967fb12260d824b49e60e1fb0ce2c43ee222d403ff6af58d0746",
+  "out/models_dev.json": "8fa4e58cd165bc3b597bb7f47d31c8fbf0a0f27968592842f7e3129aa0d1d452",
+  "out/models_test.json": "acfac6900c21a0499f8d9ae157bbe2c64f85726f4e8f67e0fe4c82755cfa4095",
+  "out/paliers_SIMPLE_3_5.json": "bfea16d0fa46ac55b5874a32ba7560b7ef82cd46a8b5fc3a5074577947d1cbb3",
+  "out/paliers_dev_par_regle.json": "050593611777391485a09d743bf5d6ee3537fa1cdb9ae4cd436942c4b868e2f1",
+  "out/rapport_road_to_1M.pdf": "42a73c79396438f6e558df7cde7ff806a85dc9ef7588d6e15dca04000af9ee9f",
+  "out/resultats.json": "1a1b5096962cac701239c12af5f37e150246473477a36afc78562af908b4dbae",
+  "out/resultats_dev.json": "6f503b104695a36287bcf2c6018762ac88c1d943beae4ee91275de908e497969",
+  "out/theorie_cotes.json": "203a6fcc1829f974901a9f1c114437781dd0d72c14b8d24ff670d32564e2c46f",
+  "out2/gel_campagne2.json": "54b03808cdbff9fe83830716330bcf08f2c05091ce837da54b1c2d1342aad37e",
+  "out2/rapport_road_to_1M_une_ou_deux_selections.pdf": "741ec564a42c2f1597c67808afe2712e94b33cbde186b7e7d7bbbac04761a6a0",
+  "out2/resultats.json": "4980f587438fd7aa67251cd9f693d0b555f251d033f44fa81bd412ddd69ebd84",
+  "out2/resultats_dev.json": "088d2cf9189736f54d8ad9b96f4ea87a1c2f7b07c3b8854d3118c17bfa17b33e"
+ },
+ "controle_recherche": {
+  "B_p": {
+   "recherches": 405,
+   "optimum_exact_trouve": 400,
+   "ecarts": 5,
+   "ecart_moyen_objectif": 0.003662302842308596
+  },
+  "B_ev": {
+   "recherches": 405,
+   "optimum_exact_trouve": 405,
+   "ecarts": 0,
+   "ecart_moyen_objectif": 0.0
+  },
+  "C_ev": {
+   "recherches": 400,
+   "optimum_exact_trouve": 380,
+   "ecarts": 20,
+   "ecart_moyen_objectif": 0.0055184091024546135
+  }
+ },
+ "pertes_campagne2_corrigees": {
+  "Exploratoire_A_ev": {
+   "median": 100.0,
+   "p90": 167.12,
+   "max": 641.56,
+   "n": 85
+  },
+  "Exploratoire_A_p": {
+   "median": 100.0,
+   "p90": 112.0,
+   "max": 531.19,
+   "n": 84
+  },
+  "Exploratoire_B_ev": {
+   "median": 100.0,
+   "p90": 213.8,
+   "max": 1493.1,
+   "n": 83
+  },
+  "Exploratoire_B_p": {
+   "median": 100.0,
+   "p90": 117.34,
+   "max": 4458.63,
+   "n": 70
+  },
+  "Exploratoire_C_ev": {
+   "median": 100.0,
+   "p90": 163.7,
+   "max": 509.15,
+   "n": 83
+  },
+  "Exploratoire_C_p": {
+   "median": 100.0,
+   "p90": 111.75,
+   "max": 615.63,
+   "n": 85
+  },
+  "I1_A_ev": {
+   "median": 100.0,
+   "p90": 164.5,
+   "max": 1512.18,
+   "n": 183
+  },
+  "I1_A_p": {
+   "median": 100.0,
+   "p90": 114.15,
+   "max": 718.93,
+   "n": 161
+  },
+  "I1_B_ev": {
+   "median": 100.0,
+   "p90": 230.4,
+   "max": 2757.13,
+   "n": 181
+  },
+  "I1_B_p": {
+   "median": 100.0,
+   "p90": 137.71,
+   "max": 462.95,
+   "n": 144
+  },
+  "I1_C_ev": {
+   "median": 100.0,
+   "p90": 172.3,
+   "max": 2090.79,
+   "n": 180
+  },
+  "I1_C_p": {
+   "median": 100.0,
+   "p90": 112.0,
+   "max": 718.93,
+   "n": 163
+  },
+  "I2_A_ev": {
+   "median": 100.0,
+   "p90": 165.0,
+   "max": 7823.07,
+   "n": 338
+  },
+  "I2_A_p": {
+   "median": 100.0,
+   "p90": 114.2,
+   "max": 2078.72,
+   "n": 293
+  },
+  "I2_B_ev": {
+   "median": 100.0,
+   "p90": 249.65,
+   "max": 90414.17,
+   "n": 303
+  },
+  "I2_B_p": {
+   "median": 100.0,
+   "p90": 131.88,
+   "max": 1445.29,
+   "n": 198
+  },
+  "I2_C_ev": {
+   "median": 100.0,
+   "p90": 165.9,
+   "max": 7823.07,
+   "n": 335
+  },
+  "I2_C_p": {
+   "median": 100.0,
+   "p90": 113.43,
+   "max": 2078.72,
+   "n": 288
+  }
+ },
+ "parcours_90k": {
+  "tickets": [
+   {
+    "date": "26/12/2023 17:00",
+    "selections": [
+     "SB Sampdoria – Bari (26/12/2023) : nul @ 3.30, score 1-1",
+     "SPR Livingston – St Johnstone (27/12/2023) : nul @ 3.25, score 0-0"
+    ],
+    "cote": 10.72,
+    "chance_cloture": 0.0943,
+    "resultat": "gagné",
+    "capital_avant": 100.0,
+    "capital_apres": 672.5,
+    "coffre_apres": 400.0
+   },
+   {
+    "date": "29/12/2023 17:00",
+    "selections": [
+     "POR Benfica – Famalicao (29/12/2023) : victoire domicile @ 1.29, score 3-0",
+     "L1E Wycombe – Bristol Rvs (01/01/2024) : victoire domicile @ 2.88, score 3-2"
+    ],
+    "cote": 3.72,
+    "chance_cloture": 0.2987,
+    "resultat": "gagné",
+    "capital_avant": 672.5,
+    "capital_apres": 2498.47,
+    "coffre_apres": 400.0
+   },
+   {
+    "date": "01/01/2024 17:00",
+    "selections": [
+     "SPR Rangers – Kilmarnock (02/01/2024) : victoire domicile @ 1.25, score 3-1",
+     "SPR Livingston – Hearts (02/01/2024) : victoire extérieur @ 1.91, score 1-2"
+    ],
+    "cote": 2.39,
+    "chance_cloture": 0.3978,
+    "resultat": "gagné",
+    "capital_avant": 2498.47,
+    "capital_apres": 5965.1,
+    "coffre_apres": 400.0
+   },
+   {
+    "date": "02/01/2024 17:00",
+    "selections": [
+     "GRE Lamia – Olympiakos (03/01/2024) : moins de 2,5 buts @ 2.05, score 1-0",
+     "GRE Asteras Tripolis – Aris (03/01/2024) : victoire domicile @ 3.25, score 3-2"
+    ],
+    "cote": 6.66,
+    "chance_cloture": 0.1181,
+    "resultat": "gagné",
+    "capital_avant": 5965.1,
+    "capital_apres": 39742.49,
+    "coffre_apres": 400.0
+   },
+   {
+    "date": "03/01/2024 17:00",
+    "selections": [
+     "GRE PAOK – OFI Crete (03/01/2024) : victoire domicile @ 1.25, score 4-0",
+     "GRE Atromitos – Kifisia (04/01/2024) : victoire domicile @ 1.82, score 3-0"
+    ],
+    "cote": 2.27,
+    "chance_cloture": 0.3188,
+    "resultat": "gagné",
+    "capital_avant": 39742.49,
+    "capital_apres": 90414.17,
+    "coffre_apres": 400.0
+   },
+   {
+    "date": "05/01/2024 17:00",
+    "selections": [
+     "GRE Giannina – Asteras Tripolis (07/01/2024) : nul @ 3.25, score 2-1",
+     "POR Sp Lisbon – Estoril (05/01/2024) : victoire domicile @ 1.25, score 5-1"
+    ],
+    "cote": 4.06,
+    "chance_cloture": 0.242,
+    "resultat": "perdu",
+    "capital_avant": 90414.17,
+    "capital_apres": 100.0,
+    "coffre_apres": 0.0
+   }
+  ],
+  "gains": 5,
+  "proba_de_cette_serie": 0.000421695021020915,
+  "parcours_dans_l_echantillon": 304,
+  "esperance_nombre_de_series_aussi_rares": 0.128,
+  "cotes_gagnees": [
+   10.72,
+   3.72,
+   2.39,
+   6.66,
+   2.27
+  ]
+ },
+ "mathematiques": {
+  "table": [
+   {
+    "cote": 2.0,
+    "esperance": 0.0,
+    "palier": 1000,
+    "gains": 8,
+    "proba": 0.00390625,
+    "borne_100_sur_X": 0.1,
+    "borne_respectee": true,
+    "sans_coffre_gains": 4,
+    "sans_coffre_proba": 0.0625,
+    "injection_moyenne_pour_1_succes": 25600.0
+   },
+   {
+    "cote": 2.0,
+    "esperance": 0.0,
+    "palier": 10000,
+    "gains": 11,
+    "proba": 0.00048828125,
+    "borne_100_sur_X": 0.01,
+    "borne_respectee": true,
+    "sans_coffre_gains": 7,
+    "sans_coffre_proba": 0.0078125,
+    "injection_moyenne_pour_1_succes": 204800.0
+   },
+   {
+    "cote": 2.0,
+    "esperance": 0.0,
+    "palier": 1000000.0,
+    "gains": 18,
+    "proba": 3.814697265625e-06,
+    "borne_100_sur_X": 0.0001,
+    "borne_respectee": true,
+    "sans_coffre_gains": 14,
+    "sans_coffre_proba": 6.103515625e-05,
+    "injection_moyenne_pour_1_succes": 26214400.0
+   },
+   {
+    "cote": 2.0,
+    "esperance": -0.03,
+    "palier": 1000,
+    "gains": 8,
+    "proba": 0.0030614974978034996,
+    "borne_100_sur_X": 0.1,
+    "borne_respectee": true,
+    "sans_coffre_gains": 4,
+    "sans_coffre_proba": 0.055330800624999996,
+    "injection_moyenne_pour_1_succes": 32663.753627675982
+   },
+   {
+    "cote": 2.0,
+    "esperance": -0.03,
+    "palier": 10000,
+    "gains": 11,
+    "proba": 0.00034926826322660167,
+    "borne_100_sur_X": 0.01,
+    "borne_respectee": true,
+    "sans_coffre_gains": 7,
+    "sans_coffre_proba": 0.006312365974852577,
+    "injection_moyenne_pour_1_succes": 286312.87330884975
+   },
+   {
+    "cote": 2.0,
+    "esperance": -0.03,
+    "palier": 1000000.0,
+    "gains": 18,
+    "proba": 2.204709100887454e-06,
+    "borne_100_sur_X": 0.0001,
+    "borne_respectee": true,
+    "sans_coffre_gains": 14,
+    "sans_coffre_proba": 3.984596420047652e-05,
+    "injection_moyenne_pour_1_succes": 45357457.79783253
+   },
+   {
+    "cote": 2.5,
+    "esperance": 0.0,
+    "palier": 1000,
+    "gains": 5,
+    "proba": 0.010240000000000003,
+    "borne_100_sur_X": 0.1,
+    "borne_respectee": true,
+    "sans_coffre_gains": 3,
+    "sans_coffre_proba": 0.06400000000000002,
+    "injection_moyenne_pour_1_succes": 9765.624999999998
+   },
+   {
+    "cote": 2.5,
+    "esperance": 0.0,
+    "palier": 10000,
+    "gains": 7,
+    "proba": 0.0016384000000000006,
+    "borne_100_sur_X": 0.01,
+    "borne_respectee": true,
+    "sans_coffre_gains": 6,
+    "sans_coffre_proba": 0.0040960000000000015,
+    "injection_moyenne_pour_1_succes": 61035.15624999998
+   },
+   {
+    "cote": 2.5,
+    "esperance": 0.0,
+    "palier": 1000000.0,
+    "gains": 12,
+    "proba": 1.677721600000001e-05,
+    "borne_100_sur_X": 0.0001,
+    "borne_respectee": true,
+    "sans_coffre_gains": 11,
+    "sans_coffre_proba": 4.1943040000000025e-05,
+    "injection_moyenne_pour_1_succes": 5960464.477539059
+   },
+   {
+    "cote": 2.5,
+    "esperance": -0.03,
+    "palier": 1000,
+    "gains": 5,
+    "proba": 0.008793436423168,
+    "borne_100_sur_X": 0.1,
+    "borne_respectee": true,
+    "sans_coffre_gains": 3,
+    "sans_coffre_proba": 0.05841107200000001,
+    "injection_moyenne_pour_1_succes": 11372.118383267178
+   },
+   {
+    "cote": 2.5,
+    "esperance": -0.03,
+    "palier": 10000,
+    "gains": 7,
+    "proba": 0.0013237990928894037,
+    "borne_100_sur_X": 0.01,
+    "borne_respectee": true,
+    "sans_coffre_gains": 6,
+    "sans_coffre_proba": 0.0034118533321891844,
+    "injection_moyenne_pour_1_succes": 75540.1635619299
+   },
+   {
+    "cote": 2.5,
+    "esperance": -0.03,
+    "palier": 1000000.0,
+    "gains": 12,
+    "proba": 1.1640743160370443e-05,
+    "borne_100_sur_X": 0.0001,
+    "borne_respectee": true,
+    "sans_coffre_gains": 11,
+    "sans_coffre_proba": 3.000191536177949e-05,
+    "injection_moyenne_pour_1_succes": 8590516.827176325
+   },
+   {
+    "cote": 3.0,
+    "esperance": 0.0,
+    "palier": 1000,
+    "gains": 4,
+    "proba": 0.012345679012345677,
+    "borne_100_sur_X": 0.1,
+    "borne_respectee": true,
+    "sans_coffre_gains": 3,
+    "sans_coffre_proba": 0.03703703703703703,
+    "injection_moyenne_pour_1_succes": 8100.000000000002
+   },
+   {
+    "cote": 3.0,
+    "esperance": 0.0,
+    "palier": 10000,
+    "gains": 6,
+    "proba": 0.0013717421124828527,
+    "borne_100_sur_X": 0.01,
+    "borne_respectee": true,
+    "sans_coffre_gains": 5,
+    "sans_coffre_proba": 0.004115226337448558,
+    "injection_moyenne_pour_1_succes": 72900.00000000003
+   },
+   {
+    "cote": 3.0,
+    "esperance": 0.0,
+    "palier": 1000000.0,
+    "gains": 10,
+    "proba": 1.693508780843028e-05,
+    "borne_100_sur_X": 0.0001,
+    "borne_respectee": true,
+    "sans_coffre_gains": 9,
+    "sans_coffre_proba": 5.0805263425290837e-05,
+    "injection_moyenne_pour_1_succes": 5904900.000000003
+   },
+   {
+    "cote": 3.0,
+    "esperance": -0.03,
+    "palier": 1000,
+    "gains": 4,
+    "proba": 0.010929540864197528,
+    "borne_100_sur_X": 0.1,
+    "borne_respectee": true,
+    "sans_coffre_gains": 3,
+    "sans_coffre_proba": 0.033802703703703696,
+    "injection_moyenne_pour_1_succes": 9149.515175662618
+   },
+   {
+    "cote": 3.0,
+    "esperance": -0.03,
+    "palier": 10000,
+    "gains": 6,
+    "proba": 0.0011426227776803835,
+    "borne_100_sur_X": 0.01,
+    "borne_respectee": true,
+    "sans_coffre_gains": 5,
+    "sans_coffre_proba": 0.003533884879423867,
+    "injection_moyenne_pour_1_succes": 87517.94726428269
+   },
+   {
+    "cote": 3.0,
+    "esperance": -0.03,
+    "palier": 1000000.0,
+    "gains": 10,
+    "proba": 1.2488342341020638e-05,
+    "borne_100_sur_X": 0.0001,
+    "borne_respectee": true,
+    "sans_coffre_gains": 9,
+    "sans_coffre_proba": 3.86237391990329e-05,
+    "injection_moyenne_pour_1_succes": 8007467.866373951
+   },
+   {
+    "cote": 4.0,
+    "esperance": 0.0,
+    "palier": 1000,
+    "gains": 3,
+    "proba": 0.015625,
+    "borne_100_sur_X": 0.1,
+    "borne_respectee": true,
+    "sans_coffre_gains": 2,
+    "sans_coffre_proba": 0.0625,
+    "injection_moyenne_pour_1_succes": 6400.0
+   },
+   {
+    "cote": 4.0,
+    "esperance": 0.0,
+    "palier": 10000,
+    "gains": 5,
+    "proba": 0.0009765625,
+    "borne_100_sur_X": 0.01,
+    "borne_respectee": true,
+    "sans_coffre_gains": 4,
+    "sans_coffre_proba": 0.00390625,
+    "injection_moyenne_pour_1_succes": 102400.0
+   },
+   {
+    "cote": 4.0,
+    "esperance": 0.0,
+    "palier": 1000000.0,
+    "gains": 8,
+    "proba": 1.52587890625e-05,
+    "borne_100_sur_X": 0.0001,
+    "borne_respectee": true,
+    "sans_coffre_gains": 7,
+    "sans_coffre_proba": 6.103515625e-05,
+    "injection_moyenne_pour_1_succes": 6553600.0
+   },
+   {
+    "cote": 4.0,
+    "esperance": -0.03,
+    "palier": 1000,
+    "gains": 3,
+    "proba": 0.014260515625,
+    "borne_100_sur_X": 0.1,
+    "borne_respectee": true,
+    "sans_coffre_gains": 2,
+    "sans_coffre_proba": 0.05880625,
+    "injection_moyenne_pour_1_succes": 7012.369161791792
+   },
+   {
+    "cote": 4.0,
+    "esperance": -0.03,
+    "palier": 10000,
+    "gains": 5,
+    "proba": 0.0008386074469726562,
+    "borne_100_sur_X": 0.01,
+    "borne_respectee": true,
+    "sans_coffre_gains": 4,
+    "sans_coffre_proba": 0.0034581750390624997,
+    "injection_moyenne_pour_1_succes": 119245.30405852766
+   },
+   {
+    "cote": 4.0,
+    "esperance": -0.03,
+    "palier": 1000000.0,
+    "gains": 8,
+    "proba": 1.195897460079492e-05,
+    "borne_100_sur_X": 0.0001,
+    "borne_respectee": true,
+    "sans_coffre_gains": 7,
+    "sans_coffre_proba": 4.9315359178535755e-05,
+    "injection_moyenne_pour_1_succes": 8361920.928685051
+   },
+   {
+    "cote": 5.0,
+    "esperance": 0.0,
+    "palier": 1000,
+    "gains": 2,
+    "proba": 0.04000000000000001,
+    "borne_100_sur_X": 0.1,
+    "borne_respectee": true,
+    "sans_coffre_gains": 2,
+    "sans_coffre_proba": 0.04000000000000001,
+    "injection_moyenne_pour_1_succes": 2499.9999999999995
+   },
+   {
+    "cote": 5.0,
+    "esperance": 0.0,
+    "palier": 10000,
+    "gains": 4,
+    "proba": 0.0016000000000000003,
+    "borne_100_sur_X": 0.01,
+    "borne_respectee": true,
+    "sans_coffre_gains": 3,
+    "sans_coffre_proba": 0.008000000000000002,
+    "injection_moyenne_pour_1_succes": 62499.999999999985
+   },
+   {
+    "cote": 5.0,
+    "esperance": 0.0,
+    "palier": 1000000.0,
+    "gains": 7,
+    "proba": 1.2800000000000005e-05,
+    "borne_100_sur_X": 0.0001,
+    "borne_respectee": true,
+    "sans_coffre_gains": 6,
+    "sans_coffre_proba": 6.400000000000002e-05,
+    "injection_moyenne_pour_1_succes": 7812499.999999997
+   },
+   {
+    "cote": 5.0,
+    "esperance": -0.03,
+    "palier": 1000,
+    "gains": 2,
+    "proba": 0.037636,
+    "borne_100_sur_X": 0.1,
+    "borne_respectee": true,
+    "sans_coffre_gains": 2,
+    "sans_coffre_proba": 0.037636,
+    "injection_moyenne_pour_1_succes": 2657.030502710171
+   },
+   {
+    "cote": 5.0,
+    "esperance": -0.03,
+    "palier": 10000,
+    "gains": 4,
+    "proba": 0.0014164684960000001,
+    "borne_100_sur_X": 0.01,
+    "borne_respectee": true,
+    "sans_coffre_gains": 3,
+    "sans_coffre_proba": 0.007301384000000001,
+    "injection_moyenne_pour_1_succes": 70598.11092332265
+   },
+   {
+    "cote": 5.0,
+    "esperance": -0.03,
+    "palier": 1000000.0,
+    "gains": 7,
+    "proba": 1.0342180413198466e-05,
+    "borne_100_sur_X": 0.0001,
+    "borne_respectee": true,
+    "sans_coffre_gains": 6,
+    "sans_coffre_proba": 5.331020831545601e-05,
+    "injection_moyenne_pour_1_succes": 9669140.935927028
+   },
+   {
+    "cote": 8.0,
+    "esperance": 0.0,
+    "palier": 1000,
+    "gains": 2,
+    "proba": 0.015625,
+    "borne_100_sur_X": 0.1,
+    "borne_respectee": true,
+    "sans_coffre_gains": 2,
+    "sans_coffre_proba": 0.015625,
+    "injection_moyenne_pour_1_succes": 6400.0
+   },
+   {
+    "cote": 8.0,
+    "esperance": 0.0,
+    "palier": 10000,
+    "gains": 3,
+    "proba": 0.001953125,
+    "borne_100_sur_X": 0.01,
+    "borne_respectee": true,
+    "sans_coffre_gains": 3,
+    "sans_coffre_proba": 0.001953125,
+    "injection_moyenne_pour_1_succes": 51200.0
+   },
+   {
+    "cote": 8.0,
+    "esperance": 0.0,
+    "palier": 1000000.0,
+    "gains": 5,
+    "proba": 3.0517578125e-05,
+    "borne_100_sur_X": 0.0001,
+    "borne_respectee": true,
+    "sans_coffre_gains": 5,
+    "sans_coffre_proba": 3.0517578125e-05,
+    "injection_moyenne_pour_1_succes": 3276800.0
+   },
+   {
+    "cote": 8.0,
+    "esperance": -0.03,
+    "palier": 1000,
+    "gains": 2,
+    "proba": 0.0147015625,
+    "borne_100_sur_X": 0.1,
+    "borne_respectee": true,
+    "sans_coffre_gains": 2,
+    "sans_coffre_proba": 0.0147015625,
+    "injection_moyenne_pour_1_succes": 6801.998086938039
+   },
+   {
+    "cote": 8.0,
+    "esperance": -0.03,
+    "palier": 10000,
+    "gains": 3,
+    "proba": 0.001782564453125,
+    "borne_100_sur_X": 0.01,
+    "borne_respectee": true,
+    "sans_coffre_gains": 3,
+    "sans_coffre_proba": 0.001782564453125,
+    "injection_moyenne_pour_1_succes": 56098.95329433434
+   },
+   {
+    "cote": 8.0,
+    "esperance": -0.03,
+    "palier": 1000000.0,
+    "gains": 5,
+    "proba": 2.6206482717895505e-05,
+    "borne_100_sur_X": 0.0001,
+    "borne_respectee": true,
+    "sans_coffre_gains": 5,
+    "sans_coffre_proba": 2.6206482717895505e-05,
+    "injection_moyenne_pour_1_succes": 3815849.729872885
+   }
+  ],
+  "borne_violee": 0,
+  "monte_carlo": [
+   {
+    "cote": 2.0,
+    "chance": 0.4835,
+    "palier": 500,
+    "gains": 7,
+    "analytique": 0.00617696796397972,
+    "monte_carlo": 0.006253,
+    "ic95": [
+     0.006143749557883216,
+     0.006362250442116784
+    ]
+   },
+   {
+    "cote": 2.0,
+    "chance": 0.4835,
+    "palier": 1000,
+    "gains": 8,
+    "analytique": 0.0029865640105841947,
+    "monte_carlo": 0.002984,
+    "ic95": [
+     0.002908405265361434,
+     0.0030595947346385662
+    ]
+   },
+   {
+    "cote": 2.0,
+    "chance": 0.4835,
+    "palier": 5000,
+    "gains": 10,
+    "analytique": 0.0006981757885232909,
+    "monte_carlo": 0.000717,
+    "ic95": [
+     0.0006799024780093225,
+     0.0007540975219906775
+    ]
+   },
+   {
+    "cote": 2.0,
+    "chance": 0.4835,
+    "palier": 10000,
+    "gains": 11,
+    "analytique": 0.00033756799375101116,
+    "monte_carlo": 0.00035,
+    "ic95": [
+     0.00032407617501216304,
+     0.00037592382498783695
+    ]
+   },
+   {
+    "cote": 3.0,
+    "chance": 0.3223,
+    "palier": 500,
+    "gains": 3,
+    "analytique": 0.033479650566999995,
+    "monte_carlo": 0.033528,
+    "ic95": [
+     0.03327851781692215,
+     0.033777482183077856
+    ]
+   },
+   {
+    "cote": 3.0,
+    "chance": 0.3223,
+    "palier": 1000,
+    "gains": 4,
+    "analytique": 0.010790491377744097,
+    "monte_carlo": 0.0108065,
+    "ic95": [
+     0.010663207246078086,
+     0.010949792753921914
+    ]
+   },
+   {
+    "cote": 3.0,
+    "chance": 0.3223,
+    "palier": 5000,
+    "gains": 5,
+    "analytique": 0.003477775371046922,
+    "monte_carlo": 0.003448,
+    "ic95": [
+     0.0033667591077267316,
+     0.0035292408922732686
+    ]
+   },
+   {
+    "cote": 3.0,
+    "chance": 0.3223,
+    "palier": 10000,
+    "gains": 6,
+    "analytique": 0.0011208870020884228,
+    "monte_carlo": 0.001149,
+    "ic95": [
+     0.0011020482869543698,
+     0.0011959517130456304
+    ]
+   }
+  ],
+  "esperance_par_parcours": [
+   {
+    "cote": 2.0,
+    "esperance_ticket": -0.033,
+    "mises_moyennes_par_parcours": 245.11,
+    "bilan_moyen_par_parcours": -8.09,
+    "bilan_moyen_pour_100_injectes": -8.09
+   },
+   {
+    "cote": 2.7,
+    "esperance_ticket": -0.012,
+    "mises_moyennes_par_parcours": 327.67,
+    "bilan_moyen_par_parcours": -3.93,
+    "bilan_moyen_pour_100_injectes": -3.93
+   },
+   {
+    "cote": 5.0,
+    "esperance_ticket": -0.02,
+    "mises_moyennes_par_parcours": 352.0,
+    "bilan_moyen_par_parcours": -7.04,
+    "bilan_moyen_pour_100_injectes": -7.04
+   }
+  ],
+  "optimum_cote": {
+   "+0%": {
+    "cote": 11.18,
+    "un_sur": 15623,
+    "cote2_un_sur": 262144
+   },
+   "-2%": {
+    "cote": 11.18,
+    "un_sur": 16938,
+    "cote2_un_sur": 377112
+   },
+   "-5%": {
+    "cote": 11.18,
+    "un_sur": 19181,
+    "cote2_un_sur": 659956
+   }
+  }
+ },
+ "audit_I3": {
+  "matchs": {
+   "1920": 5600,
+   "2021": 6264,
+   "2122": 3540,
+   "2223": 3502
+  },
+  "resultat_manquant": 0,
+  "doublons": 568,
+  "incoherences_score_resultat": 0
+ },
+ "I3": {
+  "univers": {
+   "simples": 87078,
+   "doubles": 118014
+  },
+  "structure": {
+   "sans_controle": {
+    "two": {
+     "coef": -0.0505,
+     "ic95": [
+      -0.0519,
+      -0.049
+     ]
+    }
+   },
+   "controle_cote": {
+    "two": {
+     "coef": -0.0475,
+     "ic95": [
+      -0.0507,
+      -0.0444
+     ]
+    },
+    "lo": {
+     "coef": -0.0057,
+     "ic95": [
+      -0.0099,
+      -0.0014
+     ]
+    }
+   },
+   "controle_cote_et_marge": {
+    "two": {
+     "coef": 0.0041,
+     "ic95": [
+      0.0002,
+      0.0079
+     ]
+    },
+    "lo": {
+     "coef": -0.0038,
+     "ic95": [
+      -0.0078,
+      0.0003
+     ]
+    },
+    "lm": {
+     "coef": -0.929,
+     "ic95": [
+      -0.9692,
+      -0.8891
+     ]
+    }
+   },
+   "par_bande": {
+    "2-2.3": {
+     "1": {
+      "n": 13695,
+      "ev": -0.062,
+      "ic95": [
+       -0.063,
+       -0.0606
+      ],
+      "marge_moy": 0.0596,
+      "taux": 0.4363,
+      "attendu": 0.4461
+     },
+     "2": {
+      "n": 1050,
+      "ev": -0.0941,
+      "ic95": [
+       -0.1009,
+       -0.0877
+      ],
+      "marge_moy": 0.1262,
+      "taux": 0.439,
+      "attendu": 0.4178
+     }
+    },
+    "2.3-3": {
+     "1": {
+      "n": 14106,
+      "ev": -0.0718,
+      "ic95": [
+       -0.073,
+       -0.0706
+      ],
+      "marge_moy": 0.0623,
+      "taux": 0.3618,
+      "attendu": 0.3653
+     },
+     "2": {
+      "n": 7202,
+      "ev": -0.0991,
+      "ic95": [
+       -0.102,
+       -0.0964
+      ],
+      "marge_moy": 0.1239,
+      "taux": 0.3382,
+      "attendu": 0.3344
+     }
+    },
+    "3-5": {
+     "1": {
+      "n": 25698,
+      "ev": -0.0538,
+      "ic95": [
+       -0.0558,
+       -0.0517
+      ],
+      "marge_moy": 0.0615,
+      "taux": 0.2687,
+      "attendu": 0.2691
+     },
+     "2": {
+      "n": 33261,
+      "ev": -0.1117,
+      "ic95": [
+       -0.1132,
+       -0.1103
+      ],
+      "marge_moy": 0.1214,
+      "taux": 0.2302,
+      "attendu": 0.2284
+     }
+    },
+    "5-10": {
+     "1": {
+      "n": 5057,
+      "ev": -0.0628,
+      "ic95": [
+       -0.0684,
+       -0.0573
+      ],
+      "marge_moy": 0.062,
+      "taux": 0.137,
+      "attendu": 0.1525
+     },
+     "2": {
+      "n": 50230,
+      "ev": -0.1131,
+      "ic95": [
+       -0.1149,
+       -0.1113
+      ],
+      "marge_moy": 0.1242,
+      "taux": 0.128,
+      "attendu": 0.1315
+     }
+    }
+   },
+   "par_marche": {
+    "1N2": {
+     "n": 43537,
+     "ev": -0.0584,
+     "marge_moy": 0.0619
+    },
+    "1N2+1N2": {
+     "n": 22685,
+     "ev": -0.1143,
+     "marge_moy": 0.1279
+    },
+    "1N2+OU": {
+     "n": 50161,
+     "ev": -0.1105,
+     "marge_moy": 0.1229
+    },
+    "OU": {
+     "n": 15224,
+     "ev": -0.0679,
+     "marge_moy": 0.0595
+    },
+    "OU+OU": {
+     "n": 19039,
+     "ev": -0.1098,
+     "marge_moy": 0.1182
+    }
+   }
+  },
+  "dependance": {
+   "tous": {
+    "n": 118014,
+    "observe_sur_attendu": 0.9909,
+    "ic95": [
+     0.9785,
+     1.0042
+    ],
+    "correlation_residus": -0.0007
+   },
+   "meme_championnat": {
+    "n": 32750,
+    "observe_sur_attendu": 0.9841,
+    "ic95": [
+     0.9627,
+     1.0103
+    ],
+    "correlation_residus": 0.0021
+   },
+   "championnats_differents": {
+    "n": 85264,
+    "observe_sur_attendu": 0.9935,
+    "ic95": [
+     0.9796,
+     1.0056
+    ],
+    "correlation_residus": -0.0017
+   },
+   "meme_jour": {
+    "n": 56298,
+    "observe_sur_attendu": 0.9875,
+    "ic95": [
+     0.969,
+     1.0047
+    ],
+    "correlation_residus": -0.002
+   },
+   "jours_differents": {
+    "n": 61716,
+    "observe_sur_attendu": 0.9939,
+    "ic95": [
+     0.9777,
+     1.0113
+    ],
+    "correlation_residus": 0.0006
+   },
+   "deux_favoris": {
+    "n": 9246,
+    "observe_sur_attendu": 1.0038,
+    "ic95": [
+     0.9593,
+     1.0464
+    ],
+    "correlation_residus": 0.0034
+   },
+   "marches 1N2+1N2": {
+    "n": 42312,
+    "observe_sur_attendu": 0.9812,
+    "ic95": [
+     0.9591,
+     1.0065
+    ],
+    "correlation_residus": -0.0044
+   },
+   "marches 1N2+OU": {
+    "n": 56595,
+    "observe_sur_attendu": 0.9915,
+    "ic95": [
+     0.9761,
+     1.0083
+    ],
+    "correlation_residus": 0.0024
+   },
+   "marches OU+OU": {
+    "n": 19107,
+    "observe_sur_attendu": 0.9991,
+    "ic95": [
+     0.9791,
+     1.0226
+    ],
+    "correlation_residus": -0.0021
+   },
+   "championnat BEL": {
+    "n": 1621,
+    "observe_sur_attendu": 0.9449,
+    "ic95": [
+     0.8572,
+     1.0246
+    ],
+    "correlation_residus": -0.0161
+   },
+   "championnat BL1": {
+    "n": 689,
+    "observe_sur_attendu": 0.9177,
+    "ic95": [
+     0.7559,
+     1.0305
+    ],
+    "correlation_residus": -0.0207
+   },
+   "championnat BL2": {
+    "n": 1154,
+    "observe_sur_attendu": 1.0848,
+    "ic95": [
+     0.9865,
+     1.2291
+    ],
+    "correlation_residus": 0.0747
+   },
+   "championnat DED": null,
+   "championnat ELC": {
+    "n": 2154,
+    "observe_sur_attendu": 1.0845,
+    "ic95": [
+     1.011,
+     1.1801
+    ],
+    "correlation_residus": 0.0206
+   },
+   "championnat FL1": {
+    "n": 765,
+    "observe_sur_attendu": 1.042,
+    "ic95": [
+     0.9819,
+     1.2475
+    ],
+    "correlation_residus": 0.0451
+   },
+   "championnat FL2": {
+    "n": 1960,
+    "observe_sur_attendu": 0.8577,
+    "ic95": [
+     0.7736,
+     0.9741
+    ],
+    "correlation_residus": -0.0245
+   },
+   "championnat GRE": {
+    "n": 1598,
+    "observe_sur_attendu": 1.0268,
+    "ic95": [
+     0.8941,
+     1.1473
+    ],
+    "correlation_residus": 0.0286
+   },
+   "championnat L1E": {
+    "n": 9513,
+    "observe_sur_attendu": 0.9741,
+    "ic95": [
+     0.9292,
+     1.0177
+    ],
+    "correlation_residus": -0.0018
+   },
+   "championnat PD": {
+    "n": 450,
+    "observe_sur_attendu": 1.1375,
+    "ic95": [
+     0.9599,
+     1.3569
+    ],
+    "correlation_residus": 0.0665
+   },
+   "championnat PD2": {
+    "n": 4754,
+    "observe_sur_attendu": 0.9653,
+    "ic95": [
+     0.908,
+     1.0317
+    ],
+    "correlation_residus": -0.0186
+   },
+   "championnat PL": {
+    "n": 401,
+    "observe_sur_attendu": 0.7251,
+    "ic95": [
+     0.4889,
+     0.9493
+    ],
+    "correlation_residus": -0.0463
+   },
+   "championnat POR": {
+    "n": 962,
+    "observe_sur_attendu": 1.0249,
+    "ic95": [
+     0.8899,
+     1.2067
+    ],
+    "correlation_residus": 0.0316
+   },
+   "championnat SA": {
+    "n": 753,
+    "observe_sur_attendu": 1.0459,
+    "ic95": [
+     0.7724,
+     1.1834
+    ],
+    "correlation_residus": 0.035
+   },
+   "championnat SB": {
+    "n": 1698,
+    "observe_sur_attendu": 0.989,
+    "ic95": [
+     0.9037,
+     1.0662
+    ],
+    "correlation_residus": 0.0085
+   },
+   "championnat SPR": {
+    "n": 1618,
+    "observe_sur_attendu": 1.0365,
+    "ic95": [
+     0.9544,
+     1.194
+    ],
+    "correlation_residus": 0.0016
+   },
+   "championnat TUR": {
+    "n": 2503,
+    "observe_sur_attendu": 0.9549,
+    "ic95": [
+     0.8874,
+     1.0383
+    ],
+    "correlation_residus": -0.0199
+   },
+   "année 2019": {
+    "n": 14285,
+    "observe_sur_attendu": 0.9748,
+    "ic95": [
+     0.9436,
+     1.0037
+    ],
+    "correlation_residus": -0.0053
+   },
+   "année 2020": {
+    "n": 29018,
+    "observe_sur_attendu": 0.9801,
+    "ic95": [
+     0.9539,
+     1.0058
+    ],
+    "correlation_residus": -0.017
+   },
+   "année 2021": {
+    "n": 30571,
+    "observe_sur_attendu": 0.9988,
+    "ic95": [
+     0.9757,
+     1.023
+    ],
+    "correlation_residus": 0.0079
+   },
+   "année 2022": {
+    "n": 28472,
+    "observe_sur_attendu": 0.9914,
+    "ic95": [
+     0.9725,
+     1.0096
+    ],
+    "correlation_residus": 0.0045
+   },
+   "année 2023": {
+    "n": 15668,
+    "observe_sur_attendu": 1.0089,
+    "ic95": [
+     0.9692,
+     1.0481
+    ],
+    "correlation_residus": 0.0078
+   }
+  },
+  "calibration": {
+   "1": [
+    {
+     "tranche": "0.0-0.1",
+     "n": 1161,
+     "annonce": 0.0727,
+     "observe": 0.0706
+    },
+    {
+     "tranche": "0.1-0.2",
+     "n": 5637,
+     "annonce": 0.1588,
+     "observe": 0.1483
+    },
+    {
+     "tranche": "0.2-0.3",
+     "n": 19749,
+     "annonce": 0.2604,
+     "observe": 0.256
+    },
+    {
+     "tranche": "0.3-0.4",
+     "n": 17251,
+     "annonce": 0.3462,
+     "observe": 0.348
+    },
+    {
+     "tranche": "0.4-0.5",
+     "n": 18984,
+     "annonce": 0.4497,
+     "observe": 0.4404
+    },
+    {
+     "tranche": "0.5-0.6",
+     "n": 16367,
+     "annonce": 0.5467,
+     "observe": 0.5583
+    },
+    {
+     "tranche": "0.6-0.7",
+     "n": 6321,
+     "annonce": 0.636,
+     "observe": 0.6461
+    },
+    {
+     "tranche": "0.7-0.8",
+     "n": 1198,
+     "annonce": 0.7403,
+     "observe": 0.7638
+    },
+    {
+     "tranche": "0.8-0.9",
+     "n": 401,
+     "annonce": 0.8342,
+     "observe": 0.8653
+    }
+   ],
+   "ece_1": 0.0075,
+   "2": [
+    {
+     "tranche": "0.0-0.1",
+     "n": 32196,
+     "annonce": 0.0673,
+     "observe": 0.0631
+    },
+    {
+     "tranche": "0.1-0.2",
+     "n": 52432,
+     "annonce": 0.1456,
+     "observe": 0.1429
+    },
+    {
+     "tranche": "0.2-0.3",
+     "n": 24819,
+     "annonce": 0.2436,
+     "observe": 0.2445
+    },
+    {
+     "tranche": "0.3-0.4",
+     "n": 7301,
+     "annonce": 0.3362,
+     "observe": 0.3442
+    },
+    {
+     "tranche": "0.4-0.5",
+     "n": 1124,
+     "annonce": 0.4356,
+     "observe": 0.4448
+    },
+    {
+     "tranche": "0.5-0.6",
+     "n": 132,
+     "annonce": 0.5327,
+     "observe": 0.5758
+    }
+   ],
+   "ece_2": 0.0032
+  },
+  "groupes": {
+   "A_p": {
+    "nom": "A — exactement 1 sélection, chance maximale",
+    "decisions": 1894,
+    "abstentions": 1099,
+    "tickets": 795,
+    "gagnes": 367,
+    "perdus": 428,
+    "neutralises": 0,
+    "taux": 0.4616,
+    "taux_attendu_reference": 0.4689,
+    "taux_attendu_modele": 0.4703,
+    "cote_moy": 2.083,
+    "cote_med": 2.05,
+    "selections_moy": 1.0,
+    "ev_cloture": -0.0264,
+    "ev_cloture_ic95": [
+     -0.0323,
+     -0.02
+    ],
+    "n_ev": 795,
+    "ev_avant_match_pinnacle": -0.023,
+    "rendement_moyen_par_ticket": -0.0414,
+    "rendement_ic95": [
+     -0.1146,
+     0.0328
+    ],
+    "immobilisation_moy_h": 19.8,
+    "selections": {
+     "1": 795
+    },
+    "parcours": {
+     "tickets": 795,
+     "parcours": 429,
+     "parcours_censures": 1,
+     "coffres_partiels": 178,
+     "coffres_pleins": 17,
+     "coffres_total": 36628.97,
+     "injecte": 42900.0,
+     "capital_disponible": 100.0,
+     "capital_max": 4126.28,
+     "bilan_net": -6171.03,
+     "rendement_global": -0.1438,
+     "mises_totales": 94917.52,
+     "rendement_pondere": -0.065,
+     "duree_parcours_moy_j": 3.3,
+     "duree_parcours_med_j": 2.0,
+     "victoires_consecutives_max": 8,
+     "paliers_observes": {
+      "500": 3,
+      "1000": 3,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    },
+    "taille_effective": {
+     "n": 795,
+     "n_effectif": 687.2,
+     "ecart_type": 0.092,
+     "effet_detectable_80": 0.0098
+    },
+    "pertes": {
+     "median": 100.0,
+     "p90": 806.0,
+     "max": 39276.8
+    },
+    "extremes": {
+     "gains_cote_5_plus": 0,
+     "series_5_gains": 1
+    },
+    "pertes_exactes": {
+     "median": 100.0,
+     "p90": 113.6,
+     "max": 4126.28,
+     "n": 428
+    }
+   },
+   "B_p": {
+    "nom": "B — exactement 2 sélections, chance maximale",
+    "decisions": 1797,
+    "abstentions": 1217,
+    "tickets": 580,
+    "gagnes": 290,
+    "perdus": 290,
+    "neutralises": 0,
+    "taux": 0.5,
+    "taux_attendu_reference": 0.431,
+    "taux_attendu_modele": 0.4278,
+    "cote_moy": 2.214,
+    "cote_med": 2.081,
+    "selections_moy": 2.0,
+    "ev_cloture": -0.0591,
+    "ev_cloture_ic95": [
+     -0.0663,
+     -0.0519
+    ],
+    "n_ev": 580,
+    "ev_avant_match_pinnacle": -0.0669,
+    "rendement_moyen_par_ticket": 0.087,
+    "rendement_ic95": [
+     0.0111,
+     0.1728
+    ],
+    "immobilisation_moy_h": 27.0,
+    "selections": {
+     "2": 580
+    },
+    "parcours": {
+     "tickets": 580,
+     "parcours": 291,
+     "parcours_censures": 1,
+     "coffres_partiels": 131,
+     "coffres_pleins": 17,
+     "coffres_total": 29572.4,
+     "injecte": 29100.0,
+     "capital_disponible": 100.0,
+     "capital_max": 23415.85,
+     "bilan_net": 572.4,
+     "rendement_global": 0.0197,
+     "mises_totales": 146308.3,
+     "rendement_pondere": 0.0039,
+     "duree_parcours_moy_j": 4.9,
+     "duree_parcours_med_j": 3.1,
+     "victoires_consecutives_max": 10,
+     "paliers_observes": {
+      "500": 7,
+      "1000": 3,
+      "5000": 3,
+      "10000": 2,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    },
+    "taille_effective": {
+     "n": 580,
+     "n_effectif": 480.0,
+     "ecart_type": 0.0816,
+     "effet_detectable_80": 0.0104
+    },
+    "pertes": {
+     "median": 200.5,
+     "p90": 915.4,
+     "max": 255303.0
+    },
+    "extremes": {
+     "gains_cote_5_plus": 0,
+     "series_5_gains": 1
+    },
+    "pertes_exactes": {
+     "median": 100.26,
+     "p90": 132.76,
+     "max": 23415.85,
+     "n": 290
+    }
+   },
+   "C_p": {
+    "nom": "C — 1 ou 2 sélections, chance maximale",
+    "decisions": 1884,
+    "abstentions": 1097,
+    "tickets": 787,
+    "gagnes": 365,
+    "perdus": 422,
+    "neutralises": 0,
+    "taux": 0.4638,
+    "taux_attendu_reference": 0.4699,
+    "taux_attendu_modele": 0.4713,
+    "cote_moy": 2.079,
+    "cote_med": 2.05,
+    "selections_moy": 1.04,
+    "ev_cloture": -0.0259,
+    "ev_cloture_ic95": [
+     -0.032,
+     -0.0194
+    ],
+    "n_ev": 787,
+    "ev_avant_match_pinnacle": -0.0225,
+    "rendement_moyen_par_ticket": -0.0391,
+    "rendement_ic95": [
+     -0.1088,
+     0.0342
+    ],
+    "immobilisation_moy_h": 20.0,
+    "selections": {
+     "1": 753,
+     "2": 34
+    },
+    "parcours": {
+     "tickets": 787,
+     "parcours": 423,
+     "parcours_censures": 1,
+     "coffres_partiels": 178,
+     "coffres_pleins": 14,
+     "coffres_total": 35853.82,
+     "injecte": 42300.0,
+     "capital_disponible": 100.0,
+     "capital_max": 4695.22,
+     "bilan_net": -6346.18,
+     "rendement_global": -0.15,
+     "mises_totales": 100514.77,
+     "rendement_pondere": -0.0631,
+     "duree_parcours_moy_j": 3.3,
+     "duree_parcours_med_j": 2.1,
+     "victoires_consecutives_max": 9,
+     "paliers_observes": {
+      "500": 5,
+      "1000": 4,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    },
+    "taille_effective": {
+     "n": 787,
+     "n_effectif": 688.2,
+     "ecart_type": 0.0922,
+     "effet_detectable_80": 0.0098
+    },
+    "pertes": {
+     "median": 100.0,
+     "p90": 800.0,
+     "max": 73334.9
+    },
+    "extremes": {
+     "gains_cote_5_plus": 0,
+     "series_5_gains": 1
+    },
+    "pertes_exactes": {
+     "median": 100.0,
+     "p90": 112.73,
+     "max": 4695.22,
+     "n": 422
+    }
+   },
+   "A_ev": {
+    "nom": "A — exactement 1 sélection, espérance maximale",
+    "decisions": 1857,
+    "abstentions": 1099,
+    "tickets": 758,
+    "gagnes": 272,
+    "perdus": 486,
+    "neutralises": 0,
+    "taux": 0.3588,
+    "taux_attendu_reference": 0.3663,
+    "taux_attendu_modele": 0.3723,
+    "cote_moy": 2.819,
+    "cote_med": 3.0,
+    "selections_moy": 1.0,
+    "ev_cloture": 0.0045,
+    "ev_cloture_ic95": [
+     -0.004,
+     0.0144
+    ],
+    "n_ev": 758,
+    "ev_avant_match_pinnacle": 0.0198,
+    "rendement_moyen_par_ticket": -0.0099,
+    "rendement_ic95": [
+     -0.1251,
+     0.0991
+    ],
+    "immobilisation_moy_h": 20.6,
+    "selections": {
+     "1": 758
+    },
+    "parcours": {
+     "tickets": 758,
+     "parcours": 487,
+     "parcours_censures": 1,
+     "coffres_partiels": 134,
+     "coffres_pleins": 34,
+     "coffres_total": 37600.78,
+     "injecte": 48700.0,
+     "capital_disponible": 100.0,
+     "capital_max": 2495.74,
+     "bilan_net": -10999.22,
+     "rendement_global": -0.2259,
+     "mises_totales": 114486.96,
+     "rendement_pondere": -0.0961,
+     "duree_parcours_moy_j": 2.9,
+     "duree_parcours_med_j": 2.0,
+     "victoires_consecutives_max": 5,
+     "paliers_observes": {
+      "500": 15,
+      "1000": 7,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    },
+    "taille_effective": {
+     "n": 758,
+     "n_effectif": 611.4,
+     "ecart_type": 0.1119,
+     "effet_detectable_80": 0.0127
+    },
+    "pertes": {
+     "median": 100.0,
+     "p90": 745.0,
+     "max": 11512.8
+    },
+    "extremes": {
+     "gains_cote_5_plus": 0,
+     "series_5_gains": 1
+    },
+    "pertes_exactes": {
+     "median": 100.0,
+     "p90": 186.25,
+     "max": 2495.74,
+     "n": 486
+    }
+   },
+   "B_ev": {
+    "nom": "B — exactement 2 sélections, espérance maximale",
+    "decisions": 1792,
+    "abstentions": 1203,
+    "tickets": 589,
+    "gagnes": 119,
+    "perdus": 470,
+    "neutralises": 0,
+    "taux": 0.202,
+    "taux_attendu_reference": 0.1913,
+    "taux_attendu_modele": 0.1956,
+    "cote_moy": 6.463,
+    "cote_med": 6.013,
+    "selections_moy": 2.0,
+    "ev_cloture": 0.0165,
+    "ev_cloture_ic95": [
+     0.0025,
+     0.0309
+    ],
+    "n_ev": 589,
+    "ev_avant_match_pinnacle": 0.0332,
+    "rendement_moyen_par_ticket": 0.0485,
+    "rendement_ic95": [
+     -0.119,
+     0.2249
+    ],
+    "immobilisation_moy_h": 26.9,
+    "selections": {
+     "2": 589
+    },
+    "parcours": {
+     "tickets": 589,
+     "parcours": 471,
+     "parcours_censures": 1,
+     "coffres_partiels": 58,
+     "coffres_pleins": 32,
+     "coffres_total": 24821.03,
+     "injecte": 47100.0,
+     "capital_disponible": 100.0,
+     "capital_max": 155515.24,
+     "bilan_net": -22178.97,
+     "rendement_global": -0.4709,
+     "mises_totales": 360019.65,
+     "rendement_pondere": -0.0616,
+     "duree_parcours_moy_j": 3.0,
+     "duree_parcours_med_j": 2.0,
+     "victoires_consecutives_max": 6,
+     "paliers_observes": {
+      "500": 28,
+      "1000": 11,
+      "5000": 4,
+      "10000": 2,
+      "50000": 1,
+      "100000": 1,
+      "1000000": 0
+     }
+    },
+    "taille_effective": {
+     "n": 589,
+     "n_effectif": 465.7,
+     "ecart_type": 0.1481,
+     "effet_detectable_80": 0.0192
+    },
+    "pertes": {
+     "median": 100.0,
+     "p90": 508.1,
+     "max": 376729.7
+    },
+    "extremes": {
+     "gains_cote_5_plus": 49,
+     "series_5_gains": 1
+    },
+    "pertes_exactes": {
+     "median": 100.0,
+     "p90": 244.52,
+     "max": 155515.24,
+     "n": 470
+    }
+   },
+   "C_ev": {
+    "nom": "C — 1 ou 2 sélections, espérance maximale",
+    "decisions": 1821,
+    "abstentions": 1095,
+    "tickets": 726,
+    "gagnes": 264,
+    "perdus": 462,
+    "neutralises": 0,
+    "taux": 0.3636,
+    "taux_attendu_reference": 0.3502,
+    "taux_attendu_modele": 0.3565,
+    "cote_moy": 3.028,
+    "cote_med": 3.1,
+    "selections_moy": 1.17,
+    "ev_cloture": 0.0085,
+    "ev_cloture_ic95": [
+     -0.0008,
+     0.0183
+    ],
+    "n_ev": 726,
+    "ev_avant_match_pinnacle": 0.0222,
+    "rendement_moyen_par_ticket": 0.0315,
+    "rendement_ic95": [
+     -0.0743,
+     0.1337
+    ],
+    "immobilisation_moy_h": 21.8,
+    "selections": {
+     "1": 603,
+     "2": 123
+    },
+    "parcours": {
+     "tickets": 726,
+     "parcours": 463,
+     "parcours_censures": 1,
+     "coffres_partiels": 127,
+     "coffres_pleins": 37,
+     "coffres_total": 37169.36,
+     "injecte": 46300.0,
+     "capital_disponible": 100.0,
+     "capital_max": 4907.99,
+     "bilan_net": -9030.64,
+     "rendement_global": -0.195,
+     "mises_totales": 119740.93,
+     "rendement_pondere": -0.0754,
+     "duree_parcours_moy_j": 3.1,
+     "duree_parcours_med_j": 2.0,
+     "victoires_consecutives_max": 5,
+     "paliers_observes": {
+      "500": 19,
+      "1000": 8,
+      "5000": 0,
+      "10000": 0,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    },
+    "taille_effective": {
+     "n": 726,
+     "n_effectif": 592.9,
+     "ecart_type": 0.1165,
+     "effet_detectable_80": 0.0134
+    },
+    "pertes": {
+     "median": 100.0,
+     "p90": 836.6,
+     "max": 19745.2
+    },
+    "extremes": {
+     "gains_cote_5_plus": 3,
+     "series_5_gains": 1
+    },
+    "pertes_exactes": {
+     "median": 100.0,
+     "p90": 220.27,
+     "max": 4907.99,
+     "n": 462
+    }
+   },
+   "BONS_PRIX": {
+    "nom": "Bons prix : chaque sélection à cote ≥ cote juste Pinnacle (campagne 1, ABST_EDGE_0.0)",
+    "decisions": 2154,
+    "abstentions": 1647,
+    "tickets": 507,
+    "gagnes": 200,
+    "perdus": 307,
+    "neutralises": 0,
+    "taux": 0.3945,
+    "taux_attendu_reference": 0.3867,
+    "taux_attendu_modele": 0.3899,
+    "cote_moy": 2.732,
+    "cote_med": 2.85,
+    "selections_moy": 1.01,
+    "ev_cloture": 0.0249,
+    "ev_cloture_ic95": [
+     0.0121,
+     0.0387
+    ],
+    "n_ev": 507,
+    "ev_avant_match_pinnacle": 0.0336,
+    "rendement_moyen_par_ticket": 0.0311,
+    "rendement_ic95": [
+     -0.0859,
+     0.1425
+    ],
+    "immobilisation_moy_h": 23.0,
+    "selections": {
+     "1": 501,
+     "2": 6
+    },
+    "parcours": {
+     "tickets": 507,
+     "parcours": 308,
+     "parcours_censures": 1,
+     "coffres_partiels": 109,
+     "coffres_pleins": 15,
+     "coffres_total": 25478.62,
+     "injecte": 30800.0,
+     "capital_disponible": 162.5,
+     "capital_max": 21038.78,
+     "bilan_net": -5158.88,
+     "rendement_global": -0.1675,
+     "mises_totales": 105569.14,
+     "rendement_pondere": -0.0489,
+     "duree_parcours_moy_j": 4.6,
+     "duree_parcours_med_j": 3.1,
+     "victoires_consecutives_max": 7,
+     "paliers_observes": {
+      "500": 7,
+      "1000": 6,
+      "5000": 1,
+      "10000": 1,
+      "50000": 0,
+      "100000": 0,
+      "1000000": 0
+     }
+    },
+    "taille_effective": {
+     "n": 507,
+     "n_effectif": 319.6,
+     "ecart_type": 0.1141,
+     "effet_detectable_80": 0.0179
+    },
+    "pertes": {
+     "median": 100.0,
+     "p90": 672.5,
+     "max": 110961.1
+    },
+    "extremes": {
+     "gains_cote_5_plus": 0,
+     "series_5_gains": 1
+    },
+    "pertes_exactes": {
+     "median": 100.0,
+     "p90": 165.0,
+     "max": 21038.78,
+     "n": 307
+    }
+   }
+  },
+  "apparie": {
+   "A_p vs B_p": {
+    "creneaux": 1640,
+    "ev_premier": -0.0253,
+    "ev_second": -0.062,
+    "difference": -0.0367,
+    "ic95": [
+     -0.0475,
+     -0.0268
+    ],
+    "p_second_meilleur": 1.0,
+    "cote_moy": [
+     2.031,
+     2.154
+    ]
+   },
+   "A_ev vs B_ev": {
+    "creneaux": 1640,
+    "ev_premier": 0.0162,
+    "ev_second": 0.0203,
+    "difference": 0.0041,
+    "ic95": [
+     -0.0043,
+     0.0128
+    ],
+    "p_second_meilleur": 0.1705,
+    "cote_moy": [
+     2.888,
+     6.671
+    ]
+   },
+   "A vs B, cote 2.0–2.3": {
+    "creneaux": 1370,
+    "ev_premier": -0.0247,
+    "ev_second": -0.06,
+    "difference": -0.0353,
+    "ic95": [
+     -0.0442,
+     -0.0266
+    ],
+    "p_second_meilleur": 1.0,
+    "cote_moy": [
+     2.018,
+     2.061
+    ]
+   },
+   "A vs B, cote 2.3–3.0": {
+    "creneaux": 1568,
+    "ev_premier": -0.0348,
+    "ev_second": -0.0582,
+    "difference": -0.0233,
+    "ic95": [
+     -0.0337,
+     -0.0133
+    ],
+    "p_second_meilleur": 1.0,
+    "cote_moy": [
+     2.342,
+     2.374
+    ]
+   },
+   "A vs B, cote 3.0–5.0": {
+    "creneaux": 1510,
+    "ev_premier": 0.0055,
+    "ev_second": -0.0327,
+    "difference": -0.0382,
+    "ic95": [
+     -0.0506,
+     -0.0262
+    ],
+    "p_second_meilleur": 1.0,
+    "cote_moy": [
+     3.068,
+     3.063
+    ]
+   }
+  }
+ },
+ "I4": {
+  "matchs": 64395,
+  "periode": [
+   "2012-03-02",
+   "2026-12-17"
+  ],
+  "simples": {
+   "n": 3816,
+   "esperance_annoncee": -0.0644,
+   "rendement_realise": -0.0796,
+   "ic95": [
+    -0.0994,
+    -0.0611
+   ],
+   "taux": 0.3333,
+   "attendu": 0.3333
+  },
+  "doubles": {
+   "n": 3820,
+   "esperance_annoncee": -0.1215,
+   "rendement_realise": -0.1402,
+   "ic95": [
+    -0.2442,
+    -0.0454
+   ],
+   "taux": 0.1139,
+   "attendu": 0.1093
+  },
+  "simples cote 2–10": {
+   "n": 3141,
+   "esperance_annoncee": -0.0624,
+   "rendement_realise": -0.0909,
+   "ic95": [
+    -0.1251,
+    -0.0582
+   ],
+   "taux": 0.2792,
+   "attendu": 0.2853
+  },
+  "doubles cote 2–10": {
+   "n": 2014,
+   "esperance_annoncee": -0.1306,
+   "rendement_realise": -0.0784,
+   "ic95": [
+    -0.2314,
+    0.0798
+   ],
+   "taux": 0.1599,
+   "attendu": 0.1517
+  },
+  "bons prix : simples à cote ≥ cote juste Pinnacle (clôture)": {
+   "n": 482,
+   "esperance_annoncee": 0.0594,
+   "rendement_realise": -0.0137,
+   "ic95": [
+    -0.1731,
+    0.1305
+   ],
+   "taux": 0.2884,
+   "attendu": 0.3055
+  },
+  "bons prix, cote 2–10": {
+   "n": 439,
+   "esperance_annoncee": 0.0596,
+   "rendement_realise": -0.0089,
+   "ic95": [
+    -0.184,
+    0.157
+   ],
+   "taux": 0.2756,
+   "attendu": 0.288
+  },
+  "dependance": {
+   "observe_sur_attendu": 1.0422,
+   "meme_championnat": 1.0394
+  }
+ },
+ "V2_holm": {
+  "A_p vs B_p": {
+   "p": 0.0,
+   "seuil_holm": 0.01,
+   "rejet": true
+  },
+  "A vs B, cote 2.0–2.3": {
+   "p": 0.0,
+   "seuil_holm": 0.0125,
+   "rejet": true
+  },
+  "A vs B, cote 2.3–3.0": {
+   "p": 0.0,
+   "seuil_holm": 0.016666666666666666,
+   "rejet": true
+  },
+  "A vs B, cote 3.0–5.0": {
+   "p": 0.0,
+   "seuil_holm": 0.025,
+   "rejet": true
+  },
+  "A_ev vs B_ev": {
+   "p": 0.8295,
+   "seuil_holm": 0.05,
+   "rejet": false
+  }
+ },
+ "evenements_rares": {
+  "A_p I1": {
+   "tickets": 310,
+   "analytique_constant": {
+    "500": 0.010790383434267449,
+    "1000": 0.005072355577597803,
+    "5000": 0.0011208701828167452,
+    "10000": 0.0005268999158563792,
+    "50000": 0.00011643237465851339,
+    "100000": 5.4732661597225427e-05,
+    "1000000": 2.6726237270299174e-06
+   },
+   "simulation_conditionnelle": {
+    "500": {
+     "p": 0.00994967951304833,
+     "ic": [
+      0.009345703921554439,
+      0.010269601436798344
+     ]
+    },
+    "1000": {
+     "p": 0.004855322361437755,
+     "ic": [
+      0.004551824091261154,
+      0.005003853728329726
+     ]
+    },
+    "5000": {
+     "p": 0.0008739141855037579,
+     "ic": [
+      0.0007995012088711572,
+      0.0009203893374966097
+     ]
+    },
+    "10000": {
+     "p": 0.0004281761846079627,
+     "ic": [
+      0.0003895777699472846,
+      0.0004490558537328316
+     ]
+    },
+    "50000": {
+     "p": 7.850157458891634e-05,
+     "ic": [
+      7.1076311666229e-05,
+      8.3096951767216e-05
+     ]
+    },
+    "100000": {
+     "p": 3.832337025708608e-05,
+     "ic": [
+      3.441532635332258e-05,
+      4.063022085246724e-05
+     ]
+    },
+    "1000000": {
+     "p": 3.512195957645686e-06,
+     "ic": [
+      3.099196021648031e-06,
+      3.713813731163614e-06
+     ]
+    }
+   },
+   "markov": {
+    "ratio_apres_gain": 0.963,
+    "residu_apres_gain": -0.0174,
+    "residu_apres_perte": 0.0392,
+    "palier_1M_si_ratio_applique": 1.996113210295412e-06
+   },
+   "incertitude_probabilites": {
+    "calibration_gains_sur_attendus": 1.022,
+    "ic95": [
+     0.905,
+     1.14
+    ],
+    "palier_1M_bas": 7.066542359838118e-07,
+    "palier_1M_haut": 2.870161856771603e-05
+   },
+   "degradation": {
+    "chance −2 %": 2.5421194284181246e-06,
+    "chance −5 %": 1.5458111064907926e-06
+   },
+   "bootstrap_blocs": {
+    "500": 0.8244,
+    "1000": 0.3624,
+    "5000": 0.0548,
+    "10000": 0.0212,
+    "50000": 0.0012,
+    "100000": 0.0,
+    "1000000": 0.0
+   }
+  },
+  "A_p I2": {
+   "tickets": 548,
+   "analytique_constant": {
+    "500": 0.009746514537882577,
+    "1000": 0.0045046137423017454,
+    "5000": 0.0009622191642614976,
+    "10000": 0.00044471545736596144,
+    "50000": 9.499454563715642e-05,
+    "100000": 4.39042833268896e-05,
+    "1000000": 2.0032713606647157e-06
+   },
+   "simulation_conditionnelle": {
+    "500": {
+     "p": 0.00907973268549306,
+     "ic": [
+      0.008697438981009884,
+      0.009558342258400705
+     ]
+    },
+    "1000": {
+     "p": 0.004366137721415722,
+     "ic": [
+      0.004150043751460077,
+      0.0046008715594637655
+     ]
+    },
+    "5000": {
+     "p": 0.0007618310723273408,
+     "ic": [
+      0.0007116060204176587,
+      0.0008174319190725062
+     ]
+    },
+    "10000": {
+     "p": 0.0003671853743474389,
+     "ic": [
+      0.00034044438167855944,
+      0.00039405094032010787
+     ]
+    },
+    "50000": {
+     "p": 6.564392656303667e-05,
+     "ic": [
+      5.979910355490334e-05,
+      7.080744656511944e-05
+     ]
+    },
+    "100000": {
+     "p": 3.151067173686633e-05,
+     "ic": [
+      2.8528498306502186e-05,
+      3.4132861874236494e-05
+     ]
+    },
+    "1000000": {
+     "p": 2.7492388872766228e-06,
+     "ic": [
+      2.43614836006546e-06,
+      3.0012928874022383e-06
+     ]
+    }
+   },
+   "markov": {
+    "ratio_apres_gain": 1.065,
+    "residu_apres_gain": 0.0299,
+    "residu_apres_perte": -0.0183,
+    "palier_1M_si_ratio_applique": 7.035131116202795e-06
+   },
+   "incertitude_probabilites": {
+    "calibration_gains_sur_attendus": 1.007,
+    "ic95": [
+     0.917,
+     1.097
+    ],
+    "palier_1M_bas": 6.856473729162916e-07,
+    "palier_1M_haut": 1.205254328268668e-05
+   },
+   "degradation": {
+    "chance −2 %": 1.9898928399750685e-06,
+    "chance −5 %": 1.2100133527849463e-06
+   },
+   "bootstrap_blocs": {
+    "500": 0.9836,
+    "1000": 0.9392,
+    "5000": 0.218,
+    "10000": 0.112,
+    "50000": 0.0162,
+    "100000": 0.0068,
+    "1000000": 0.0
+   }
+  },
+  "A_p I3": {
+   "tickets": 795,
+   "analytique_constant": {
+    "500": 0.010623831360063826,
+    "1000": 0.004981131757753163,
+    "5000": 0.0010950192458022475,
+    "10000": 0.0005134150718092463,
+    "50000": 0.00011286579276707562,
+    "100000": 5.291870377662791e-05,
+    "1000000": 5.454435140616492e-06
+   },
+   "simulation_conditionnelle": {
+    "500": {
+     "p": 0.010359877348930402,
+     "ic": [
+      0.009838776294178078,
+      0.01084979799361156
+     ]
+    },
+    "1000": {
+     "p": 0.005047201454223682,
+     "ic": [
+      0.004766802813917992,
+      0.005292063297124719
+     ]
+    },
+    "5000": {
+     "p": 0.0009346578924035623,
+     "ic": [
+      0.0008734009166920318,
+      0.0009942736255297846
+     ]
+    },
+    "10000": {
+     "p": 0.00045723166583790857,
+     "ic": [
+      0.00042623090461653364,
+      0.0004896307182181229
+     ]
+    },
+    "50000": {
+     "p": 8.507496311322157e-05,
+     "ic": [
+      7.845502369948982e-05,
+      9.211699128144369e-05
+     ]
+    },
+    "100000": {
+     "p": 4.161224978570317e-05,
+     "ic": [
+      3.813199258007221e-05,
+      4.520361533540027e-05
+     ]
+    },
+    "1000000": {
+     "p": 3.818195845318683e-06,
+     "ic": [
+      3.4282700877209287e-06,
+      4.216127318871305e-06
+     ]
+    }
+   },
+   "markov": {
+    "ratio_apres_gain": 1.003,
+    "residu_apres_gain": 0.0013,
+    "residu_apres_perte": -0.0159,
+    "palier_1M_si_ratio_applique": 3.974394350966893e-06
+   },
+   "incertitude_probabilites": {
+    "calibration_gains_sur_attendus": 0.985,
+    "ic95": [
+     0.911,
+     1.058
+    ],
+    "palier_1M_bas": 8.993032085957704e-07,
+    "palier_1M_haut": 9.180235963994792e-06
+   },
+   "degradation": {
+    "chance −2 %": 2.7916590364591943e-06,
+    "chance −5 %": 1.724146173818814e-06
+   },
+   "bootstrap_blocs": {
+    "500": 0.9696,
+    "1000": 0.903,
+    "5000": 0.2604,
+    "10000": 0.1244,
+    "50000": 0.0182,
+    "100000": 0.0066,
+    "1000000": 0.0
+   }
+  },
+  "A_ev I1": {
+   "tickets": 302,
+   "analytique_constant": {
+    "500": 0.02393747707900806,
+    "1000": 0.009415599329979332,
+    "5000": 0.0037035444650285153,
+    "10000": 0.0014567571456413555,
+    "50000": 0.00022538569314650388,
+    "100000": 8.865351074270725e-05,
+    "1000000": 1.3716241604443351e-05
+   },
+   "simulation_conditionnelle": {
+    "500": {
+     "p": 0.022591274794079477,
+     "ic": [
+      0.021510247667077795,
+      0.024200222465103963
+     ]
+    },
+    "1000": {
+     "p": 0.011088715072958739,
+     "ic": [
+      0.01057018348321153,
+      0.011793242112807382
+     ]
+    },
+    "5000": {
+     "p": 0.0021865503318604803,
+     "ic": [
+      0.0020696719025719255,
+      0.00235321788875371
+     ]
+    },
+    "10000": {
+     "p": 0.0010841200296147972,
+     "ic": [
+      0.0010217400459472295,
+      0.0011733123108340073
+     ]
+    },
+    "50000": {
+     "p": 0.00021318966980897976,
+     "ic": [
+      0.0001988308125580581,
+      0.00023179952690910655
+     ]
+    },
+    "100000": {
+     "p": 0.00010528422332600354,
+     "ic": [
+      9.814081725687686e-05,
+      0.00011552990291438806
+     ]
+    },
+    "1000000": {
+     "p": 1.0265116304463233e-05,
+     "ic": [
+      9.451654795071066e-06,
+      1.1359102317248418e-05
+     ]
+    }
+   },
+   "markov": {
+    "ratio_apres_gain": 0.813,
+    "residu_apres_gain": -0.0719,
+    "residu_apres_perte": 0.0492,
+    "palier_1M_si_ratio_applique": 9.558970706489594e-07
+   },
+   "incertitude_probabilites": {
+    "calibration_gains_sur_attendus": 1.002,
+    "ic95": [
+     0.863,
+     1.14
+    ],
+    "palier_1M_bas": 1.6377137761295048e-06,
+    "palier_1M_haut": 5.287186429345085e-05
+   },
+   "degradation": {
+    "chance −2 %": 7.974249511756512e-06,
+    "chance −5 %": 5.406409535711662e-06
+   },
+   "bootstrap_blocs": {
+    "500": 0.9282,
+    "1000": 0.6778,
+    "5000": 0.0584,
+    "10000": 0.0202,
+    "50000": 0.0006,
+    "100000": 0.0,
+    "1000000": 0.0
+   }
+  },
+  "A_ev I2": {
+   "tickets": 536,
+   "analytique_constant": {
+    "500": 0.02068927139128964,
+    "1000": 0.007846599669258318,
+    "5000": 0.0029758963090177194,
+    "10000": 0.0011286365069345223,
+    "50000": 0.00016234043005608888,
+    "100000": 0.00016234043005608888,
+    "1000000": 8.855958842025286e-06
+   },
+   "simulation_conditionnelle": {
+    "500": {
+     "p": 0.02432139942246801,
+     "ic": [
+      0.023497834700813024,
+      0.02559304094160184
+     ]
+    },
+    "1000": {
+     "p": 0.01176876726361307,
+     "ic": [
+      0.011378003569979051,
+      0.012313573782275797
+     ]
+    },
+    "5000": {
+     "p": 0.002355353167702375,
+     "ic": [
+      0.002242666639687196,
+      0.0024950371061820352
+     ]
+    },
+    "10000": {
+     "p": 0.0011626374232791689,
+     "ic": [
+      0.001106836182307007,
+      0.0012346538654664846
+     ]
+    },
+    "50000": {
+     "p": 0.00022838772118793222,
+     "ic": [
+      0.00021488688955504027,
+      0.0002455730017545491
+     ]
+    },
+    "100000": {
+     "p": 0.00011328383677423801,
+     "ic": [
+      0.0001062872893636067,
+      0.00012233541666222962
+     ]
+    },
+    "1000000": {
+     "p": 1.0998013244780647e-05,
+     "ic": [
+      1.0207119754794931e-05,
+      1.2077578899282015e-05
+     ]
+    }
+   },
+   "markov": {
+    "ratio_apres_gain": 1.048,
+    "residu_apres_gain": 0.0183,
+    "residu_apres_perte": -0.0254,
+    "palier_1M_si_ratio_applique": 1.88264329555683e-05
+   },
+   "incertitude_probabilites": {
+    "calibration_gains_sur_attendus": 0.974,
+    "ic95": [
+     0.867,
+     1.081
+    ],
+    "palier_1M_bas": 1.845631102686716e-06,
+    "palier_1M_haut": 2.914597193103938e-05
+   },
+   "degradation": {
+    "chance −2 %": 8.543585785711138e-06,
+    "chance −5 %": 5.7924101312532e-06
+   },
+   "bootstrap_blocs": {
+    "500": 0.9998,
+    "1000": 0.9636,
+    "5000": 0.5016,
+    "10000": 0.1958,
+    "50000": 0.041,
+    "100000": 0.018,
+    "1000000": 0.0006
+   }
+  },
+  "A_ev I3": {
+   "tickets": 758,
+   "analytique_constant": {
+    "500": 0.018008633077808894,
+    "1000": 0.018008633077808894,
+    "5000": 0.0024166909973961136,
+    "10000": 0.0008853017274373411,
+    "50000": 0.00032431086533115267,
+    "100000": 0.00011880417050161601,
+    "1000000": 1.5943073972569453e-05
+   },
+   "simulation_conditionnelle": {
+    "500": {
+     "p": 0.028051831550987782,
+     "ic": [
+      0.02730968070325835,
+      0.028898296915704044
+     ]
+    },
+    "1000": {
+     "p": 0.013359217334430193,
+     "ic": [
+      0.013085340766323814,
+      0.013747822653785768
+     ]
+    },
+    "5000": {
+     "p": 0.0028020832054737803,
+     "ic": [
+      0.0027111586713587927,
+      0.002920666785990617
+     ]
+    },
+    "10000": {
+     "p": 0.001385513926749092,
+     "ic": [
+      0.0013424399256378363,
+      0.0014417726109957657
+     ]
+    },
+    "50000": {
+     "p": 0.0002805661043956436,
+     "ic": [
+      0.00027009303591293333,
+      0.00029384313555017326
+     ]
+    },
+    "100000": {
+     "p": 0.0001406823015161639,
+     "ic": [
+      0.0001349031101006152,
+      0.00014896214448219855
+     ]
+    },
+    "1000000": {
+     "p": 1.4210983605664602e-05,
+     "ic": [
+      1.3510222870812996e-05,
+      1.5242794724239102e-05
+     ]
+    }
+   },
+   "markov": {
+    "ratio_apres_gain": 1.043,
+    "residu_apres_gain": 0.0156,
+    "residu_apres_perte": -0.0198,
+    "palier_1M_si_ratio_applique": 2.2470791769253338e-05
+   },
+   "incertitude_probabilites": {
+    "calibration_gains_sur_attendus": 0.98,
+    "ic95": [
+     0.887,
+     1.072
+    ],
+    "palier_1M_bas": 3.369412883109881e-06,
+    "palier_1M_haut": 3.278220725659269e-05
+   },
+   "degradation": {
+    "chance −2 %": 1.115159649608608e-05,
+    "chance −5 %": 7.679048346929217e-06
+   },
+   "bootstrap_blocs": {
+    "500": 1.0,
+    "1000": 0.9994,
+    "5000": 0.43,
+    "10000": 0.2066,
+    "50000": 0.0216,
+    "100000": 0.006,
+    "1000000": 0.0
+   }
+  },
+  "B_p I1": {
+   "tickets": 244,
+   "analytique_constant": {
+    "500": 0.013633562284770577,
+    "1000": 0.00577472378308925,
+    "5000": 0.0010360362576955014,
+    "10000": 0.0004388305193089653,
+    "50000": 7.873005637409327e-05,
+    "100000": 3.334743477097663e-05,
+    "1000000": 2.5341250365988885e-06
+   },
+   "simulation_conditionnelle": {
+    "500": {
+     "p": 0.0120598448763865,
+     "ic": [
+      0.011094284017347104,
+      0.012862010376949737
+     ]
+    },
+    "1000": {
+     "p": 0.0056761278440683165,
+     "ic": [
+      0.005182945506812564,
+      0.006107911839713127
+     ]
+    },
+    "5000": {
+     "p": 0.0009961349218525028,
+     "ic": [
+      0.0008864169442654,
+      0.001097016598747438
+     ]
+    },
+    "10000": {
+     "p": 0.00047203589123177863,
+     "ic": [
+      0.00041462517088845156,
+      0.0005233917362911332
+     ]
+    },
+    "50000": {
+     "p": 8.30249764920519e-05,
+     "ic": [
+      7.145718111819183e-05,
+      9.420060224456747e-05
+     ]
+    },
+    "100000": {
+     "p": 3.930308363406555e-05,
+     "ic": [
+      3.346249889357218e-05,
+      4.499565828765876e-05
+     ]
+    },
+    "1000000": {
+     "p": 3.269484758442991e-06,
+     "ic": [
+      2.7068779292053883e-06,
+      3.863870274989718e-06
+     ]
+    }
+   },
+   "markov": {
+    "ratio_apres_gain": 0.936,
+    "residu_apres_gain": -0.0266,
+    "residu_apres_perte": -0.0017,
+    "palier_1M_si_ratio_applique": 1.3870212265497506e-06
+   },
+   "incertitude_probabilites": {
+    "calibration_gains_sur_attendus": 0.968,
+    "ic95": [
+     0.822,
+     1.113
+    ],
+    "palier_1M_bas": 2.1147401518610866e-07,
+    "palier_1M_haut": 1.4602259710705482e-05
+   },
+   "degradation": {
+    "chance −2 %": 2.4640208409755755e-06,
+    "chance −5 %": 1.5944459112922278e-06
+   },
+   "bootstrap_blocs": {
+    "500": 0.3302,
+    "1000": 0.1272,
+    "5000": 0.0068,
+    "10000": 0.0024,
+    "50000": 0.0,
+    "100000": 0.0,
+    "1000000": 0.0
+   }
+  },
+  "B_p I2": {
+   "tickets": 389,
+   "analytique_constant": {
+    "500": 0.013574128715854053,
+    "1000": 0.005744528066612711,
+    "5000": 0.001028819390321088,
+    "10000": 0.00043539309129079666,
+    "50000": 7.797696338803715e-05,
+    "100000": 3.299960270810117e-05,
+    "1000000": 2.5011278329292513e-06
+   },
+   "simulation_conditionnelle": {
+    "500": {
+     "p": 0.009914698893426208,
+     "ic": [
+      0.009411330657243065,
+      0.010455033317516764
+     ]
+    },
+    "1000": {
+     "p": 0.004592895938435532,
+     "ic": [
+      0.004333894328890332,
+      0.004853169020511012
+     ]
+    },
+    "5000": {
+     "p": 0.0007720288292454308,
+     "ic": [
+      0.0007239598889845602,
+      0.0008182574028864769
+     ]
+    },
+    "10000": {
+     "p": 0.0003575042543628212,
+     "ic": [
+      0.0003353874539762391,
+      0.00037889274118088016
+     ]
+    },
+    "50000": {
+     "p": 6.0321087931814716e-05,
+     "ic": [
+      5.594077248106744e-05,
+      6.446357096372538e-05
+     ]
+    },
+    "100000": {
+     "p": 2.8006154351512822e-05,
+     "ic": [
+      2.5781976422742027e-05,
+      3.0066852987005623e-05
+     ]
+    },
+    "1000000": {
+     "p": 2.1901091744828914e-06,
+     "ic": [
+      1.9878973244905304e-06,
+      2.38594650490225e-06
+     ]
+    }
+   },
+   "markov": {
+    "ratio_apres_gain": 1.193,
+    "residu_apres_gain": 0.0816,
+    "residu_apres_perte": 0.0571,
+    "palier_1M_si_ratio_applique": 2.1624279593427395e-05
+   },
+   "incertitude_probabilites": {
+    "calibration_gains_sur_attendus": 1.16,
+    "ic95": [
+     1.045,
+     1.275
+    ],
+    "palier_1M_bas": 4.056943585805047e-06,
+    "palier_1M_haut": 6.601554450607332e-05
+   },
+   "degradation": {
+    "chance −2 %": 1.6505581302992805e-06,
+    "chance −5 %": 1.0680614459266737e-06
+   },
+   "bootstrap_blocs": {
+    "500": 0.9944,
+    "1000": 0.9222,
+    "5000": 0.237,
+    "10000": 0.1162,
+    "50000": 0.0138,
+    "100000": 0.0036,
+    "1000000": 0.0
+   }
+  },
+  "B_p I3": {
+   "tickets": 580,
+   "analytique_constant": {
+    "500": 0.014868224114995906,
+    "1000": 0.0064078290727282656,
+    "5000": 0.0011901852343904902,
+    "10000": 0.0005129397759862451,
+    "50000": 9.527303874391026e-05,
+    "100000": 4.106027342530158e-05,
+    "1000000": 3.286830409123385e-06
+   },
+   "simulation_conditionnelle": {
+    "500": {
+     "p": 0.011347370622218448,
+     "ic": [
+      0.010565536966361781,
+      0.011953648577237944
+     ]
+    },
+    "1000": {
+     "p": 0.005348038713811288,
+     "ic": [
+      0.004941777908263065,
+      0.005676619259453472
+     ]
+    },
+    "5000": {
+     "p": 0.0009447973255934872,
+     "ic": [
+      0.0008621197659329727,
+      0.0010187157395604072
+     ]
+    },
+    "10000": {
+     "p": 0.00044709093798862723,
+     "ic": [
+      0.0004059609875304205,
+      0.0004857382896652706
+     ]
+    },
+    "50000": {
+     "p": 7.887530500678246e-05,
+     "ic": [
+      7.032101838560389e-05,
+      8.730893913330956e-05
+     ]
+    },
+    "100000": {
+     "p": 3.744570512511669e-05,
+     "ic": [
+      3.294558095590708e-05,
+      4.1511876591453284e-05
+     ]
+    },
+    "1000000": {
+     "p": 3.128651930336782e-06,
+     "ic": [
+      2.6810994614034626e-06,
+      3.5478052453765337e-06
+     ]
+    }
+   },
+   "markov": {
+    "ratio_apres_gain": 1.141,
+    "residu_apres_gain": 0.0607,
+    "residu_apres_perte": 0.0791,
+    "palier_1M_si_ratio_applique": 1.747098755943519e-05
+   },
+   "incertitude_probabilites": {
+    "calibration_gains_sur_attendus": 1.16,
+    "ic95": [
+     1.067,
+     1.253
+    ],
+    "palier_1M_bas": 7.790338563647759e-06,
+    "palier_1M_haut": 7.355579415976953e-05
+   },
+   "degradation": {
+    "chance −2 %": 2.3578833149782114e-06,
+    "chance −5 %": 1.5257652647867514e-06
+   },
+   "bootstrap_blocs": {
+    "500": 0.9992,
+    "1000": 0.977,
+    "5000": 0.8106,
+    "10000": 0.5956,
+    "50000": 0.2024,
+    "100000": 0.1176,
+    "1000000": 0.0206
+   }
+  },
+  "B_ev I1": {
+   "tickets": 238,
+   "analytique_constant": {
+    "500": 0.054800334583769865,
+    "1000": 0.012828468588406677,
+    "5000": 0.0030030766704931236,
+    "10000": 0.0030030766704931236,
+    "50000": 0.0007030043708420678,
+    "100000": 0.00016456960632373679,
+    "1000000": 3.852487473599794e-05
+   },
+   "simulation_conditionnelle": {
+    "500": {
+     "p": 0.0407510939894736,
+     "ic": [
+      0.03893498206815887,
+      0.04322538749758279
+     ]
+    },
+    "1000": {
+     "p": 0.019084415475561212,
+     "ic": [
+      0.018411099951993387,
+      0.019841555242883262
+     ]
+    },
+    "5000": {
+     "p": 0.003791685272108261,
+     "ic": [
+      0.003635811858031314,
+      0.003957724183565762
+     ]
+    },
+    "10000": {
+     "p": 0.001874909021089533,
+     "ic": [
+      0.0017930952142468021,
+      0.0019839036030380713
+     ]
+    },
+    "50000": {
+     "p": 0.00036587200331177956,
+     "ic": [
+      0.0003453714366892748,
+      0.00039032984478837
+     ]
+    },
+    "100000": {
+     "p": 0.00018170131417316468,
+     "ic": [
+      0.00017111852239584988,
+      0.00019465248200359412
+     ]
+    },
+    "1000000": {
+     "p": 1.7512294077050564e-05,
+     "ic": [
+      1.6236531708381143e-05,
+      1.9144117110222675e-05
+     ]
+    }
+   },
+   "markov": {
+    "ratio_apres_gain": 0.928,
+    "residu_apres_gain": -0.018,
+    "residu_apres_perte": 0.0131,
+    "palier_1M_si_ratio_applique": 1.0387895008686988e-05
+   },
+   "incertitude_probabilites": {
+    "calibration_gains_sur_attendus": 1.023,
+    "ic95": [
+     0.799,
+     1.247
+    ],
+    "palier_1M_bas": 2.912999261259186e-06,
+    "palier_1M_haut": 0.0001023947861845838
+   },
+   "degradation": {
+    "chance −2 %": 1.4898812241332638e-05,
+    "chance −5 %": 1.1618013689457775e-05
+   },
+   "bootstrap_blocs": {
+    "500": 0.9998,
+    "1000": 0.9948,
+    "5000": 0.2134,
+    "10000": 0.1056,
+    "50000": 0.015,
+    "100000": 0.0056,
+    "1000000": 0.0
+   }
+  },
+  "B_ev I2": {
+   "tickets": 400,
+   "analytique_constant": {
+    "500": 0.04902548121672536,
+    "1000": 0.04902548121672536,
+    "5000": 0.010855074235886237,
+    "10000": 0.002403497808531491,
+    "50000": 0.0005321752380576002,
+    "100000": 0.0005321752380576002,
+    "1000000": 2.609014713739922e-05
+   },
+   "simulation_conditionnelle": {
+    "500": {
+     "p": 0.04798290736635885,
+     "ic": [
+      0.04506090019546535,
+      0.05121997078180766
+     ]
+    },
+    "1000": {
+     "p": 0.019225525241368124,
+     "ic": [
+      0.01853129925432087,
+      0.019624432729407424
+     ]
+    },
+    "5000": {
+     "p": 0.0040784287407311035,
+     "ic": [
+      0.0038455413345810565,
+      0.004305172793083781
+     ]
+    },
+    "10000": {
+     "p": 0.001970279934882761,
+     "ic": [
+      0.0018580683917630042,
+      0.0020631527166725043
+     ]
+    },
+    "50000": {
+     "p": 0.0003921447026484027,
+     "ic": [
+      0.0003650305911225396,
+      0.0004173707092649695
+     ]
+    },
+    "100000": {
+     "p": 0.00019461709318472267,
+     "ic": [
+      0.00017993948522618665,
+      0.0002067732011090637
+     ]
+    },
+    "1000000": {
+     "p": 1.906925327543981e-05,
+     "ic": [
+      1.7254448564276416e-05,
+      2.0587891187699278e-05
+     ]
+    }
+   },
+   "markov": {
+    "ratio_apres_gain": 1.186,
+    "residu_apres_gain": 0.044,
+    "residu_apres_perte": 0.0144,
+    "palier_1M_si_ratio_applique": 5.7678112377516823e-05
+   },
+   "incertitude_probabilites": {
+    "calibration_gains_sur_attendus": 1.095,
+    "ic95": [
+     0.918,
+     1.273
+    ],
+    "palier_1M_bas": 1.0002172290784467e-05,
+    "palier_1M_haut": 0.00011647453191327403
+   },
+   "degradation": {
+    "chance −2 %": 1.6388124504201856e-05,
+    "chance −5 %": 1.2979582604090123e-05
+   },
+   "bootstrap_blocs": {
+    "500": 1.0,
+    "1000": 0.9962,
+    "5000": 0.8362,
+    "10000": 0.7978,
+    "50000": 0.4802,
+    "100000": 0.0764,
+    "1000000": 0.0106
+   }
+  },
+  "B_ev I3": {
+   "tickets": 589,
+   "analytique_constant": {
+    "500": 0.03661248097946397,
+    "1000": 0.03661248097946397,
+    "5000": 0.007005574221188071,
+    "10000": 0.001340473763471611,
+    "50000": 0.001340473763471611,
+    "100000": 0.0002564914529234714,
+    "1000000": 4.907807016857484e-05
+   },
+   "simulation_conditionnelle": {
+    "500": {
+     "p": 0.05129112897980036,
+     "ic": [
+      0.04891474158523762,
+      0.05370440525628847
+     ]
+    },
+    "1000": {
+     "p": 0.021142406907370764,
+     "ic": [
+      0.020426957728910882,
+      0.021895575643015534
+     ]
+    },
+    "5000": {
+     "p": 0.004600829791774491,
+     "ic": [
+      0.0044269048311946935,
+      0.004790062059733501
+     ]
+    },
+    "10000": {
+     "p": 0.002291908906728934,
+     "ic": [
+      0.002220403232977538,
+      0.002423391393115576
+     ]
+    },
+    "50000": {
+     "p": 0.00046775847525793167,
+     "ic": [
+      0.00044812010725942263,
+      0.0004945302993750141
+     ]
+    },
+    "100000": {
+     "p": 0.0002366368233335114,
+     "ic": [
+      0.00022446160837027776,
+      0.0002529834649142475
+     ]
+    },
+    "1000000": {
+     "p": 2.412585549126443e-05,
+     "ic": [
+      2.263512614311903e-05,
+      2.601620827193812e-05
+     ]
+    }
+   },
+   "markov": {
+    "ratio_apres_gain": 1.172,
+    "residu_apres_gain": 0.0358,
+    "residu_apres_perte": 0.0046,
+    "palier_1M_si_ratio_applique": 6.255986837602522e-05
+   },
+   "incertitude_probabilites": {
+    "calibration_gains_sur_attendus": 1.056,
+    "ic95": [
+     0.894,
+     1.217
+    ],
+    "palier_1M_bas": 1.1048490741930818e-05,
+    "palier_1M_haut": 9.558170513515544e-05
+   },
+   "degradation": {
+    "chance −2 %": 2.094427116338724e-05,
+    "chance −5 %": 1.6847984689718148e-05
+   },
+   "bootstrap_blocs": {
+    "500": 1.0,
+    "1000": 1.0,
+    "5000": 0.9782,
+    "10000": 0.8436,
+    "50000": 0.4822,
+    "100000": 0.4504,
+    "1000000": 0.0254
+   }
+  },
+  "C_ev I1": {
+   "tickets": 298,
+   "analytique_constant": {
+    "500": 0.02074041321009564,
+    "1000": 0.02074041321009564,
+    "5000": 0.002986937304098712,
+    "10000": 0.0011335233165616018,
+    "50000": 0.00043016474012550984,
+    "100000": 0.00016324472637100027,
+    "1000000": 2.350974196876567e-05
+   },
+   "simulation_conditionnelle": {
+    "500": {
+     "p": 0.024904593191211955,
+     "ic": [
+      0.023710695607912374,
+      0.026299658061742056
+     ]
+    },
+    "1000": {
+     "p": 0.012285896882617135,
+     "ic": [
+      0.01167471173328518,
+      0.01291062782828497
+     ]
+    },
+    "5000": {
+     "p": 0.0024378090479704956,
+     "ic": [
+      0.0022906558405655195,
+      0.002584021990065796
+     ]
+    },
+    "10000": {
+     "p": 0.0012108807567579368,
+     "ic": [
+      0.0011330335465360585,
+      0.0012917695247392745
+     ]
+    },
+    "50000": {
+     "p": 0.00023866386510598646,
+     "ic": [
+      0.00022124522863497888,
+      0.0002575919956352666
+     ]
+    },
+    "100000": {
+     "p": 0.0001185828726959194,
+     "ic": [
+      0.00010961925129397675,
+      0.00012915580107037132
+     ]
+    },
+    "1000000": {
+     "p": 1.1621017631829191e-05,
+     "ic": [
+      1.0630273222741701e-05,
+      1.2809432130001335e-05
+     ]
+    }
+   },
+   "markov": {
+    "ratio_apres_gain": 0.852,
+    "residu_apres_gain": -0.0566,
+    "residu_apres_perte": 0.0658,
+    "palier_1M_si_ratio_applique": 1.9844529244338877e-06
+   },
+   "incertitude_probabilites": {
+    "calibration_gains_sur_attendus": 1.043,
+    "ic95": [
+     0.9,
+     1.186
+    ],
+    "palier_1M_bas": 3.3008518661096545e-06,
+    "palier_1M_haut": 9.039039391339285e-05
+   },
+   "degradation": {
+    "chance −2 %": 9.119206882513345e-06,
+    "chance −5 %": 6.279534106264268e-06
+   },
+   "bootstrap_blocs": {
+    "500": 0.9948,
+    "1000": 0.971,
+    "5000": 0.1816,
+    "10000": 0.081,
+    "50000": 0.009,
+    "100000": 0.003,
+    "1000000": 0.0
+   }
+  },
+  "C_ev I2": {
+   "tickets": 525,
+   "analytique_constant": {
+    "500": 0.018666663464254097,
+    "1000": 0.018666663464254097,
+    "5000": 0.0025503515343395827,
+    "10000": 0.0009426852701773341,
+    "50000": 0.0003484443248877187,
+    "100000": 0.00012879531630277652,
+    "1000000": 1.7596788691109745e-05
+   },
+   "simulation_conditionnelle": {
+    "500": {
+     "p": 0.025887721038932606,
+     "ic": [
+      0.02452901598639699,
+      0.026956881543156203
+     ]
+    },
+    "1000": {
+     "p": 0.01245387656067806,
+     "ic": [
+      0.011793648314016034,
+      0.0129474950230623
+     ]
+    },
+    "5000": {
+     "p": 0.002507488887299456,
+     "ic": [
+      0.0023495373535268867,
+      0.0026314744571808257
+     ]
+    },
+    "10000": {
+     "p": 0.001239061799681113,
+     "ic": [
+      0.001153841530510002,
+      0.001310892561645089
+     ]
+    },
+    "50000": {
+     "p": 0.00024296415201362838,
+     "ic": [
+      0.0002242969197004036,
+      0.00025879669535131374
+     ]
+    },
+    "100000": {
+     "p": 0.00012071313782659342,
+     "ic": [
+      0.00011143433129858262,
+      0.00012905456399815482
+     ]
+    },
+    "1000000": {
+     "p": 1.1744067072749989e-05,
+     "ic": [
+      1.0646697451387374e-05,
+      1.2703744533478874e-05
+     ]
+    }
+   },
+   "markov": {
+    "ratio_apres_gain": 1.049,
+    "residu_apres_gain": 0.0183,
+    "residu_apres_perte": -0.0215,
+    "palier_1M_si_ratio_applique": 1.9421040394981203e-05
+   },
+   "incertitude_probabilites": {
+    "calibration_gains_sur_attendus": 0.979,
+    "ic95": [
+     0.869,
+     1.089
+    ],
+    "palier_1M_bas": 2.3330589278811543e-06,
+    "palier_1M_haut": 3.1409637958482906e-05
+   },
+   "degradation": {
+    "chance −2 %": 9.309329309889445e-06,
+    "chance −5 %": 6.5108843876724374e-06
+   },
+   "bootstrap_blocs": {
+    "500": 1.0,
+    "1000": 0.9712,
+    "5000": 0.5522,
+    "10000": 0.2382,
+    "50000": 0.0518,
+    "100000": 0.0242,
+    "1000000": 0.001
+   }
+  },
+  "C_ev I3": {
+   "tickets": 726,
+   "analytique_constant": {
+    "500": 0.042959563041284864,
+    "1000": 0.015045725719087286,
+    "5000": 0.00526946380242405,
+    "10000": 0.0018455240566981283,
+    "50000": 0.00022637386241400464,
+    "100000": 0.00022637386241400464,
+    "1000000": 2.7767248765057334e-05
+   },
+   "simulation_conditionnelle": {
+    "500": {
+     "p": 0.03107647247651129,
+     "ic": [
+      0.029995456033754885,
+      0.0321491135297473
+     ]
+    },
+    "1000": {
+     "p": 0.01483627045144649,
+     "ic": [
+      0.01420910811853115,
+      0.015327059236885496
+     ]
+    },
+    "5000": {
+     "p": 0.0031224199283283326,
+     "ic": [
+      0.002933504926325801,
+      0.0032738739213584436
+     ]
+    },
+    "10000": {
+     "p": 0.0015519661774971757,
+     "ic": [
+      0.0014551576634706926,
+      0.0016278668344892923
+     ]
+    },
+    "50000": {
+     "p": 0.00031516929514541805,
+     "ic": [
+      0.0002917577017340626,
+      0.00033539315839730706
+     ]
+    },
+    "100000": {
+     "p": 0.00015857446592521297,
+     "ic": [
+      0.00014650327625435577,
+      0.00016878150119368444
+     ]
+    },
+    "1000000": {
+     "p": 1.6141723323173357e-05,
+     "ic": [
+      1.4636968922425774e-05,
+      1.746535657384583e-05
+     ]
+    }
+   },
+   "markov": {
+    "ratio_apres_gain": 1.096,
+    "residu_apres_gain": 0.0332,
+    "residu_apres_perte": 0.0028,
+    "palier_1M_si_ratio_applique": 3.861197679988395e-05
+   },
+   "incertitude_probabilites": {
+    "calibration_gains_sur_attendus": 1.038,
+    "ic95": [
+     0.941,
+     1.136
+    ],
+    "palier_1M_bas": 8.486294152561417e-06,
+    "palier_1M_haut": 6.155164018139118e-05
+   },
+   "degradation": {
+    "chance −2 %": 1.3056407425587342e-05,
+    "chance −5 %": 9.41993171386858e-06
+   },
+   "bootstrap_blocs": {
+    "500": 1.0,
+    "1000": 0.9998,
+    "5000": 0.5168,
+    "10000": 0.2886,
+    "50000": 0.0414,
+    "100000": 0.0124,
+    "1000000": 0.0
+   }
+  }
+ },
+ "V5": {
+  "500": {
+   "predit": 115.6,
+   "observe": 136,
+   "intervalle_poisson_95": [
+    95,
+    137
+   ],
+   "compatible": true
+  },
+  "1000": {
+   "predit": 52.6,
+   "observe": 61,
+   "intervalle_poisson_95": [
+    39,
+    67
+   ],
+   "compatible": true
+  },
+  "5000": {
+   "predit": 10.7,
+   "observe": 11,
+   "intervalle_poisson_95": [
+    5,
+    18
+   ],
+   "compatible": true
+  }
+ },
+ "risque_structurel": {
+  "A_p": {
+   "règles actuelles": {
+    "proba_1M_par_parcours": 3.3846231545650185e-06,
+    "un_sur": 295454,
+    "esperance_ticket": -0.0327,
+    "mises_moyennes_par_parcours": 370.7,
+    "bilan_moyen_par_parcours": -12.1,
+    "injection_moyenne_avant_succes": 29545387
+   },
+   "sans coffre (réinvestissement intégral)": {
+    "proba_1M_par_parcours": 4.8904242093206245e-05,
+    "un_sur": 20448,
+    "esperance_ticket": -0.0327,
+    "mises_moyennes_par_parcours": 2640.8,
+    "bilan_moyen_par_parcours": -86.3,
+    "injection_moyenne_avant_succes": 2044812
+   },
+   "coffre à 100 % du retour jusqu'à 400 €": {
+    "proba_1M_par_parcours": 0.0,
+    "un_sur": null,
+    "esperance_ticket": -0.0327,
+    "mises_moyennes_par_parcours": 100.0,
+    "bilan_moyen_par_parcours": -3.3,
+    "injection_moyenne_avant_succes": null
+   },
+   "sans marge (cotes justes)": {
+    "proba_1M_par_parcours": 7.047451942956134e-06,
+    "un_sur": 141895,
+    "esperance_ticket": 0.0,
+    "mises_moyennes_par_parcours": 754.7,
+    "bilan_moyen_par_parcours": 0.0,
+    "injection_moyenne_avant_succes": 14189526
+   },
+   "chances surestimées de 3 % (calibration)": {
+    "proba_1M_par_parcours": 2.0538108830172654e-06,
+    "un_sur": 486900,
+    "esperance_ticket": -0.0617,
+    "mises_moyennes_par_parcours": 280.5,
+    "bilan_moyen_par_parcours": -17.3,
+    "injection_moyenne_avant_succes": 48689975
+   },
+   "cotes −5 % (marges françaises)": {
+    "proba_1M_par_parcours": 9.297328621125772e-07,
+    "un_sur": 1075578,
+    "esperance_ticket": -0.0811,
+    "mises_moyennes_par_parcours": 229.1,
+    "bilan_moyen_par_parcours": -18.6,
+    "injection_moyenne_avant_succes": 107557777
+   }
+  },
+  "A_ev": {
+   "règles actuelles": {
+    "proba_1M_par_parcours": 1.2360105226021715e-05,
+    "un_sur": 80905,
+    "esperance_ticket": -0.0039,
+    "mises_moyennes_par_parcours": 1218.0,
+    "bilan_moyen_par_parcours": -4.7,
+    "injection_moyenne_avant_succes": 8090546
+   },
+   "sans coffre (réinvestissement intégral)": {
+    "proba_1M_par_parcours": 6.0365803571048e-05,
+    "un_sur": 16566,
+    "esperance_ticket": -0.0039,
+    "mises_moyennes_par_parcours": 5359.6,
+    "bilan_moyen_par_parcours": -20.9,
+    "injection_moyenne_avant_succes": 1656567
+   },
+   "coffre à 100 % du retour jusqu'à 400 €": {
+    "proba_1M_par_parcours": 1.897785087529166e-08,
+    "un_sur": 52693005,
+    "esperance_ticket": -0.0039,
+    "mises_moyennes_par_parcours": 101.5,
+    "bilan_moyen_par_parcours": -0.4,
+    "injection_moyenne_avant_succes": 5269300547
+   },
+   "sans marge (cotes justes)": {
+    "proba_1M_par_parcours": 1.302427791156175e-05,
+    "un_sur": 76780,
+    "esperance_ticket": 0.0,
+    "mises_moyennes_par_parcours": 1362.4,
+    "bilan_moyen_par_parcours": 0.0,
+    "injection_moyenne_avant_succes": 7677969
+   },
+   "chances surestimées de 3 % (calibration)": {
+    "proba_1M_par_parcours": 8.789268274954065e-06,
+    "un_sur": 113775,
+    "esperance_ticket": -0.0338,
+    "mises_moyennes_par_parcours": 644.8,
+    "bilan_moyen_par_parcours": -21.8,
+    "injection_moyenne_avant_succes": 11377511
+   },
+   "cotes −5 % (marges françaises)": {
+    "proba_1M_par_parcours": 6.110499653458534e-06,
+    "un_sur": 163653,
+    "esperance_ticket": -0.0537,
+    "mises_moyennes_par_parcours": 448.1,
+    "bilan_moyen_par_parcours": -24.1,
+    "injection_moyenne_avant_succes": 16365274
+   }
+  },
+  "B_ev": {
+   "règles actuelles": {
+    "proba_1M_par_parcours": 2.1302283233830165e-05,
+    "un_sur": 46943,
+    "esperance_ticket": -0.0012,
+    "mises_moyennes_par_parcours": 2694.5,
+    "bilan_moyen_par_parcours": -3.3,
+    "injection_moyenne_avant_succes": 4694332
+   },
+   "sans coffre (réinvestissement intégral)": {
+    "proba_1M_par_parcours": 4.665874343414905e-05,
+    "un_sur": 21432,
+    "esperance_ticket": -0.0012,
+    "mises_moyennes_par_parcours": 5798.4,
+    "bilan_moyen_par_parcours": -7.0,
+    "injection_moyenne_avant_succes": 2143221
+   },
+   "coffre à 100 % du retour jusqu'à 400 €": {
+    "proba_1M_par_parcours": 1.265430537520896e-05,
+    "un_sur": 79024,
+    "esperance_ticket": -0.0012,
+    "mises_moyennes_par_parcours": 1633.7,
+    "bilan_moyen_par_parcours": -2.0,
+    "injection_moyenne_avant_succes": 7902449
+   },
+   "sans marge (cotes justes)": {
+    "proba_1M_par_parcours": 2.1388175688658028e-05,
+    "un_sur": 46755,
+    "esperance_ticket": 0.0,
+    "mises_moyennes_par_parcours": 2774.2,
+    "bilan_moyen_par_parcours": 0.0,
+    "injection_moyenne_avant_succes": 4675481
+   },
+   "chances surestimées de 3 % (calibration)": {
+    "proba_1M_par_parcours": 1.760790123155816e-05,
+    "un_sur": 56793,
+    "esperance_ticket": -0.0312,
+    "mises_moyennes_par_parcours": 1302.3,
+    "bilan_moyen_par_parcours": -40.6,
+    "injection_moyenne_avant_succes": 5679269
+   },
+   "cotes −5 % (marges françaises)": {
+    "proba_1M_par_parcours": 1.5067857372383293e-05,
+    "un_sur": 66366,
+    "esperance_ticket": -0.0511,
+    "mises_moyennes_par_parcours": 886.0,
+    "bilan_moyen_par_parcours": -45.3,
+    "injection_moyenne_avant_succes": 6636644
+   }
+  }
+ },
+ "complements": {
+  "robustesse_I3": {
+   "A_ev": {
+    "par_reference": {
+     "pinnacle": 0.0045,
+     "consensus_hors_pinnacle": -0.0045,
+     "consensus_robuste": -0.003
+    },
+    "par_saison": {
+     "1920": 0.0108,
+     "2021": 0.0056,
+     "2122": 0.003,
+     "2223": -0.0018
+    },
+    "par_bookmaker": {
+     "B365": [
+      461,
+      -0.0079
+     ],
+     "BW": [
+      134,
+      0.0149
+     ],
+     "WH": [
+      163,
+      0.0311
+     ]
+    }
+   },
+   "B_ev": {
+    "par_reference": {
+     "pinnacle": 0.0167,
+     "consensus_hors_pinnacle": -0.0046,
+     "consensus_robuste": -0.0014
+    },
+    "par_saison": {
+     "1920": 0.0198,
+     "2021": 0.0102,
+     "2122": 0.0318,
+     "2223": 0.0049
+    },
+    "par_bookmaker": {
+     "B365": [
+      332,
+      0.01
+     ],
+     "BW": [
+      131,
+      0.0052
+     ],
+     "WH": [
+      126,
+      0.0455
+     ]
+    }
+   },
+   "C_ev": {
+    "par_reference": {
+     "pinnacle": 0.0085,
+     "consensus_hors_pinnacle": -0.0032,
+     "consensus_robuste": -0.0017
+    },
+    "par_saison": {
+     "1920": 0.0122,
+     "2021": 0.0052,
+     "2122": 0.0203,
+     "2223": -0.0024
+    },
+    "par_bookmaker": {
+     "B365": [
+      426,
+      -0.0035
+     ],
+     "BW": [
+      144,
+      0.0158
+     ],
+     "WH": [
+      156,
+      0.0348
+     ]
+    }
+   },
+   "BONS_PRIX": {
+    "par_reference": {
+     "pinnacle": 0.0249,
+     "consensus_hors_pinnacle": 0.0134,
+     "consensus_robuste": 0.0159
+    },
+    "par_saison": {
+     "1920": 0.0292,
+     "2021": 0.0109,
+     "2122": 0.0325,
+     "2223": 0.0275
+    },
+    "par_bookmaker": {
+     "B365": [
+      270,
+      0.0104
+     ],
+     "BW": [
+      78,
+      0.0525
+     ],
+     "WH": [
+      159,
+      0.036
+     ]
+    }
+   },
+   "A_p": {
+    "par_reference": {
+     "pinnacle": -0.0264,
+     "consensus_hors_pinnacle": -0.0304,
+     "consensus_robuste": -0.0288
+    },
+    "par_saison": {
+     "1920": -0.0248,
+     "2021": -0.0288,
+     "2122": -0.0187,
+     "2223": -0.0321
+    },
+    "par_bookmaker": {
+     "B365": [
+      465,
+      -0.038
+     ],
+     "BW": [
+      178,
+      -0.0191
+     ],
+     "WH": [
+      152,
+      0.0009
+     ]
+    }
+   },
+   "B_p": {
+    "par_reference": {
+     "pinnacle": -0.0591,
+     "consensus_hors_pinnacle": -0.0763,
+     "consensus_robuste": -0.0751
+    },
+    "par_saison": {
+     "1920": -0.0564,
+     "2021": -0.0739,
+     "2122": -0.0514,
+     "2223": -0.0531
+    },
+    "par_bookmaker": {
+     "B365": [
+      348,
+      -0.0675
+     ],
+     "BW": [
+      165,
+      -0.0506
+     ],
+     "WH": [
+      67,
+      -0.0363
+     ]
+    }
+   }
+  },
+  "bons_prix_replication": {
+   "I1": {
+    "tickets": 120,
+    "taux": 0.3167,
+    "taux_attendu_reference": 0.3759,
+    "cote_moy": 2.741,
+    "ev_cloture": -0.0086,
+    "ev_cloture_ic95": [
+     -0.0209,
+     0.0029
+    ],
+    "rendement_moyen_par_ticket": -0.1657,
+    "rendement_ic95": [
+     -0.416,
+     0.0784
+    ],
+    "par_reference": {
+     "pinnacle": -0.0086,
+     "consensus_hors_pinnacle": -0.0159,
+     "consensus_robuste": -0.0141
+    },
+    "bilan_net": -3389.07,
+    "capital_max": 5400.17
+   },
+   "dev": {
+    "tickets": 98,
+    "taux": 0.3571,
+    "taux_attendu_reference": 0.3464,
+    "cote_moy": 3.003,
+    "ev_cloture": 0.0182,
+    "ev_cloture_ic95": [
+     0.006,
+     0.0311
+    ],
+    "rendement_moyen_par_ticket": 0.0527,
+    "rendement_ic95": [
+     -0.2169,
+     0.4106
+    ],
+    "par_reference": {
+     "pinnacle": 0.0182,
+     "consensus_hors_pinnacle": 0.0039,
+     "consensus_robuste": 0.0074
+    },
+    "bilan_net": -1788.25,
+    "capital_max": 29934.84
+   },
+   "I2": {
+    "tickets": 224,
+    "taux": 0.3795,
+    "taux_attendu_reference": 0.3552,
+    "cote_moy": 2.919,
+    "ev_cloture": 0.0097,
+    "ev_cloture_ic95": [
+     -0.0033,
+     0.0214
+    ],
+    "rendement_moyen_par_ticket": 0.0948,
+    "rendement_ic95": [
+     -0.0544,
+     0.2595
+    ],
+    "par_reference": {
+     "pinnacle": 0.0097,
+     "consensus_hors_pinnacle": -0.0166,
+     "consensus_robuste": -0.0131
+    },
+    "bilan_net": -1345.35,
+    "capital_max": 2669.12
+   },
+   "test": {
+    "tickets": 19,
+    "taux": 0.2632,
+    "taux_attendu_reference": 0.3714,
+    "cote_moy": 2.783,
+    "ev_cloture": -0.0004,
+    "ev_cloture_ic95": [
+     -0.0103,
+     0.0075
+    ],
+    "rendement_moyen_par_ticket": -0.3158,
+    "rendement_ic95": [
+     -0.8375,
+     0.2906
+    ],
+    "par_reference": {
+     "pinnacle": -0.0004,
+     "consensus_hors_pinnacle": -0.0095,
+     "consensus_robuste": -0.0047
+    },
+    "bilan_net": -740.12,
+    "capital_max": 169.12
+   }
+  },
+  "bons_prix_meta": {
+   "strates": {
+    "I1 2122": [
+     72,
+     -0.0122,
+     0.0079
+    ],
+    "I1 2223": [
+     48,
+     -0.0032,
+     0.0079
+    ],
+    "I2 2324": [
+     99,
+     0.0153,
+     0.0053
+    ],
+    "I2 2425": [
+     92,
+     0.003,
+     0.0086
+    ],
+    "I2 2526": [
+     33,
+     0.0113,
+     0.0122
+    ],
+    "I3 1920": [
+     131,
+     0.0292,
+     0.0089
+    ],
+    "I3 2021": [
+     132,
+     0.0109,
+     0.0108
+    ],
+    "I3 2122": [
+     131,
+     0.0325,
+     0.0116
+    ],
+    "I3 2223": [
+     113,
+     0.0275,
+     0.0084
+    ],
+    "dev 2324": [
+     50,
+     0.0101,
+     0.007
+    ],
+    "dev 2425": [
+     48,
+     0.0265,
+     0.0073
+    ],
+    "test 2526": [
+     19,
+     -0.0004,
+     0.009
+    ]
+   },
+   "effet_fixe": 0.0121,
+   "Q": 30.76,
+   "k": 12,
+   "p_heterogeneite": 0.0012,
+   "tau": 0.011,
+   "effets_aleatoires": 0.0122,
+   "ic95": [
+    0.0043,
+    0.0201
+   ],
+   "intervalle_de_prediction_nouvelle_saison": [
+    -0.0108,
+    0.0351
+   ],
+   "tickets": 968,
+   "rendement_realise": 0.0168,
+   "rendement_realise_erreur_type": 0.0433,
+   "ecart_type_par_ticket": 1.346,
+   "tickets_necessaires_pour_detecter_l_effet_en_gains_reels": 95906
+  },
+  "bons_prix_paliers_I3": {
+   "500": {
+    "p": 0.028506615667159535,
+    "ic": [
+     0.026929566392911126,
+     0.029544014610151118
+    ]
+   },
+   "1000": {
+    "p": 0.014116970576190895,
+    "ic": [
+     0.013311796178117242,
+     0.014806834815469027
+    ]
+   },
+   "5000": {
+    "p": 0.0029644952067069056,
+    "ic": [
+     0.0027771626588830854,
+     0.0031477498968898623
+    ]
+   },
+   "10000": {
+    "p": 0.0015135539953940616,
+    "ic": [
+     0.0014001121677380169,
+     0.0016149265665908311
+    ]
+   },
+   "50000": {
+    "p": 0.0003130815030730388,
+    "ic": [
+     0.00028592571192827623,
+     0.00033856639563603435
+    ]
+   },
+   "100000": {
+    "p": 0.0001598335737178085,
+    "ic": [
+     0.00014488998044901827,
+     0.00017353744261286647
+    ]
+   },
+   "1000000": {
+    "p": 1.690590415590963e-05,
+    "ic": [
+     1.4957531298165918e-05,
+     1.876423580581158e-05
+    ]
+   }
+  }
+ },
+ "secondes": 81,
+ "verdicts": {
+  "V1": {
+   "hypothese": "Aucune règle n'a une espérance à la clôture positive.",
+   "resultat": "Rejetée sur I3 : « bons prix » +2,5 % [+1,2 % ; +3,9 %] et B_ev +1,7 % [+0,2 % ; +3,1 %]. B_ev n'est positif que contre Pinnacle (-0,5 % contre le consensus).",
+   "verdict": "rejetée (partiellement)"
+  },
+  "V2": {
+   "hypothese": "À créneau égal, B (deux sélections) est moins bon que A (une).",
+   "resultat": "Chance maximale : -3,7 % [-4,8 % ; -2,7 %], et dans les trois bandes de cote (Holm : 4 rejets sur 5). Espérance maximale : +0,4 % [-0,4 % ; +1,3 %], non significatif.",
+   "verdict": "confirmée pour la chance, non pour l'espérance"
+  },
+  "V3": {
+   "hypothese": "L'espérance suit la marge cumulée (coefficient ≈ −1) ; l'effet « deux sélections » disparaît.",
+   "resultat": "Coefficient de marge -0,929 [-0,969 ; -0,889] ; effet « deux sélections » à cote et marge égales +0,4 % [+0,0 % ; +0,8 %].",
+   "verdict": "confirmée (effet résiduel < 0,5 pt)"
+  },
+  "V4": {
+   "hypothese": "La chance jointe de deux matchs distincts est le produit des chances.",
+   "resultat": "Observé / attendu 0,991 [0,979 ; 1,004] sur 118 014 doubles ; I4 : 1,042.",
+   "verdict": "confirmée"
+  },
+  "V5": {
+   "hypothese": "Le modèle d'événements rares prédit les franchissements observés de 500, 1 000 et 5 000 €.",
+   "resultat": "500 € : prédit 115,6, observé 136 (intervalle 95–137); 1000 € : prédit 52,6, observé 61 (intervalle 39–67); 5000 € : prédit 10,7, observé 11 (intervalle 5–18).",
+   "verdict": "confirmée"
+  },
+  "V6": {
+   "hypothese": "La règle « bons prix » a une espérance positive.",
+   "resultat": "I3 : +2,5 % [+1,2 % ; +3,9 %], positive contre les trois références. Réplication complémentaire (non gelée) hétérogène : méta-analyse +1,2 % [+0,4 % ; +2,0 %], hétérogénéité p = 0,001, intervalle de prédiction pour une nouvelle saison [-1,1 % ; +3,5 %].",
+   "verdict": "confirmée sur I3 ; instable"
+  }
+ },
+ "objections": [
+  {
+   "objection": "Les résultats des campagnes 1 et 2 sont-ils reproductibles ?",
+   "reponse": "16 configurations rejouées (graines figées) : nombres de tickets, espérances et bilans identiques au centime.",
+   "statut": "Levée."
+  },
+  {
+   "objection": "La recherche en faisceau rate-t-elle les meilleurs tickets ?",
+   "reponse": "Comparaison à une recherche exhaustive sur ~400 créneaux : B_ev 100 % d'optimum exact ; B_p 99 % (écart moyen 0,4 pt de chance) ; C_ev 95 % (0,6 pt).",
+   "statut": "Levée (effet négligeable sur les conclusions)."
+  },
+  {
+   "objection": "La distribution des pertes de la campagne 2 est fausse.",
+   "reponse": "Exact : elle ignorait le coffre. Recalculée ici (tableau 2.3) ; la médiane reste 100 €, le 90e centile baisse.",
+   "statut": "Erreur reconnue, corrigée, sans effet sur les verdicts."
+  },
+  {
+   "objection": "« Dépendance ±5 % » de la campagne 2 mal nommée.",
+   "reponse": "Implémentée comme ±2,5 points de chance par sélection, pas ±5 % relatifs. Ordre de grandeur voisin ; libellé corrigé.",
+   "statut": "Erreur de libellé reconnue."
+  },
+  {
+   "objection": "La comparaison à la référence de la campagne 1 n'était pas appariée.",
+   "reponse": "Exact. Les campagnes 2 et 3 utilisent des comparaisons appariées par créneau, qui confirment le sens de l'écart.",
+   "statut": "Reconnue ; corrigée depuis."
+  },
+  {
+   "objection": "Les intervalles des paliers sont trop étroits.",
+   "reponse": "Ils ne couvrent que l'échantillonnage du réservoir de tickets. Section 6 : ajout de l'incertitude de calibration, de la dépendance et d'une dégradation ; l'incertitude réelle est d'un facteur 2 à 10, pas ±10 %.",
+   "statut": "Reconnue ; élargie."
+  },
+  {
+   "objection": "L'espérance positive de I3 est un artefact de la référence de clôture.",
+   "reponse": "Pour A_ev, B_ev et C_ev, oui : positive contre Pinnacle, négative contre le consensus. Pour « bons prix », positive contre les trois références.",
+   "statut": "Partiellement fondée."
+  },
+  {
+   "objection": "« Bons prix » positif sur I3 = un échantillon favorable choisi après coup.",
+   "reponse": "Hypothèse V6 gelée avant ouverture de I3. Mais la réplication complémentaire est hétérogène (I1 −0,9 %, test ≈ 0) : p d'hétérogénéité 0,001.",
+   "statut": "Partiellement fondée : effet moyen positif, instable."
+  },
+  {
+   "objection": "L'espérance à la clôture n'est pas un gain.",
+   "reponse": "Exact : en gains réels, 968 tickets « bons prix » donnent +1,7 % ± 4,3 % (erreur-type). Il faudrait ~96 000 tickets pour le confirmer par les gains.",
+   "statut": "Fondée : avantage non démontré en argent."
+  },
+  {
+   "objection": "Les cotes « avant-match » ne sont pas horodatées.",
+   "reponse": "Exact : relevé supposé vendredi/mardi 16:00 Londres. Sans horodatage, la causalité est une approximation documentée (0,6 % des matchs relevés la veille).",
+   "statut": "Incertitude irréductible avec données gratuites."
+  },
+  {
+   "objection": "Les cotes Pinnacle d'avant-match ne sont plus disponibles.",
+   "reponse": "API publique fermée le 23/07/2025, colonne PS absente de football-data après mi-janvier 2026. La règle « bons prix » ne peut être alimentée gratuitement que par The Odds API (quota limité).",
+   "statut": "Fondée : limite d'exploitation."
+  },
+  {
+   "objection": "Doublons détectés dans I3.",
+   "reponse": "Faux positif : en Écosse les équipes se rencontrent 3 à 4 fois par saison. Aucun doublon date-équipe.",
+   "statut": "Levée."
+  },
+  {
+   "objection": "I4 ne teste pas l'espérance à la clôture.",
+   "reponse": "Exact : fichiers à cotes de clôture seulement, la décision est supposée au coup d'envoi ; seuls les gains réels sont testables, et la règle « bons prix » y est tautologique.",
+   "statut": "Fondée : I4 sert de contrôle de calibration, pas de test d'avantage."
+  },
+  {
+   "objection": "Les tickets successifs sont dépendants, ce qui change les paliers.",
+   "reponse": "Rapport gain-après-gain de 0,81 à 1,19 selon les réservoirs, sans signe stable ; V5 : comptes observés de 500/1 000/5 000 € compatibles avec le modèle indépendant.",
+   "statut": "Levée aux paliers observables ; non vérifiable à 1 M€."
+  }
+ ]
+}

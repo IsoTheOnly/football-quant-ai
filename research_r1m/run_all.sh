@@ -13,4 +13,7 @@ python3 -m r1m.step_models_test   # modèles figés évalués sur 2025-26
 python3 -m r1m.report             # rapport PDF et exports
 python3 -m r1m.campaign2         # campagne complémentaire : une ou deux sélections
 python3 -m r1m.report2
+
+python3 -m r1m.campaign3         # campagne finale : audit, reproduction, mathématiques, validation I3/I4 gelée, événements rares, risque
+python3 -m r1m.report3
 python3 -m pytest -q tests

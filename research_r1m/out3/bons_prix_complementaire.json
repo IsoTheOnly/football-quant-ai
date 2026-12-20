@@ -1,0 +1,94 @@
+{
+ "I1 (7 championnats, 2021-23)": {
+  "tickets": 120,
+  "taux": 0.3167,
+  "taux_attendu_reference": 0.3759,
+  "cote_moy": 2.741,
+  "ev_cloture": -0.0086,
+  "ev_cloture_ic95": [
+   -0.0209,
+   0.0029
+  ],
+  "rendement_moyen_par_ticket": -0.1657,
+  "rendement_ic95": [
+   -0.416,
+   0.0784
+  ],
+  "refs": {
+   "pinnacle": -0.0086,
+   "consensus_hors_pinnacle": -0.0159,
+   "consensus_robuste": -0.0141
+  },
+  "bilan_net": -3389.07,
+  "capital_max": 5400.17
+ },
+ "dev (7 championnats, 2023-25)": {
+  "tickets": 98,
+  "taux": 0.3571,
+  "taux_attendu_reference": 0.3464,
+  "cote_moy": 3.003,
+  "ev_cloture": 0.0182,
+  "ev_cloture_ic95": [
+   0.006,
+   0.0311
+  ],
+  "rendement_moyen_par_ticket": 0.0527,
+  "rendement_ic95": [
+   -0.2169,
+   0.4106
+  ],
+  "refs": {
+   "pinnacle": 0.0182,
+   "consensus_hors_pinnacle": 0.0039,
+   "consensus_robuste": 0.0074
+  },
+  "bilan_net": -1788.25,
+  "capital_max": 29934.84
+ },
+ "I2 (10 championnats, 2023-26)": {
+  "tickets": 224,
+  "taux": 0.3795,
+  "taux_attendu_reference": 0.3552,
+  "cote_moy": 2.919,
+  "ev_cloture": 0.0097,
+  "ev_cloture_ic95": [
+   -0.0033,
+   0.0214
+  ],
+  "rendement_moyen_par_ticket": 0.0948,
+  "rendement_ic95": [
+   -0.0544,
+   0.2595
+  ],
+  "refs": {
+   "pinnacle": 0.0097,
+   "consensus_hors_pinnacle": -0.0166,
+   "consensus_robuste": -0.0131
+  },
+  "bilan_net": -1345.35,
+  "capital_max": 2669.12
+ },
+ "test (7 championnats, 2025-26)": {
+  "tickets": 19,
+  "taux": 0.2632,
+  "taux_attendu_reference": 0.3714,
+  "cote_moy": 2.783,
+  "ev_cloture": -0.0004,
+  "ev_cloture_ic95": [
+   -0.0103,
+   0.0075
+  ],
+  "rendement_moyen_par_ticket": -0.3158,
+  "rendement_ic95": [
+   -0.8375,
+   0.2906
+  ],
+  "refs": {
+   "pinnacle": -0.0004,
+   "consensus_hors_pinnacle": -0.0095,
+   "consensus_robuste": -0.0047
+  },
+  "bilan_net": -740.12,
+  "capital_max": 169.12
+ }
+}

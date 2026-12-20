@@ -1,0 +1,31 @@
+20:59:39 reproduction
+21:00:00 parcours 90 414 €
+21:00:00 mathématiques
+21:00:00 I3 : chargement
+21:00:19 I3 A_p 795 -0.0264
+21:00:20 I3 B_p 580 -0.0591
+21:00:21 I3 C_p 787 -0.0259
+21:00:22 I3 A_ev 758 0.0045
+21:00:23 I3 B_ev 589 0.0165
+21:00:24 I3 C_ev 726 0.0085
+21:00:25 I3 BONS_PRIX 507 0.0249
+21:00:42 I4 : clôture hors Europe
+21:00:43 événements rares
+21:00:59 risque structurel
+21:01:00 fin 81 s
+21:03:20 reproduction
+21:03:39 parcours 90 414 €
+21:03:39 mathématiques
+21:03:39 I3 : chargement
+21:03:58 I3 A_p 795 -0.0264
+21:03:59 I3 B_p 580 -0.0591
+21:04:00 I3 C_p 787 -0.0259
+21:04:01 I3 A_ev 758 0.0045
+21:04:02 I3 B_ev 589 0.0165
+21:04:03 I3 C_ev 726 0.0085
+21:04:04 I3 BONS_PRIX 507 0.0249
+21:04:21 I4 : clôture hors Europe
+21:04:22 événements rares
+21:04:39 risque structurel
+21:04:39 compléments
+21:04:41 fin 81 s

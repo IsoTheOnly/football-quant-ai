@@ -1,0 +1,36 @@
+21:03:20 reproduction
+/home/claude/football-quant-ai/research_r1m/r1m/campaign2.py:48: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(st, 0)
+/home/claude/football-quant-ai/research_r1m/r1m/campaign2.py:48: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(st, 0)
+/home/claude/football-quant-ai/research_r1m/r1m/sim.py:95: RuntimeWarning: invalid value encountered in cast
+  self.res = m.res.to_numpy().astype(int); self.goals = (m.fthg + m.ftag).to_numpy()
+21:03:39 parcours 90 414 €
+/home/claude/football-quant-ai/research_r1m/r1m/campaign3.py:132: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+  rows.append({"date": datetime.utcfromtimestamp(x["t"]).strftime("%d/%m/%Y %H:%M"), "selections": legs, "cote": round(x["odds"], 2), "chance_cloture": round(x["q"], 4) if np.isfinite(x["q"]) else None,
+21:03:39 mathématiques
+21:03:39 I3 : chargement
+/home/claude/football-quant-ai/research_r1m/r1m/audit.py:61: RuntimeWarning: Mean of empty slice
+  "couverture_apres_coupure": {"pre": round(float(ps_pre[t.ko >= PIN_CUT].mean()), 3), "cl": round(float(ps_cl[t.ko >= PIN_CUT].mean()), 3)},
+/usr/local/lib/python3.13/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1213: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+/home/claude/football-quant-ai/research_r1m/r1m/campaign2.py:48: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(st, 0)
+/home/claude/football-quant-ai/research_r1m/r1m/sim.py:71: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(st, 0)
+/home/claude/football-quant-ai/research_r1m/r1m/sim.py:78: RuntimeWarning: All-NaN slice encountered
+  rob = np.nanmedian(st2, 0)
+21:03:58 I3 A_p 795 -0.0264
+21:03:59 I3 B_p 580 -0.0591
+21:04:00 I3 C_p 787 -0.0259
+21:04:01 I3 A_ev 758 0.0045
+21:04:02 I3 B_ev 589 0.0165
+21:04:03 I3 C_ev 726 0.0085
+21:04:04 I3 BONS_PRIX 507 0.0249
+21:04:21 I4 : clôture hors Europe
+21:04:22 événements rares
+21:04:39 risque structurel
+21:04:39 compléments
+21:04:41 fin 81 s

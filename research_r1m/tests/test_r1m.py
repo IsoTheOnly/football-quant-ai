@@ -58,3 +58,12 @@ def test_groupe_A_un_seul_match():
     legs = [(0, "1N2", 0, 1.5, 0.6, 0, 0.6, True), (1, "1N2", 0, 1.4, 0.65, 0, 0.65, True), (2, "1N2", 2, 2.2, 0.43, 0, 0.43, True)]
     t = sim.best_ticket(legs, r)
     assert len(t) == 1 and t[0][3] >= 2
+
+
+def test_supermartingale_bound_and_geometric_law():
+    from r1m.campaign3 import n_wins
+    for o in (2.0, 3.0, 5.0):
+        for e in (0.0, -0.03):
+            q = (1 + e) / o
+            assert q ** n_wins(o, 1e6) <= 100 / 1e6
+    assert n_wins(2.0, 1e6) == 18 and n_wins(2.0, 1e6, safe=False) == 14

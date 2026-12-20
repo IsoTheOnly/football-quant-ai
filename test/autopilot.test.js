@@ -490,3 +490,13 @@ test("alertes de prix : cote Winamax/Betclic/Unibet ≥ cote juste Pinnacle + 1 
   const old = JSON.parse(JSON.stringify(state)); old.priceAlerts[0].status = "EN ATTENTE"; old.priceAlerts[0].updatedAt = "2000-01-01";
   assert.equal(FQ.mergeStates(old, state).state.priceAlerts[0].status, "GAGNÉ");
 });
+
+test("simulation Claude : uniquement des favoris nets (≥ 60 %, cote ≤ 1,60) ; leçon du 20/12 ajoutée une fois", () => {
+  const sc = P.CLAUDE_SIM.sc;
+  assert.equal(sc.legPMin, 0.6); assert.equal(sc.maxLegOdds, 1.6);
+  const state = FQ.emptyState(); state.settings = Object.assign({}, FQ.DEFAULT_SETTINGS);
+  state.claudeSim = { startedAt: "2026-10-22T16:00:00.000Z", run: 4, capital: 100, runSafe: 0, safe: 514, injected: 400, peak: 543, runs: [{ n: 4, start: "2026-12-20T05:00:00.000Z", tickets: 0, won: 0, safe: 0 }], tickets: [], log: [], fixes: ["monaco_run1"], notes: ["ancienne note"] };
+  P.updateClaudeSim(ctxFor([], state), {}); P.updateClaudeSim(ctxFor([], state), {});
+  assert.equal(state.claudeSim.notes.filter((n) => /20\/12\/2026/.test(n)).length, 1);
+  assert.equal(state.claudeSim.notes[0], "ancienne note");
+});

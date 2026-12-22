@@ -1338,6 +1338,84 @@
     return sim;
   }
 
+  /**
+   * Simulation B_ev (demande d'Iso du 22/12/2026), en parallèle de la Simulation Claude qui reste inchangée.
+   * Mêmes règles de parcours (100 €, tout misé, cote totale ≥ 2, 50 % au coffre jusqu'à 400 €, objectif 1 M€).
+   * Ticket : exactement deux sélections sur deux matchs différents, chez un seul gros bookmaker, cotes réelles seulement,
+   * marchés 1N2 et plus/moins de 2,5 buts, chance du marché ≥ 30 % par sélection ; on retient la plus grande espérance
+   * (chance du marché × cote). C'est la configuration B_ev des campagnes Road to 1 M€ (research_r1m) : environ 7 à 8 gains
+   * d'affilée pour 1 M€ au lieu de 15 à 16, soit une chance par parcours de l'ordre de 1 sur 40 000 à 1 sur 50 000.
+   */
+  const BEV_SIM = { start: 100, safeTarget: 400, goal: 1e6, safeShare: 0.5, horizonDays: 3, lo: 2, legPMin: 0.3,
+    sc: { id: "bev", label: "Simulation B_ev" }, markets: (c) => c.market === "1N2" || (c.market === "Buts" && (c.sel === "+2.5" || c.sel === "-2.5")) };
+  function bevSimPick(ctx, nowMs) {
+    const win = { start: ctx.today, to: U.addDays(ctx.today, BEV_SIM.horizonDays) };
+    let best = null, nAll = 0;
+    for (const b of BIG()) {
+      let c; try { c = ticketCandidates(ctx, win, b); } catch (e) { continue; }
+      c = c.filter((x) => BEV_SIM.markets(x) && !x.estOdds && !x.userOdds && U.isNum(x.pMkt) && x.pMkt >= BEV_SIM.legPMin && x.odds > 1 && (!x.kickoff || Date.parse(x.kickoff) > nowMs + 30 * 60e3))
+        .map((x) => Object.assign({}, x, { p: x.pMkt, pR: x.pMkt, ev: x.pMkt * x.odds - 1 }));
+      nAll += c.length;
+      for (let i = 0; i < c.length; i++) for (let j = i + 1; j < c.length; j++) {
+        const a = c[i], d = c[j];
+        if (a.matchId === d.matchId || a.odds * d.odds < BEV_SIM.lo) continue;
+        const sc = a.p * a.odds * d.p * d.odds;
+        if (!best || sc > best.score) best = { score: sc, book: b, legs: [a, d], totalOdds: a.odds * d.odds, pJoint: a.p * d.p, pRobust: a.p * d.p, ev: sc - 1 };
+      }
+    }
+    if (best) best.nCands = nAll;
+    return best;
+  }
+  function bevSimWaitReason(ctx, nowMs) {
+    const to = U.addDays(ctx.today, BEV_SIM.horizonDays), d = (x) => x.slice(8, 10) + "/" + x.slice(5, 7);
+    const n = ctx.matches.filter((m) => m.status === "PROGRAMMÉ" && m.date >= ctx.today && m.date <= to && !kickoffPassed(m, nowMs)).length;
+    const next = nextScheduled(ctx, ctx.today, nowMs);
+    if (!n && next) return `aucun match des compétitions suivies d'ici le ${d(to)} : prochain match le ${d(next)}, le ticket sera choisi quand il entrera dans la fenêtre de ${BEV_SIM.horizonDays} jours`;
+    if (!n) return "aucun match programmé dans les compétitions suivies";
+    return `${n} match${n > 1 ? "s" : ""} d'ici le ${d(to)}, mais pas encore deux sélections cotées chez un même bookmaker (1N2 ou plus/moins de 2,5 buts, chance ≥ 30 %)`;
+  }
+  function updateBevSim(ctx, rep) {
+    const s = ctx.state;
+    if (s.settings && (s.settings.claudeSim === false || s.settings.bevSim === false)) return null;
+    const now = new Date().toISOString(), nowMs = Date.now(), C = BEV_SIM;
+    if (!s.bevSim) s.bevSim = { startedAt: now, run: 1, capital: C.start, runSafe: 0, safe: 0, injected: C.start, peak: C.start, fixes: [],
+      runs: [{ n: 1, start: now, end: null, peak: C.start, tickets: 0, won: 0, safe: 0, result: null }], tickets: [], log: [] };
+    const sim = s.bevSim, run = () => sim.runs[sim.runs.length - 1];
+    for (const t of sim.tickets) if (t.status === "EN ATTENTE" || (t.status === "À VÉRIFIER" && !t.manualStatus)) settleTicket(ctx, t, now);
+    for (const t of sim.tickets) {
+      if (t.applied || !["GAGNÉ", "PERDU", "ANNULÉ"].includes(t.status)) continue;
+      const R = run(), before = { capital: sim.capital, runSafe: sim.runSafe };
+      if (t.status === "GAGNÉ") {
+        const payout = r2(t.stake * (U.isNum(t.settledOdds) ? t.settledOdds : t.totalOdds));
+        const toSafe = sim.runSafe < C.safeTarget ? Math.min(r2(payout * C.safeShare), r2(C.safeTarget - sim.runSafe)) : 0;
+        sim.runSafe = r2(sim.runSafe + toSafe); sim.safe = r2(sim.safe + toSafe); R.safe = sim.runSafe; R.won++;
+        sim.capital = r2(payout - toSafe); R.peak = Math.max(R.peak, sim.capital); sim.peak = Math.max(sim.peak || 0, sim.capital);
+        t.toSafe = toSafe;
+        if (sim.capital >= C.goal) { R.result = "objectif atteint"; R.end = now; }
+      } else if (t.status === "PERDU") { sim.capital = 0; R.result = "capital perdu"; R.end = now; }
+      else sim.capital = t.stake;
+      t.applied = true; t.after = { capital: sim.capital, runSafe: sim.runSafe, safe: sim.safe };
+      sim.log.push({ at: now, ticket: t.id, run: t.run, status: t.status, stake: t.stake, odds: t.totalOdds, before, after: t.after });
+      if (rep) rep.bevSettled = (rep.bevSettled || 0) + 1;
+      if (t.status === "PERDU") {
+        sim.run++; sim.capital = C.start; sim.runSafe = 0; sim.injected = r2(sim.injected + C.start);
+        sim.runs.push({ n: sim.run, start: now, end: null, peak: C.start, tickets: 0, won: 0, safe: 0, result: null });
+      }
+    }
+    if (sim.tickets.find((t) => t.status === "EN ATTENTE" || t.status === "À VÉRIFIER")) return sim;
+    if (run().result === "objectif atteint") return sim;
+    const tk = bevSimPick(ctx, nowMs);
+    if (!tk) { sim.wait = { at: now, reason: bevSimWaitReason(ctx, nowMs) }; return sim; }
+    delete sim.wait;
+    const legs = tk.legs.map(legOfCand);
+    const why = `Deux sélections de meilleure espérance (chance du marché × cote) sur les matchs des ${C.horizonDays} prochains jours : chance ${pc1(tk.pJoint)}, espérance ${Math.round(100 * tk.ev)} % face au marché. ` +
+      `Tout le capital du parcours n° ${sim.run} est misé (${r2(sim.capital)} €) : une perte termine le parcours, un gain met ${sim.runSafe < C.safeTarget ? "50 % du capital au coffre" : "tout le capital en jeu (coffre plein)"}.`;
+    sim.tickets.push({ id: U.uid("bev"), createdAt: now, placedAt: now, status: "EN ATTENTE", frozen: true, frozenAt: now, profit: 0, revisions: 0,
+      label: C.sc.label, scenario: C.sc.id, run: sim.run, book: tk.book, bookName: FR_NAMES()[tk.book] || tk.book, legs, totalOdds: r2(tk.totalOdds), pJoint: tk.pJoint, pRobust: tk.pRobust, ev: tk.ev, stake: sim.capital, why, updatedAt: now });
+    run().tickets++;
+    return sim;
+  }
+
   function updateJournal(ctx) {
     const s = ctx.state; s.learnLog = s.learnLog || [];
     const done = new Set(s.learnLog.map((e) => e.week));
@@ -1674,6 +1752,7 @@
     updateTickets(ctx, rep);
     const cs = updateClaudeSim(ctx, rep);
     if (cs) rep.claudeSim = { run: cs.run, capital: cs.capital, safe: cs.safe, injected: cs.injected, startedAt: cs.startedAt, fixes: cs.fixes, runStarts: (cs.runs || []).map((r) => (r.start || "").slice(0, 10)), open: !!(cs.tickets || []).find((t) => t.status === "EN ATTENTE"), wait: cs.wait ? cs.wait.reason : null };
+    try { const bs = updateBevSim(ctx, rep); if (bs) rep.bevSim = { run: bs.run, capital: bs.capital, safe: bs.safe, injected: bs.injected, startedAt: bs.startedAt, open: !!(bs.tickets || []).find((t) => t.status === "EN ATTENTE"), wait: bs.wait ? bs.wait.reason : null }; } catch (e) { rep.notes.push("simulation B_ev : " + e.message); }
     try { rep.priceAlerts = updatePriceAlerts(ctx); rep.priceCheck = s.priceCheck; } catch (e) { rep.notes.push("alertes de prix : " + e.message); }
     rep.clv = updateClv(ctx);
     rep.journal = updateJournal(ctx);
@@ -1705,6 +1784,6 @@
   function chunkText(txt) { const out = []; for (let i = 0; i < txt.length; i += CHUNK) out.push(txt.slice(i, i + CHUNK)); return out.length ? out : [""]; }
   function dataSignature(ds) { return Object.values(ds.source.repos).map((r) => r.commit).join("-"); }
 
-  FQ.P = { liveStats, priceCandidates, updatePriceAlerts, claudeSimEstCands, claudeSimFixMonaco, claudeSimWaitReason, nextScheduled, injuryImpact, INJ_COEF, NEAR_KO_MS, CLOSE_MODEL_W, CLAUDE_SIM, updateClaudeSim, claudeSimPick, valueSummary, sharpRef, logForecasts, forecastEval, flBucket, FL_BUCKETS, coverageReport, isRealBet, migrateBets, betSummary, legProbs, robustP, ticketWhy, selPhrase, buildPrediction, makeSnapshot, standingsSnapshot, demoOddsMap, matchOddsMap, effSettings, upsertPick, settlePicks, kickoffPassed, defaultPlayersFor, computePlayer, analyzeList, auditMatch, resultFromSource, learnCalibration, runCycle, chunkText, dataSignature, CHUNK, HORIZON_DAYS,
+  FQ.P = { liveStats, priceCandidates, updatePriceAlerts, claudeSimEstCands, claudeSimFixMonaco, claudeSimWaitReason, nextScheduled, injuryImpact, INJ_COEF, NEAR_KO_MS, CLOSE_MODEL_W, CLAUDE_SIM, updateClaudeSim, claudeSimPick, BEV_SIM, updateBevSim, bevSimPick, valueSummary, sharpRef, logForecasts, forecastEval, flBucket, FL_BUCKETS, coverageReport, isRealBet, migrateBets, betSummary, legProbs, robustP, ticketWhy, selPhrase, buildPrediction, makeSnapshot, standingsSnapshot, demoOddsMap, matchOddsMap, effSettings, upsertPick, settlePicks, kickoffPassed, defaultPlayersFor, computePlayer, analyzeList, auditMatch, resultFromSource, learnCalibration, runCycle, chunkText, dataSignature, CHUNK, HORIZON_DAYS,
     SCENARIOS, scenarios, buildTicket, ticketCandidates, ticketWindow, updateTickets, previewTickets, settleTicket, legWon, compactState, refOdds, closingFor, clvOf, updateClv, updateJournal, TICKET_ARMS, bestTicketFinder, armStats, chooseArm, armFactors, pickArm, armCands, armAllows, legOk, DRAW_PMIN, allowedArms, probOdds, extraOdds, dcOdds, selectionsOf, boostTable, boostFor, boostFn, learnDcFactor };
 })(typeof window !== "undefined" ? window : globalThis);

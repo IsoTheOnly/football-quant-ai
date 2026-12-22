@@ -500,3 +500,23 @@ test("simulation Claude : règle validée par la campagne du 20/12 (chance ≥ 4
   assert.equal(state.claudeSim.notes.filter((n) => /20\/12\/2026/.test(n)).length, 2);
   assert.equal(state.claudeSim.notes[0], "ancienne note");
 });
+
+test("simulation B_ev : séparée de la Simulation Claude, mêmes règles de coffre ; ticket de deux sélections sur deux matchs", () => {
+  const ms = ["A", "B"].map((k, i) => match({ id: "V" + k, date: "2026-10-1" + (i + 1), status: "TERMINÉ", hg: k === "B" ? 0 : 2, ag: k === "B" ? 1 : 0 }));
+  const state = FQ.emptyState(); state.settings = Object.assign({}, FQ.DEFAULT_SETTINGS);
+  const ctx = ctxFor(ms, state);
+  P.updateClaudeSim(ctx, {}); P.updateBevSim(ctx, {});
+  const sim = state.bevSim, cs = JSON.stringify(state.claudeSim);
+  assert.equal(sim.capital, 100); assert.equal(sim.injected, 100);
+  const tk = (id, legs, odds, stake) => ({ id, status: "EN ATTENTE", frozen: true, legs: legs.map((m) => ({ matchId: m, market: "1N2", sel: "1", odds: Math.sqrt(odds), status: "EN ATTENTE" })), totalOdds: odds, stake, run: 1 });
+  sim.tickets.length = 0; sim.tickets.push(tk("b1", ["VA"], 6, 100));
+  P.updateBevSim(ctx, {});
+  assert.equal(sim.runSafe, 300); assert.equal(sim.capital, 300);
+  sim.tickets.push(tk("b2", ["VB"], 5, 300));
+  P.updateBevSim(ctx, {});
+  assert.equal(sim.run, 2); assert.equal(sim.capital, 100); assert.equal(sim.safe, 300); assert.equal(sim.injected, 200);
+  assert.equal(JSON.stringify(state.claudeSim), cs, "la Simulation Claude n'est pas touchée");
+  // le choix : deux sélections de matchs différents, cote ≥ 2, plus grande espérance
+  const t = P.bevSimPick(ctx, Date.now());
+  if (t) { assert.equal(t.legs.length, 2); assert.notEqual(t.legs[0].matchId, t.legs[1].matchId); assert.ok(t.totalOdds >= 2); }
+});

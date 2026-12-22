@@ -1187,6 +1187,7 @@ window.__fqStartApp = function () {
     return html`<div className="stack">
       <${WeeklyTickets} ctx=${ctx} />
       <${ClaudeSimCard} ctx=${ctx} />
+      <${ClaudeSimCard} ctx=${ctx} which="bev" />
       <${PriceAlertsCard} ctx=${ctx} />
       <${MatchPicks} ctx=${ctx} />
       <details className="adv"><summary><${Ic} n="SlidersHorizontal" /> Analyse détaillée : toutes les sélections, value bets, cotes à saisir</summary><div className="stack mt-2">
@@ -1377,9 +1378,10 @@ window.__fqStartApp = function () {
     <//>`;
   }
 
-  function ClaudeSimCard({ ctx }) {
-    const sim = ctx.state.claudeSim, C = FQ.P.CLAUDE_SIM, euro = (x) => eur(x, "€");
-    if (!sim) return html`<${Card} eyebrow="Simulation Claude" title="Road to 1 M€"><p className="muted small">La simulation démarre au prochain cycle (100 €, tickets de cote 2 minimum).</p><//>`;
+  function ClaudeSimCard({ ctx, which }) {
+    const bev = which === "bev", sim = bev ? ctx.state.bevSim : ctx.state.claudeSim, C = bev ? FQ.P.BEV_SIM : FQ.P.CLAUDE_SIM, euro = (x) => eur(x, "€");
+    const eyebrow = bev ? "Simulation B_ev · paper" : "Simulation Claude · paper", title = bev ? "Road to 1 M€ · deux sélections" : "Road to 1 M€";
+    if (!sim) return html`<${Card} eyebrow=${eyebrow} title=${title}><p className="muted small">La simulation démarre au prochain cycle (100 €, tickets de cote 2 minimum).</p><//>`;
     const open = sim.tickets.find((t) => t.status === "EN ATTENTE" || t.status === "À VÉRIFIER");
     const run = sim.runs[sim.runs.length - 1];
     const bilan = sim.safe + sim.capital - sim.injected;
@@ -1389,7 +1391,7 @@ window.__fqStartApp = function () {
       while (c < C.goal && n < 200) { const pay = c * o, ts = sf < C.safeTarget ? Math.min(pay * C.safeShare, C.safeTarget - sf) : 0; sf += ts; c = pay - ts; n++; } return n; })();
     const pChain = open && need ? Math.pow(open.pJoint, need) : null;
     const done = sim.tickets.filter((t) => t.applied).slice(-12).reverse();
-    return html`<${Card} eyebrow="Simulation Claude · paper" title="Road to 1 M€">
+    return html`<${Card} eyebrow=${eyebrow} title=${title}>
       <p className="muted small lead">Chaque parcours démarre avec 100 € fictifs, entièrement misés sur un ticket de cote 2 minimum. À chaque gain, la moitié du capital part au coffre jusqu'à 400 € par parcours, puis tout reste en jeu jusqu'à 1 M€. Capital perdu : nouveau parcours à 100 €, le coffre n'est jamais remis en jeu.</p>
       <div className="stats">
         <${Stat} label="Parcours" value=${"n° " + sim.run} sub=${`${run.won} gagné${run.won > 1 ? "s" : ""} sur ${run.tickets} ticket${run.tickets > 1 ? "s" : ""}`} />
@@ -1401,12 +1403,12 @@ window.__fqStartApp = function () {
         <div className="bar"><i style=${{ width: Math.max(1, Math.round(1000 * prog) / 10) + "%" }}></i></div>
         ${need && html`<div className="tiny muted mt-1">À cette cote, encore ${need} gains d'affilée pour atteindre 1 M€${pChain !== null ? html` : environ <b>1 chance sur ${fr(1 / pChain, 0)}</b>` : ""}.</div>`}</div>
       <div className="tickets mt-2">${open ? html`<${TicketCard} ctx=${ctx} t=${open} sc=${C.sc} />`
-        : html`<article className="ticket tk-claude tk-empty"><div className="tk-name">Prochain ticket</div><div className="muted small">${sim.wait ? sim.wait.reason + "." : "Construit au prochain cycle."}</div></article>`}</div>
+        : html`<article className=${"ticket tk-" + C.sc.id + " tk-empty"}><div className="tk-name">Prochain ticket</div><div className="muted small">${sim.wait ? sim.wait.reason + "." : "Construit au prochain cycle."}</div></article>`}</div>
       ${done.length ? html`<${TableWrap}><table className="tbl tiny mt-2"><thead><tr><th>Réglé le</th><th>Parcours</th><th>Ticket</th><th>Cote</th><th>Mise</th><th>Résultat</th><th>Coffre +</th><th>Capital après</th></tr></thead><tbody>
         ${done.map((t) => html`<tr key=${t.id}><td className="mono">${dFR((t.settledAt || "").slice(0, 10))}</td><td className="mono">${t.run}</td><td className="ellip">${t.legs.map((l) => `${l.home}–${l.away} : ${l.label}`).join(" + ")}</td><td className="mono">${fr(t.totalOdds, 2)}</td><td className="mono">${euro(t.stake)}</td>
           <td><${Pill} tone=${STATUS_TONE[t.status] || "muted"}>${t.status}<//></td><td className="mono">${t.toSafe ? euro(t.toSafe) : "—"}</td><td className="mono">${euro(t.after ? t.after.capital : 0)}</td></tr>`)}
       </tbody></table><//>` : null}
-      <p className="tiny muted mt-2">Choix du ticket : la plus grande chance de passer à cote 2 ou plus (le plus souvent une seule sélection, chance ≥ 40 % par sélection), d'après les probabilités du marché (Pinnacle sans marge), chez un seul bookmaker (Winamax, Betclic ou Unibet), sur les matchs des 3 prochains jours ; à chance quasi égale, celui qui rapporte le plus. Il est placé dès qu'il est choisi : cote et sélections ne changent plus, comme un vrai pari ; un match reporté compte pour une cote de 1. Simulation fictive, aucun pari réel.</p>
+      ${bev ? html`<p className="tiny muted mt-2">Choix du ticket : exactement deux sélections sur deux matchs différents (1N2 ou plus/moins de 2,5 buts, chance du marché ≥ 30 % chacune), cote totale ≥ 2, chez un seul bookmaker (Winamax, Betclic ou Unibet), sur les matchs des 3 prochains jours ; on retient la plus grande espérance (chance du marché × cote). C'est la configuration B_ev des campagnes Road to 1 M€ : il faut environ 7 à 8 gains d'affilée pour 1 M€ au lieu de 15 à 16 (de l'ordre d'une chance sur 40 000 à 50 000 par parcours, contre une sur 300 000). Mêmes règles de parcours et de coffre que la Simulation Claude, qui reste inchangée. Simulation fictive, aucun pari réel.</p>` : html`<p className="tiny muted mt-2">Choix du ticket : la plus grande chance de passer à cote 2 ou plus (le plus souvent une seule sélection, chance ≥ 40 % par sélection), d'après les probabilités du marché (Pinnacle sans marge), chez un seul bookmaker (Winamax, Betclic ou Unibet), sur les matchs des 3 prochains jours ; à chance quasi égale, celui qui rapporte le plus. Il est placé dès qu'il est choisi : cote et sélections ne changent plus, comme un vrai pari ; un match reporté compte pour une cote de 1. Simulation fictive, aucun pari réel.</p>`}
       ${(sim.notes || []).map((n, i) => html`<p key=${i} className="tiny muted mt-1">${n}</p>`)}
     <//>`;
   }

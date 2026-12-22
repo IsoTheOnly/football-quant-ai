@@ -83,6 +83,13 @@ if (CMD === "summary") {
     if (!ot && cs.wait) lines.push(`    pas de ticket en cours : ${cs.wait.reason}.`);
     if (ot) lines.push(`    ticket en cours : ${ot.legs.map((l) => `${l.home} – ${l.away} : ${l.label} @ ${fr(l.odds)}`).join(" + ")} (cote ${fr(ot.totalOdds)} chez ${ot.bookName || "—"}, chance ${fr(100 * ot.pJoint, 1)} %)`);
   }
+  const bs = state.bevSim;
+  if (bs) {
+    const ot = (bs.tickets || []).find((t) => t.status === "EN ATTENTE");
+    lines.push(`Simulation B_ev (deux sélections, road to 1 M€) : parcours n° ${bs.run}, capital en jeu ${fr(bs.capital)} €, coffre ${fr(bs.safe)} € pour ${fr(bs.injected)} € misés au total.`);
+    if (!ot && bs.wait) lines.push(`    pas de ticket en cours : ${bs.wait.reason}.`);
+    if (ot) lines.push(`    ticket en cours : ${ot.legs.map((l) => `${l.home} – ${l.away} : ${l.label} @ ${fr(l.odds)}`).join(" + ")} (cote ${fr(ot.totalOdds)} chez ${ot.bookName || "—"}, chance ${fr(100 * ot.pJoint, 1)} %)`);
+  }
   { const pa = (state.priceAlerts || []).filter((a) => a.status !== "ANNULÉ"), op = pa.filter((a) => a.status === "EN ATTENTE"), dn = pa.filter((a) => a.status === "GAGNÉ" || a.status === "PERDU");
     if (pa.length) {
       const u = dn.reduce((x, a) => x + (a.profit || 0), 0), c = clvAvg(pa);

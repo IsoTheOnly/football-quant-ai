@@ -50,6 +50,50 @@ function loadState() {
   return state;
 }
 
+
+/* ------------------------------------------------------------------ compos probables (Road to 1 M€, note informative, demande d'Iso du 22/12/2026)
+ * Une seule recherche par ticket, au premier passage où son premier match est à moins de 36 h. La note ne change jamais le ticket :
+ * il est déjà placé (figé) ; elle sert à mesurer après coup si les tickets signalés perdent plus souvent. */
+function lineupTodo(state) {
+  const now = Date.now(), out = [];
+  for (const [key, label] of [["claudeSim", "Simulation Claude"], ["bevSim", "Simulation B_ev"]]) {
+    const sim = state[key]; if (!sim) continue;
+    for (const t of sim.tickets || []) {
+      if (t.status !== "EN ATTENTE" || t.lineup) continue;
+      const kos = t.legs.map((l) => Date.parse(l.kickoff || (l.date + "T12:00:00Z"))).filter(Number.isFinite);
+      if (!kos.length || Math.min(...kos) - now > 36 * 3600e3 || Math.min(...kos) < now) continue;
+      out.push({ sim: key, simLabel: label, ticketId: t.id, legs: t.legs.map((l) => ({ comp: l.comp, date: l.date, time: l.time || "", home: l.home, away: l.away, selection: l.label })) });
+    }
+  }
+  return out;
+}
+
+
+/* ------------------------------------------------------------------ ajout des notes de compos probables à l'état produit par « run » (avant envoi) */
+if (CMD === "lineups") {
+  const out = path.join(dir, "out"), nm = JSON.parse(fs.readFileSync(path.join(out, "meta.json"), "utf8")), plan = JSON.parse(fs.readFileSync(path.join(out, "plan.json"), "utf8"));
+  const notesIn = JSON.parse(fs.readFileSync(path.join(dir, "lineups.json"), "utf8"));
+  const st = JSON.parse(gunzip(nm.stateChunks.map((id) => JSON.parse(fs.readFileSync(path.join(out, id + ".json"), "utf8")).s).join("")));
+  const now = new Date().toISOString(); let n = 0;
+  for (const key of ["claudeSim", "bevSim"]) for (const t of ((st[key] || {}).tickets || [])) {
+    const x = notesIn[t.id]; if (!x || t.lineup) continue;
+    const flag = x.flag === "alerte" ? "alerte" : x.flag === "inconnu" ? "inconnu" : "ok";
+    t.lineup = { at: now, flag, text: String(x.text || "").slice(0, 400), src: "recherche web (compos probables)" }; t.updatedAt = now; n++;
+  }
+  if (n) {
+    for (const id of nm.stateChunks) fs.rmSync(path.join(out, id + ".json"), { force: true });
+    const txt = gzip(JSON.stringify(st)), ids = [];
+    FQ.P.chunkText(txt).forEach((c, i) => { const id = `sg${nm.rev}_${i}`; fs.writeFileSync(path.join(out, id + ".json"), JSON.stringify({ s: c })); ids.push(id); });
+    const old = new Set(nm.stateChunks);
+    const writes = plan.batches.flat().filter((w) => !old.has(w.doc_id)).concat(ids.map((id) => ({ op: "set", collection: "auto", doc_id: id, file_path: path.join(out, id + ".json") })));
+    plan.batches = []; for (let i = 0; i < writes.length; i += 5) plan.batches.push(writes.slice(i, i + 5));
+    nm.stateChunks = ids; nm.stateLen = txt.length;
+    fs.writeFileSync(path.join(out, "meta.json"), JSON.stringify(nm)); fs.writeFileSync(path.join(out, "plan.json"), JSON.stringify(plan, null, 1));
+  }
+  console.log(JSON.stringify({ notes: n }));
+  process.exit(0);
+}
+
 /* ------------------------------------------------------------------ résumé hebdomadaire */
 if (CMD === "summary") {
   const state = loadState();
@@ -356,4 +400,4 @@ console.log(JSON.stringify({ rev, today, lastResult: lastDate, net, odds: oddsIn
   batches: batches.length, writes: writes.length, deleteAfter: old.length + hbOld.length,
   picksOpen: state.picks.filter((p) => p.status === "EN ATTENTE").length, picksSettled: state.picks.filter((p) => p.status === "GAGNÉ" || p.status === "PERDU").length,
   tickets: (state.paperTickets || []).filter((t) => t.status === "EN ATTENTE").map((t) => `${t.label} @${t.totalOdds} (${t.legs.length} sél., ${t.frozen ? "figé" : "ouvert"})`),
-  realBets: (state.realBets || []).length }, null, 1));
+  realBets: (state.realBets || []).length, lineupTodo: lineupTodo(state) }, null, 1));

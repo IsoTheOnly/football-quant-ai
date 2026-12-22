@@ -520,3 +520,23 @@ test("simulation B_ev : séparée de la Simulation Claude, mêmes règles de cof
   const t = P.bevSimPick(ctx, Date.now());
   if (t) { assert.equal(t.legs.length, 2); assert.notEqual(t.legs[0].matchId, t.legs[1].matchId); assert.ok(t.totalOdds >= 2); }
 });
+
+test("runner lineups : la note de compos probables s'ajoute à l'état produit sans changer le ticket", () => {
+  const fs = require("fs"), os = require("os"), path = require("path"), zlib = require("zlib"), cp = require("child_process");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "fqlu")), out = path.join(dir, "out"); fs.mkdirSync(out);
+  const t = { id: "bev_x", status: "EN ATTENTE", frozen: true, totalOdds: 5, legs: [{ home: "A", away: "B", label: "A gagne", odds: 2.5 }, { home: "C", away: "D", label: "Nul", odds: 2 }] };
+  const st = { bevSim: { tickets: [t] }, claudeSim: { tickets: [] } };
+  const txt = zlib.gzipSync(Buffer.from(JSON.stringify(st))).toString("base64");
+  const ids = FQ.P.chunkText(txt).map((c, i) => { const id = `sg7_${i}`; fs.writeFileSync(path.join(out, id + ".json"), JSON.stringify({ s: c })); return id; });
+  fs.writeFileSync(path.join(out, "meta.json"), JSON.stringify({ rev: 7, stateChunks: ids, stateLen: txt.length, stateGz: true }));
+  fs.writeFileSync(path.join(out, "plan.json"), JSON.stringify({ batches: [ids.map((id) => ({ op: "set", collection: "auto", doc_id: id, file_path: path.join(out, id + ".json") })).concat([{ op: "set", collection: "auto", doc_id: "plan_g7", file_path: "x" }])] }));
+  fs.writeFileSync(path.join(dir, "lineups.json"), JSON.stringify({ bev_x: { flag: "alerte", text: "A sans son gardien titulaire." } }));
+  const r = JSON.parse(cp.execFileSync("node", [path.join(__dirname, "..", "src", "runner.js"), "lineups", dir]).toString());
+  assert.equal(r.notes, 1);
+  const nm = JSON.parse(fs.readFileSync(path.join(out, "meta.json"), "utf8"));
+  const s2 = JSON.parse(zlib.gunzipSync(Buffer.from(nm.stateChunks.map((id) => JSON.parse(fs.readFileSync(path.join(out, id + ".json"), "utf8")).s).join(""), "base64")).toString());
+  const t2 = s2.bevSim.tickets[0];
+  assert.equal(t2.lineup.flag, "alerte"); assert.equal(t2.totalOdds, 5); assert.equal(t2.legs.length, 2);
+  const plan = JSON.parse(fs.readFileSync(path.join(out, "plan.json"), "utf8"));
+  assert.ok(plan.batches.flat().some((w) => w.doc_id === "plan_g7")); assert.equal(nm.stateLen, nm.stateChunks.map((id) => JSON.parse(fs.readFileSync(path.join(out, id + ".json"), "utf8")).s).join("").length);
+});
